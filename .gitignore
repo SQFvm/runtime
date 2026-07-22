@@ -318,6 +318,8 @@ libsqfvm.*
 .*project
 
 # CMake
+/build*/
+/output/
 CMakeCache.txt
 CMakeFiles
 CMakeScripts
