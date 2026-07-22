@@ -56,6 +56,16 @@ For Issues please use [this](https://github.com/SQFvm/vm/blob/master/ISSUE_TEMPL
 WIP, for now please refer to the Discord.
 
 
+### Regenerating the Bison parsers
+
+The generated C++ parser sources are checked in, so Bison is not required for a normal build. After changing one of the `parser.y` grammars, regenerate all parser sources with a pinned Bison 3.8.2 container:
+
+```powershell
+.\tools\regenerate-parsers.ps1
+```
+
+The script automatically uses a running Docker or Podman Linux container engine. To select one explicitly, pass `-Engine Docker` or `-Engine Podman`. This keeps Bison and its Linux build dependencies out of the Windows host installation.
+
 ### Diagnostics build flags
 
 | Macro Name                                   | Prefix stdout                      | Description                                                                                      |

@@ -1,8 +1,8 @@
-// A Bison parser, made by GNU Bison 3.0.4.
+// A Bison parser, made by GNU Bison 3.8.2.
 
 // Skeleton implementation for Bison LALR(1) parsers in C++
 
-// Copyright (C) 2002-2015 Free Software Foundation, Inc.
+// Copyright (C) 2002-2015, 2018-2021 Free Software Foundation, Inc.
 
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -15,7 +15,7 @@
 // GNU General Public License for more details.
 
 // You should have received a copy of the GNU General Public License
-// along with this program.  If not, see <http://www.gnu.org/licenses/>.
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 // As a special exception, you may create a larger work that contains
 // part or all of the Bison parser skeleton and distribute that work
@@ -29,35 +29,28 @@
 
 // This special exception was added by the Free Software Foundation in
 // version 2.2 of Bison.
-// //                    "%code top" blocks.
-#line 9 "parser.y" // lalr1.cc:397
+
+// DO NOT RELY ON FEATURES THAT ARE NOT DOCUMENTED in the manual,
+// especially those whose name start with YY_ or yy_.  They are
+// private implementation details that can be changed or removed.
+
+// "%code top" blocks.
+#line 9 "parser.y"
 
     #include "tokenizer.h"
     #include <string>
     #include <vector>
 
-#line 40 "parser.tab.cc" // lalr1.cc:397
+#line 45 "parser.tab.cc"
 
 
-// First part of user declarations.
 
-#line 45 "parser.tab.cc" // lalr1.cc:404
-
-# ifndef YY_NULLPTR
-#  if defined __cplusplus && 201103L <= __cplusplus
-#   define YY_NULLPTR nullptr
-#  else
-#   define YY_NULLPTR 0
-#  endif
-# endif
 
 #include "parser.tab.hh"
 
-// User implementation prologue.
 
-#line 59 "parser.tab.cc" // lalr1.cc:412
 // Unqualified %code blocks.
-#line 154 "parser.y" // lalr1.cc:413
+#line 154 "parser.y"
 
      namespace sqf::sqc::bison
      {
@@ -65,7 +58,7 @@
           parser::symbol_type yylex (sqf::sqc::tokenizer&);
      }
 
-#line 69 "parser.tab.cc" // lalr1.cc:413
+#line 62 "parser.tab.cc"
 
 
 #ifndef YY_
@@ -77,6 +70,16 @@
 # endif
 # ifndef YY_
 #  define YY_(msgid) msgid
+# endif
+#endif
+
+
+// Whether we are compiled with exception support.
+#ifndef YY_EXCEPTIONS
+# if defined __GNUC__ && !defined __EXCEPTIONS
+#  define YY_EXCEPTIONS 0
+# else
+#  define YY_EXCEPTIONS 1
 # endif
 #endif
 
@@ -97,12 +100,9 @@
         {                                                               \
           (Current).begin = (Current).end = YYRHSLOC (Rhs, 0).end;      \
         }                                                               \
-    while (/*CONSTCOND*/ false)
+    while (false)
 # endif
 
-
-// Suppress unused-variable warnings by "using" E.
-#define YYUSE(E) ((void) (E))
 
 // Enable debugging if requested.
 #if YYDEBUG
@@ -116,7 +116,7 @@
     {                                           \
       *yycdebug_ << Title << ' ';               \
       yy_print_ (*yycdebug_, Symbol);           \
-      *yycdebug_ << std::endl;                  \
+      *yycdebug_ << '\n';                       \
     }                                           \
   } while (false)
 
@@ -129,15 +129,15 @@
 # define YY_STACK_PRINT()               \
   do {                                  \
     if (yydebug_)                       \
-      yystack_print_ ();                \
+      yy_stack_print_ ();                \
   } while (false)
 
 #else // !YYDEBUG
 
 # define YYCDEBUG if (false) std::cerr
-# define YY_SYMBOL_PRINT(Title, Symbol)  YYUSE(Symbol)
-# define YY_REDUCE_PRINT(Rule)           static_cast<void>(0)
-# define YY_STACK_PRINT()                static_cast<void>(0)
+# define YY_SYMBOL_PRINT(Title, Symbol)  YY_USE (Symbol)
+# define YY_REDUCE_PRINT(Rule)           static_cast<void> (0)
+# define YY_STACK_PRINT()                static_cast<void> (0)
 
 #endif // !YYDEBUG
 
@@ -149,54 +149,17 @@
 #define YYERROR         goto yyerrorlab
 #define YYRECOVERING()  (!!yyerrstatus_)
 
-#line 8 "parser.y" // lalr1.cc:479
+#line 8 "parser.y"
 namespace  sqf { namespace sqc { namespace bison  {
-#line 155 "parser.tab.cc" // lalr1.cc:479
-
-  /* Return YYSTR after stripping away unnecessary quotes and
-     backslashes, so that it's suitable for yyerror.  The heuristic is
-     that double-quoting is unnecessary unless the string contains an
-     apostrophe, a comma, or backslash (other than backslash-backslash).
-     YYSTR is taken from yytname.  */
-  std::string
-  parser::yytnamerr_ (const char *yystr)
-  {
-    if (*yystr == '"')
-      {
-        std::string yyr = "";
-        char const *yyp = yystr;
-
-        for (;;)
-          switch (*++yyp)
-            {
-            case '\'':
-            case ',':
-              goto do_not_strip_quotes;
-
-            case '\\':
-              if (*++yyp != '\\')
-                goto do_not_strip_quotes;
-              // Fall through.
-            default:
-              yyr += *yyp;
-              break;
-
-            case '"':
-              return yyr;
-            }
-      do_not_strip_quotes: ;
-      }
-
-    return yystr;
-  }
-
+#line 155 "parser.tab.cc"
 
   /// Build a parser object.
   parser::parser (sqf::sqc::tokenizer &tokenizer_yyarg, sqf::sqc::bison::astnode& result_yyarg, sqf::sqc::parser& actual_yyarg, std::string fpath_yyarg)
-    :
 #if YYDEBUG
-      yydebug_ (false),
+    : yydebug_ (false),
       yycdebug_ (&std::cerr),
+#else
+    :
 #endif
       tokenizer (tokenizer_yyarg),
       result (result_yyarg),
@@ -207,32 +170,30 @@ namespace  sqf { namespace sqc { namespace bison  {
   parser::~parser ()
   {}
 
+  parser::syntax_error::~syntax_error () YY_NOEXCEPT YY_NOTHROW
+  {}
 
-  /*---------------.
-  | Symbol types.  |
-  `---------------*/
+  /*---------.
+  | symbol.  |
+  `---------*/
 
 
 
   // by_state.
-  inline
-  parser::by_state::by_state ()
+  parser::by_state::by_state () YY_NOEXCEPT
     : state (empty_state)
   {}
 
-  inline
-  parser::by_state::by_state (const by_state& other)
-    : state (other.state)
+  parser::by_state::by_state (const by_state& that) YY_NOEXCEPT
+    : state (that.state)
   {}
 
-  inline
   void
-  parser::by_state::clear ()
+  parser::by_state::clear () YY_NOEXCEPT
   {
     state = empty_state;
   }
 
-  inline
   void
   parser::by_state::move (by_state& that)
   {
@@ -240,107 +201,194 @@ namespace  sqf { namespace sqc { namespace bison  {
     that.clear ();
   }
 
-  inline
-  parser::by_state::by_state (state_type s)
+  parser::by_state::by_state (state_type s) YY_NOEXCEPT
     : state (s)
   {}
 
-  inline
-  parser::symbol_number_type
-  parser::by_state::type_get () const
+  parser::symbol_kind_type
+  parser::by_state::kind () const YY_NOEXCEPT
   {
     if (state == empty_state)
-      return empty_symbol;
+      return symbol_kind::S_YYEMPTY;
     else
-      return yystos_[state];
+      return YY_CAST (symbol_kind_type, yystos_[+state]);
   }
 
-  inline
   parser::stack_symbol_type::stack_symbol_type ()
   {}
 
-
-  inline
-  parser::stack_symbol_type::stack_symbol_type (state_type s, symbol_type& that)
-    : super_type (s, that.location)
+  parser::stack_symbol_type::stack_symbol_type (YY_RVREF (stack_symbol_type) that)
+    : super_type (YY_MOVE (that.state), YY_MOVE (that.location))
   {
-      switch (that.type_get ())
+    switch (that.kind ())
     {
-      case 74: // filehead
-      case 75: // statements
-      case 76: // statement
-      case 77: // assignment
-      case 78: // vardecl
-      case 79: // funcdecl
-      case 80: // function
-      case 81: // funchead
-      case 82: // arglist
-      case 83: // argitem
-      case 84: // if
-      case 85: // for
-      case 86: // while
-      case 87: // trycatch
-      case 88: // switch
-      case 89: // caselist
-      case 90: // case
-      case 91: // exp01
-      case 92: // exp02
-      case 93: // exp03
-      case 94: // exp04
-      case 95: // exp05
-      case 96: // exp06
-      case 97: // exp07
-      case 98: // exp08
-      case 99: // exp09
-      case 100: // arrget
-      case 101: // call
-      case 102: // objget
-      case 103: // expp
-      case 104: // obj
-      case 105: // obj_item
-      case 106: // obj_items
-      case 107: // codeblock
-      case 108: // value
-      case 109: // array
-      case 110: // explist
-      case 111: // format_string
-      case 112: // format_string_match
-        value.move< sqf::sqc::bison::astnode > (that.value);
+      case symbol_kind::S_filehead: // filehead
+      case symbol_kind::S_statements: // statements
+      case symbol_kind::S_statement: // statement
+      case symbol_kind::S_assignment: // assignment
+      case symbol_kind::S_vardecl: // vardecl
+      case symbol_kind::S_funcdecl: // funcdecl
+      case symbol_kind::S_function: // function
+      case symbol_kind::S_funchead: // funchead
+      case symbol_kind::S_arglist: // arglist
+      case symbol_kind::S_argitem: // argitem
+      case symbol_kind::S_if: // if
+      case symbol_kind::S_for: // for
+      case symbol_kind::S_while: // while
+      case symbol_kind::S_trycatch: // trycatch
+      case symbol_kind::S_switch: // switch
+      case symbol_kind::S_caselist: // caselist
+      case symbol_kind::S_case: // case
+      case symbol_kind::S_exp01: // exp01
+      case symbol_kind::S_exp02: // exp02
+      case symbol_kind::S_exp03: // exp03
+      case symbol_kind::S_exp04: // exp04
+      case symbol_kind::S_exp05: // exp05
+      case symbol_kind::S_exp06: // exp06
+      case symbol_kind::S_exp07: // exp07
+      case symbol_kind::S_exp08: // exp08
+      case symbol_kind::S_exp09: // exp09
+      case symbol_kind::S_arrget: // arrget
+      case symbol_kind::S_call: // call
+      case symbol_kind::S_objget: // objget
+      case symbol_kind::S_expp: // expp
+      case symbol_kind::S_obj: // obj
+      case symbol_kind::S_obj_item: // obj_item
+      case symbol_kind::S_obj_items: // obj_items
+      case symbol_kind::S_codeblock: // codeblock
+      case symbol_kind::S_value: // value
+      case symbol_kind::S_array: // array
+      case symbol_kind::S_explist: // explist
+      case symbol_kind::S_format_string: // format_string
+      case symbol_kind::S_format_string_match: // format_string_match
+        value.YY_MOVE_OR_COPY< sqf::sqc::bison::astnode > (YY_MOVE (that.value));
         break;
 
-      case 40: // "be"
-      case 41: // "="
-      case 42: // "&&"
-      case 43: // "/"
-      case 44: // "/="
-      case 45: // "*"
-      case 46: // "*="
-      case 47: // "%"
-      case 48: // "||"
-      case 49: // ":"
-      case 50: // "+"
-      case 51: // "++"
-      case 52: // "+="
-      case 53: // "-"
-      case 54: // "--"
-      case 55: // "-="
-      case 56: // "<="
-      case 57: // "<"
-      case 58: // ">="
-      case 59: // ">>"
-      case 60: // ">"
-      case 61: // "==="
-      case 62: // "=="
-      case 63: // "!=="
-      case 64: // "!="
-      case 65: // "!"
-      case 66: // NUMBER
-      case 67: // IDENT
-      case 68: // STRING
-      case 69: // FORMAT_STRING_START
-      case 70: // FORMAT_STRING_CONTINUE
-      case 71: // FORMAT_STRING_FINAL
-        value.move< tokenizer::token > (that.value);
+      case symbol_kind::S_BE: // "be"
+      case symbol_kind::S_EQUAL: // "="
+      case symbol_kind::S_ANDAND: // "&&"
+      case symbol_kind::S_SLASH: // "/"
+      case symbol_kind::S_SLASHASSIGN: // "/="
+      case symbol_kind::S_STAR: // "*"
+      case symbol_kind::S_STARASSIGN: // "*="
+      case symbol_kind::S_PERCENT: // "%"
+      case symbol_kind::S_VLINEVLINE: // "||"
+      case symbol_kind::S_COLON: // ":"
+      case symbol_kind::S_PLUS: // "+"
+      case symbol_kind::S_PLUSPLUS: // "++"
+      case symbol_kind::S_PLUSASSIGN: // "+="
+      case symbol_kind::S_MINUS: // "-"
+      case symbol_kind::S_MINUSMINUS: // "--"
+      case symbol_kind::S_MINUSASSIGN: // "-="
+      case symbol_kind::S_LTEQUAL: // "<="
+      case symbol_kind::S_LT: // "<"
+      case symbol_kind::S_GTEQUAL: // ">="
+      case symbol_kind::S_GTGT: // ">>"
+      case symbol_kind::S_GT: // ">"
+      case symbol_kind::S_EQUALEQUALEQUAL: // "==="
+      case symbol_kind::S_EQUALEQUAL: // "=="
+      case symbol_kind::S_EXCLAMATIONMARKEQUALEQUAL: // "!=="
+      case symbol_kind::S_EXCLAMATIONMARKEQUAL: // "!="
+      case symbol_kind::S_EXCLAMATIONMARK: // "!"
+      case symbol_kind::S_NUMBER: // NUMBER
+      case symbol_kind::S_IDENT: // IDENT
+      case symbol_kind::S_STRING: // STRING
+      case symbol_kind::S_FORMAT_STRING_START: // FORMAT_STRING_START
+      case symbol_kind::S_FORMAT_STRING_CONTINUE: // FORMAT_STRING_CONTINUE
+      case symbol_kind::S_FORMAT_STRING_FINAL: // FORMAT_STRING_FINAL
+        value.YY_MOVE_OR_COPY< tokenizer::token > (YY_MOVE (that.value));
+        break;
+
+      default:
+        break;
+    }
+
+#if 201103L <= YY_CPLUSPLUS
+    // that is emptied.
+    that.state = empty_state;
+#endif
+  }
+
+  parser::stack_symbol_type::stack_symbol_type (state_type s, YY_MOVE_REF (symbol_type) that)
+    : super_type (s, YY_MOVE (that.location))
+  {
+    switch (that.kind ())
+    {
+      case symbol_kind::S_filehead: // filehead
+      case symbol_kind::S_statements: // statements
+      case symbol_kind::S_statement: // statement
+      case symbol_kind::S_assignment: // assignment
+      case symbol_kind::S_vardecl: // vardecl
+      case symbol_kind::S_funcdecl: // funcdecl
+      case symbol_kind::S_function: // function
+      case symbol_kind::S_funchead: // funchead
+      case symbol_kind::S_arglist: // arglist
+      case symbol_kind::S_argitem: // argitem
+      case symbol_kind::S_if: // if
+      case symbol_kind::S_for: // for
+      case symbol_kind::S_while: // while
+      case symbol_kind::S_trycatch: // trycatch
+      case symbol_kind::S_switch: // switch
+      case symbol_kind::S_caselist: // caselist
+      case symbol_kind::S_case: // case
+      case symbol_kind::S_exp01: // exp01
+      case symbol_kind::S_exp02: // exp02
+      case symbol_kind::S_exp03: // exp03
+      case symbol_kind::S_exp04: // exp04
+      case symbol_kind::S_exp05: // exp05
+      case symbol_kind::S_exp06: // exp06
+      case symbol_kind::S_exp07: // exp07
+      case symbol_kind::S_exp08: // exp08
+      case symbol_kind::S_exp09: // exp09
+      case symbol_kind::S_arrget: // arrget
+      case symbol_kind::S_call: // call
+      case symbol_kind::S_objget: // objget
+      case symbol_kind::S_expp: // expp
+      case symbol_kind::S_obj: // obj
+      case symbol_kind::S_obj_item: // obj_item
+      case symbol_kind::S_obj_items: // obj_items
+      case symbol_kind::S_codeblock: // codeblock
+      case symbol_kind::S_value: // value
+      case symbol_kind::S_array: // array
+      case symbol_kind::S_explist: // explist
+      case symbol_kind::S_format_string: // format_string
+      case symbol_kind::S_format_string_match: // format_string_match
+        value.move< sqf::sqc::bison::astnode > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_BE: // "be"
+      case symbol_kind::S_EQUAL: // "="
+      case symbol_kind::S_ANDAND: // "&&"
+      case symbol_kind::S_SLASH: // "/"
+      case symbol_kind::S_SLASHASSIGN: // "/="
+      case symbol_kind::S_STAR: // "*"
+      case symbol_kind::S_STARASSIGN: // "*="
+      case symbol_kind::S_PERCENT: // "%"
+      case symbol_kind::S_VLINEVLINE: // "||"
+      case symbol_kind::S_COLON: // ":"
+      case symbol_kind::S_PLUS: // "+"
+      case symbol_kind::S_PLUSPLUS: // "++"
+      case symbol_kind::S_PLUSASSIGN: // "+="
+      case symbol_kind::S_MINUS: // "-"
+      case symbol_kind::S_MINUSMINUS: // "--"
+      case symbol_kind::S_MINUSASSIGN: // "-="
+      case symbol_kind::S_LTEQUAL: // "<="
+      case symbol_kind::S_LT: // "<"
+      case symbol_kind::S_GTEQUAL: // ">="
+      case symbol_kind::S_GTGT: // ">>"
+      case symbol_kind::S_GT: // ">"
+      case symbol_kind::S_EQUALEQUALEQUAL: // "==="
+      case symbol_kind::S_EQUALEQUAL: // "=="
+      case symbol_kind::S_EXCLAMATIONMARKEQUALEQUAL: // "!=="
+      case symbol_kind::S_EXCLAMATIONMARKEQUAL: // "!="
+      case symbol_kind::S_EXCLAMATIONMARK: // "!"
+      case symbol_kind::S_NUMBER: // NUMBER
+      case symbol_kind::S_IDENT: // IDENT
+      case symbol_kind::S_STRING: // STRING
+      case symbol_kind::S_FORMAT_STRING_START: // FORMAT_STRING_START
+      case symbol_kind::S_FORMAT_STRING_CONTINUE: // FORMAT_STRING_CONTINUE
+      case symbol_kind::S_FORMAT_STRING_FINAL: // FORMAT_STRING_FINAL
+        value.move< tokenizer::token > (YY_MOVE (that.value));
         break;
 
       default:
@@ -348,90 +396,90 @@ namespace  sqf { namespace sqc { namespace bison  {
     }
 
     // that is emptied.
-    that.type = empty_symbol;
+    that.kind_ = symbol_kind::S_YYEMPTY;
   }
 
-  inline
+#if YY_CPLUSPLUS < 201103L
   parser::stack_symbol_type&
   parser::stack_symbol_type::operator= (const stack_symbol_type& that)
   {
     state = that.state;
-      switch (that.type_get ())
+    switch (that.kind ())
     {
-      case 74: // filehead
-      case 75: // statements
-      case 76: // statement
-      case 77: // assignment
-      case 78: // vardecl
-      case 79: // funcdecl
-      case 80: // function
-      case 81: // funchead
-      case 82: // arglist
-      case 83: // argitem
-      case 84: // if
-      case 85: // for
-      case 86: // while
-      case 87: // trycatch
-      case 88: // switch
-      case 89: // caselist
-      case 90: // case
-      case 91: // exp01
-      case 92: // exp02
-      case 93: // exp03
-      case 94: // exp04
-      case 95: // exp05
-      case 96: // exp06
-      case 97: // exp07
-      case 98: // exp08
-      case 99: // exp09
-      case 100: // arrget
-      case 101: // call
-      case 102: // objget
-      case 103: // expp
-      case 104: // obj
-      case 105: // obj_item
-      case 106: // obj_items
-      case 107: // codeblock
-      case 108: // value
-      case 109: // array
-      case 110: // explist
-      case 111: // format_string
-      case 112: // format_string_match
+      case symbol_kind::S_filehead: // filehead
+      case symbol_kind::S_statements: // statements
+      case symbol_kind::S_statement: // statement
+      case symbol_kind::S_assignment: // assignment
+      case symbol_kind::S_vardecl: // vardecl
+      case symbol_kind::S_funcdecl: // funcdecl
+      case symbol_kind::S_function: // function
+      case symbol_kind::S_funchead: // funchead
+      case symbol_kind::S_arglist: // arglist
+      case symbol_kind::S_argitem: // argitem
+      case symbol_kind::S_if: // if
+      case symbol_kind::S_for: // for
+      case symbol_kind::S_while: // while
+      case symbol_kind::S_trycatch: // trycatch
+      case symbol_kind::S_switch: // switch
+      case symbol_kind::S_caselist: // caselist
+      case symbol_kind::S_case: // case
+      case symbol_kind::S_exp01: // exp01
+      case symbol_kind::S_exp02: // exp02
+      case symbol_kind::S_exp03: // exp03
+      case symbol_kind::S_exp04: // exp04
+      case symbol_kind::S_exp05: // exp05
+      case symbol_kind::S_exp06: // exp06
+      case symbol_kind::S_exp07: // exp07
+      case symbol_kind::S_exp08: // exp08
+      case symbol_kind::S_exp09: // exp09
+      case symbol_kind::S_arrget: // arrget
+      case symbol_kind::S_call: // call
+      case symbol_kind::S_objget: // objget
+      case symbol_kind::S_expp: // expp
+      case symbol_kind::S_obj: // obj
+      case symbol_kind::S_obj_item: // obj_item
+      case symbol_kind::S_obj_items: // obj_items
+      case symbol_kind::S_codeblock: // codeblock
+      case symbol_kind::S_value: // value
+      case symbol_kind::S_array: // array
+      case symbol_kind::S_explist: // explist
+      case symbol_kind::S_format_string: // format_string
+      case symbol_kind::S_format_string_match: // format_string_match
         value.copy< sqf::sqc::bison::astnode > (that.value);
         break;
 
-      case 40: // "be"
-      case 41: // "="
-      case 42: // "&&"
-      case 43: // "/"
-      case 44: // "/="
-      case 45: // "*"
-      case 46: // "*="
-      case 47: // "%"
-      case 48: // "||"
-      case 49: // ":"
-      case 50: // "+"
-      case 51: // "++"
-      case 52: // "+="
-      case 53: // "-"
-      case 54: // "--"
-      case 55: // "-="
-      case 56: // "<="
-      case 57: // "<"
-      case 58: // ">="
-      case 59: // ">>"
-      case 60: // ">"
-      case 61: // "==="
-      case 62: // "=="
-      case 63: // "!=="
-      case 64: // "!="
-      case 65: // "!"
-      case 66: // NUMBER
-      case 67: // IDENT
-      case 68: // STRING
-      case 69: // FORMAT_STRING_START
-      case 70: // FORMAT_STRING_CONTINUE
-      case 71: // FORMAT_STRING_FINAL
+      case symbol_kind::S_BE: // "be"
+      case symbol_kind::S_EQUAL: // "="
+      case symbol_kind::S_ANDAND: // "&&"
+      case symbol_kind::S_SLASH: // "/"
+      case symbol_kind::S_SLASHASSIGN: // "/="
+      case symbol_kind::S_STAR: // "*"
+      case symbol_kind::S_STARASSIGN: // "*="
+      case symbol_kind::S_PERCENT: // "%"
+      case symbol_kind::S_VLINEVLINE: // "||"
+      case symbol_kind::S_COLON: // ":"
+      case symbol_kind::S_PLUS: // "+"
+      case symbol_kind::S_PLUSPLUS: // "++"
+      case symbol_kind::S_PLUSASSIGN: // "+="
+      case symbol_kind::S_MINUS: // "-"
+      case symbol_kind::S_MINUSMINUS: // "--"
+      case symbol_kind::S_MINUSASSIGN: // "-="
+      case symbol_kind::S_LTEQUAL: // "<="
+      case symbol_kind::S_LT: // "<"
+      case symbol_kind::S_GTEQUAL: // ">="
+      case symbol_kind::S_GTGT: // ">>"
+      case symbol_kind::S_GT: // ">"
+      case symbol_kind::S_EQUALEQUALEQUAL: // "==="
+      case symbol_kind::S_EQUALEQUAL: // "=="
+      case symbol_kind::S_EXCLAMATIONMARKEQUALEQUAL: // "!=="
+      case symbol_kind::S_EXCLAMATIONMARKEQUAL: // "!="
+      case symbol_kind::S_EXCLAMATIONMARK: // "!"
+      case symbol_kind::S_NUMBER: // NUMBER
+      case symbol_kind::S_IDENT: // IDENT
+      case symbol_kind::S_STRING: // STRING
+      case symbol_kind::S_FORMAT_STRING_START: // FORMAT_STRING_START
+      case symbol_kind::S_FORMAT_STRING_CONTINUE: // FORMAT_STRING_CONTINUE
+      case symbol_kind::S_FORMAT_STRING_FINAL: // FORMAT_STRING_FINAL
         value.copy< tokenizer::token > (that.value);
         break;
 
@@ -443,9 +491,101 @@ namespace  sqf { namespace sqc { namespace bison  {
     return *this;
   }
 
+  parser::stack_symbol_type&
+  parser::stack_symbol_type::operator= (stack_symbol_type& that)
+  {
+    state = that.state;
+    switch (that.kind ())
+    {
+      case symbol_kind::S_filehead: // filehead
+      case symbol_kind::S_statements: // statements
+      case symbol_kind::S_statement: // statement
+      case symbol_kind::S_assignment: // assignment
+      case symbol_kind::S_vardecl: // vardecl
+      case symbol_kind::S_funcdecl: // funcdecl
+      case symbol_kind::S_function: // function
+      case symbol_kind::S_funchead: // funchead
+      case symbol_kind::S_arglist: // arglist
+      case symbol_kind::S_argitem: // argitem
+      case symbol_kind::S_if: // if
+      case symbol_kind::S_for: // for
+      case symbol_kind::S_while: // while
+      case symbol_kind::S_trycatch: // trycatch
+      case symbol_kind::S_switch: // switch
+      case symbol_kind::S_caselist: // caselist
+      case symbol_kind::S_case: // case
+      case symbol_kind::S_exp01: // exp01
+      case symbol_kind::S_exp02: // exp02
+      case symbol_kind::S_exp03: // exp03
+      case symbol_kind::S_exp04: // exp04
+      case symbol_kind::S_exp05: // exp05
+      case symbol_kind::S_exp06: // exp06
+      case symbol_kind::S_exp07: // exp07
+      case symbol_kind::S_exp08: // exp08
+      case symbol_kind::S_exp09: // exp09
+      case symbol_kind::S_arrget: // arrget
+      case symbol_kind::S_call: // call
+      case symbol_kind::S_objget: // objget
+      case symbol_kind::S_expp: // expp
+      case symbol_kind::S_obj: // obj
+      case symbol_kind::S_obj_item: // obj_item
+      case symbol_kind::S_obj_items: // obj_items
+      case symbol_kind::S_codeblock: // codeblock
+      case symbol_kind::S_value: // value
+      case symbol_kind::S_array: // array
+      case symbol_kind::S_explist: // explist
+      case symbol_kind::S_format_string: // format_string
+      case symbol_kind::S_format_string_match: // format_string_match
+        value.move< sqf::sqc::bison::astnode > (that.value);
+        break;
+
+      case symbol_kind::S_BE: // "be"
+      case symbol_kind::S_EQUAL: // "="
+      case symbol_kind::S_ANDAND: // "&&"
+      case symbol_kind::S_SLASH: // "/"
+      case symbol_kind::S_SLASHASSIGN: // "/="
+      case symbol_kind::S_STAR: // "*"
+      case symbol_kind::S_STARASSIGN: // "*="
+      case symbol_kind::S_PERCENT: // "%"
+      case symbol_kind::S_VLINEVLINE: // "||"
+      case symbol_kind::S_COLON: // ":"
+      case symbol_kind::S_PLUS: // "+"
+      case symbol_kind::S_PLUSPLUS: // "++"
+      case symbol_kind::S_PLUSASSIGN: // "+="
+      case symbol_kind::S_MINUS: // "-"
+      case symbol_kind::S_MINUSMINUS: // "--"
+      case symbol_kind::S_MINUSASSIGN: // "-="
+      case symbol_kind::S_LTEQUAL: // "<="
+      case symbol_kind::S_LT: // "<"
+      case symbol_kind::S_GTEQUAL: // ">="
+      case symbol_kind::S_GTGT: // ">>"
+      case symbol_kind::S_GT: // ">"
+      case symbol_kind::S_EQUALEQUALEQUAL: // "==="
+      case symbol_kind::S_EQUALEQUAL: // "=="
+      case symbol_kind::S_EXCLAMATIONMARKEQUALEQUAL: // "!=="
+      case symbol_kind::S_EXCLAMATIONMARKEQUAL: // "!="
+      case symbol_kind::S_EXCLAMATIONMARK: // "!"
+      case symbol_kind::S_NUMBER: // NUMBER
+      case symbol_kind::S_IDENT: // IDENT
+      case symbol_kind::S_STRING: // STRING
+      case symbol_kind::S_FORMAT_STRING_START: // FORMAT_STRING_START
+      case symbol_kind::S_FORMAT_STRING_CONTINUE: // FORMAT_STRING_CONTINUE
+      case symbol_kind::S_FORMAT_STRING_FINAL: // FORMAT_STRING_FINAL
+        value.move< tokenizer::token > (that.value);
+        break;
+
+      default:
+        break;
+    }
+
+    location = that.location;
+    // that is emptied.
+    that.state = empty_state;
+    return *this;
+  }
+#endif
 
   template <typename Base>
-  inline
   void
   parser::yy_destroy_ (const char* yymsg, basic_symbol<Base>& yysym) const
   {
@@ -456,44 +596,45 @@ namespace  sqf { namespace sqc { namespace bison  {
 #if YYDEBUG
   template <typename Base>
   void
-  parser::yy_print_ (std::ostream& yyo,
-                                     const basic_symbol<Base>& yysym) const
+  parser::yy_print_ (std::ostream& yyo, const basic_symbol<Base>& yysym) const
   {
     std::ostream& yyoutput = yyo;
-    YYUSE (yyoutput);
-    symbol_number_type yytype = yysym.type_get ();
-    // Avoid a (spurious) G++ 4.8 warning about "array subscript is
-    // below array bounds".
+    YY_USE (yyoutput);
     if (yysym.empty ())
-      std::abort ();
-    yyo << (yytype < yyntokens_ ? "token" : "nterm")
-        << ' ' << yytname_[yytype] << " ("
-        << yysym.location << ": ";
-    YYUSE (yytype);
-    yyo << ')';
+      yyo << "empty symbol";
+    else
+      {
+        symbol_kind_type yykind = yysym.kind ();
+        yyo << (yykind < YYNTOKENS ? "token" : "nterm")
+            << ' ' << yysym.name () << " ("
+            << yysym.location << ": ";
+        YY_USE (yykind);
+        yyo << ')';
+      }
   }
 #endif
 
-  inline
   void
-  parser::yypush_ (const char* m, state_type s, symbol_type& sym)
-  {
-    stack_symbol_type t (s, sym);
-    yypush_ (m, t);
-  }
-
-  inline
-  void
-  parser::yypush_ (const char* m, stack_symbol_type& s)
+  parser::yypush_ (const char* m, YY_MOVE_REF (stack_symbol_type) sym)
   {
     if (m)
-      YY_SYMBOL_PRINT (m, s);
-    yystack_.push (s);
+      YY_SYMBOL_PRINT (m, sym);
+    yystack_.push (YY_MOVE (sym));
   }
 
-  inline
   void
-  parser::yypop_ (unsigned int n)
+  parser::yypush_ (const char* m, state_type s, YY_MOVE_REF (symbol_type) sym)
+  {
+#if 201103L <= YY_CPLUSPLUS
+    yypush_ (m, stack_symbol_type (s, std::move (sym)));
+#else
+    stack_symbol_type ss (s, sym);
+    yypush_ (m, ss);
+#endif
+  }
+
+  void
+  parser::yypop_ (int n) YY_NOEXCEPT
   {
     yystack_.pop (n);
   }
@@ -525,32 +666,37 @@ namespace  sqf { namespace sqc { namespace bison  {
   }
 #endif // YYDEBUG
 
-  inline parser::state_type
+  parser::state_type
   parser::yy_lr_goto_state_ (state_type yystate, int yysym)
   {
-    int yyr = yypgoto_[yysym - yyntokens_] + yystate;
+    int yyr = yypgoto_[yysym - YYNTOKENS] + yystate;
     if (0 <= yyr && yyr <= yylast_ && yycheck_[yyr] == yystate)
       return yytable_[yyr];
     else
-      return yydefgoto_[yysym - yyntokens_];
+      return yydefgoto_[yysym - YYNTOKENS];
   }
 
-  inline bool
-  parser::yy_pact_value_is_default_ (int yyvalue)
+  bool
+  parser::yy_pact_value_is_default_ (int yyvalue) YY_NOEXCEPT
   {
     return yyvalue == yypact_ninf_;
   }
 
-  inline bool
-  parser::yy_table_value_is_error_ (int yyvalue)
+  bool
+  parser::yy_table_value_is_error_ (int yyvalue) YY_NOEXCEPT
   {
     return yyvalue == yytable_ninf_;
   }
 
   int
+  parser::operator() ()
+  {
+    return parse ();
+  }
+
+  int
   parser::parse ()
   {
-    // State.
     int yyn;
     /// Length of the RHS of the rule being reduced.
     int yylen = 0;
@@ -568,11 +714,11 @@ namespace  sqf { namespace sqc { namespace bison  {
     /// The return value of parse ().
     int yyresult;
 
-    // FIXME: This shoud be completely indented.  It is not yet to
-    // avoid gratuitous conflicts when merging into the master branch.
+#if YY_EXCEPTIONS
     try
+#endif // YY_EXCEPTIONS
       {
-    YYCDEBUG << "Starting parse" << std::endl;
+    YYCDEBUG << "Starting parse\n";
 
 
     /* Initialize the stack.  The initial state will be set in
@@ -580,48 +726,70 @@ namespace  sqf { namespace sqc { namespace bison  {
        location values to have been already stored, initialize these
        stacks with a primary value.  */
     yystack_.clear ();
-    yypush_ (YY_NULLPTR, 0, yyla);
+    yypush_ (YY_NULLPTR, 0, YY_MOVE (yyla));
 
-    // A new symbol was pushed on the stack.
+  /*-----------------------------------------------.
+  | yynewstate -- push a new symbol on the stack.  |
+  `-----------------------------------------------*/
   yynewstate:
-    YYCDEBUG << "Entering state " << yystack_[0].state << std::endl;
+    YYCDEBUG << "Entering state " << int (yystack_[0].state) << '\n';
+    YY_STACK_PRINT ();
 
     // Accept?
     if (yystack_[0].state == yyfinal_)
-      goto yyacceptlab;
+      YYACCEPT;
 
     goto yybackup;
 
-    // Backup.
-  yybackup:
 
+  /*-----------.
+  | yybackup.  |
+  `-----------*/
+  yybackup:
     // Try to take a decision without lookahead.
-    yyn = yypact_[yystack_[0].state];
+    yyn = yypact_[+yystack_[0].state];
     if (yy_pact_value_is_default_ (yyn))
       goto yydefault;
 
     // Read a lookahead token.
     if (yyla.empty ())
       {
-        YYCDEBUG << "Reading a token: ";
+        YYCDEBUG << "Reading a token\n";
+#if YY_EXCEPTIONS
         try
+#endif // YY_EXCEPTIONS
           {
             symbol_type yylookahead (yylex (tokenizer));
             yyla.move (yylookahead);
           }
+#if YY_EXCEPTIONS
         catch (const syntax_error& yyexc)
           {
+            YYCDEBUG << "Caught exception: " << yyexc.what() << '\n';
             error (yyexc);
             goto yyerrlab1;
           }
+#endif // YY_EXCEPTIONS
       }
     YY_SYMBOL_PRINT ("Next token is", yyla);
 
+    if (yyla.kind () == symbol_kind::S_YYerror)
+    {
+      // The scanner already issued an error message, process directly
+      // to error recovery.  But do not keep the error token as
+      // lookahead, it is too special and may lead us to an endless
+      // loop in error recovery. */
+      yyla.kind_ = symbol_kind::S_YYUNDEF;
+      goto yyerrlab1;
+    }
+
     /* If the proper action on seeing token YYLA.TYPE is to reduce or
        to detect an error, take that action.  */
-    yyn += yyla.type_get ();
-    if (yyn < 0 || yylast_ < yyn || yycheck_[yyn] != yyla.type_get ())
-      goto yydefault;
+    yyn += yyla.kind ();
+    if (yyn < 0 || yylast_ < yyn || yycheck_[yyn] != yyla.kind ())
+      {
+        goto yydefault;
+      }
 
     // Reduce or error.
     yyn = yytable_[yyn];
@@ -638,106 +806,108 @@ namespace  sqf { namespace sqc { namespace bison  {
       --yyerrstatus_;
 
     // Shift the lookahead token.
-    yypush_ ("Shifting", yyn, yyla);
+    yypush_ ("Shifting", state_type (yyn), YY_MOVE (yyla));
     goto yynewstate;
+
 
   /*-----------------------------------------------------------.
   | yydefault -- do the default action for the current state.  |
   `-----------------------------------------------------------*/
   yydefault:
-    yyn = yydefact_[yystack_[0].state];
+    yyn = yydefact_[+yystack_[0].state];
     if (yyn == 0)
       goto yyerrlab;
     goto yyreduce;
 
+
   /*-----------------------------.
-  | yyreduce -- Do a reduction.  |
+  | yyreduce -- do a reduction.  |
   `-----------------------------*/
   yyreduce:
     yylen = yyr2_[yyn];
     {
       stack_symbol_type yylhs;
-      yylhs.state = yy_lr_goto_state_(yystack_[yylen].state, yyr1_[yyn]);
+      yylhs.state = yy_lr_goto_state_ (yystack_[yylen].state, yyr1_[yyn]);
       /* Variants are always initialized to an empty instance of the
          correct type. The default '$$ = $1' action is NOT applied
          when using variants.  */
-        switch (yyr1_[yyn])
+      switch (yyr1_[yyn])
     {
-      case 74: // filehead
-      case 75: // statements
-      case 76: // statement
-      case 77: // assignment
-      case 78: // vardecl
-      case 79: // funcdecl
-      case 80: // function
-      case 81: // funchead
-      case 82: // arglist
-      case 83: // argitem
-      case 84: // if
-      case 85: // for
-      case 86: // while
-      case 87: // trycatch
-      case 88: // switch
-      case 89: // caselist
-      case 90: // case
-      case 91: // exp01
-      case 92: // exp02
-      case 93: // exp03
-      case 94: // exp04
-      case 95: // exp05
-      case 96: // exp06
-      case 97: // exp07
-      case 98: // exp08
-      case 99: // exp09
-      case 100: // arrget
-      case 101: // call
-      case 102: // objget
-      case 103: // expp
-      case 104: // obj
-      case 105: // obj_item
-      case 106: // obj_items
-      case 107: // codeblock
-      case 108: // value
-      case 109: // array
-      case 110: // explist
-      case 111: // format_string
-      case 112: // format_string_match
-        yylhs.value.build< sqf::sqc::bison::astnode > ();
+      case symbol_kind::S_filehead: // filehead
+      case symbol_kind::S_statements: // statements
+      case symbol_kind::S_statement: // statement
+      case symbol_kind::S_assignment: // assignment
+      case symbol_kind::S_vardecl: // vardecl
+      case symbol_kind::S_funcdecl: // funcdecl
+      case symbol_kind::S_function: // function
+      case symbol_kind::S_funchead: // funchead
+      case symbol_kind::S_arglist: // arglist
+      case symbol_kind::S_argitem: // argitem
+      case symbol_kind::S_if: // if
+      case symbol_kind::S_for: // for
+      case symbol_kind::S_while: // while
+      case symbol_kind::S_trycatch: // trycatch
+      case symbol_kind::S_switch: // switch
+      case symbol_kind::S_caselist: // caselist
+      case symbol_kind::S_case: // case
+      case symbol_kind::S_exp01: // exp01
+      case symbol_kind::S_exp02: // exp02
+      case symbol_kind::S_exp03: // exp03
+      case symbol_kind::S_exp04: // exp04
+      case symbol_kind::S_exp05: // exp05
+      case symbol_kind::S_exp06: // exp06
+      case symbol_kind::S_exp07: // exp07
+      case symbol_kind::S_exp08: // exp08
+      case symbol_kind::S_exp09: // exp09
+      case symbol_kind::S_arrget: // arrget
+      case symbol_kind::S_call: // call
+      case symbol_kind::S_objget: // objget
+      case symbol_kind::S_expp: // expp
+      case symbol_kind::S_obj: // obj
+      case symbol_kind::S_obj_item: // obj_item
+      case symbol_kind::S_obj_items: // obj_items
+      case symbol_kind::S_codeblock: // codeblock
+      case symbol_kind::S_value: // value
+      case symbol_kind::S_array: // array
+      case symbol_kind::S_explist: // explist
+      case symbol_kind::S_format_string: // format_string
+      case symbol_kind::S_format_string_match: // format_string_match
+        yylhs.value.emplace< sqf::sqc::bison::astnode > ();
         break;
 
-      case 40: // "be"
-      case 41: // "="
-      case 42: // "&&"
-      case 43: // "/"
-      case 44: // "/="
-      case 45: // "*"
-      case 46: // "*="
-      case 47: // "%"
-      case 48: // "||"
-      case 49: // ":"
-      case 50: // "+"
-      case 51: // "++"
-      case 52: // "+="
-      case 53: // "-"
-      case 54: // "--"
-      case 55: // "-="
-      case 56: // "<="
-      case 57: // "<"
-      case 58: // ">="
-      case 59: // ">>"
-      case 60: // ">"
-      case 61: // "==="
-      case 62: // "=="
-      case 63: // "!=="
-      case 64: // "!="
-      case 65: // "!"
-      case 66: // NUMBER
-      case 67: // IDENT
-      case 68: // STRING
-      case 69: // FORMAT_STRING_START
-      case 70: // FORMAT_STRING_CONTINUE
-      case 71: // FORMAT_STRING_FINAL
-        yylhs.value.build< tokenizer::token > ();
+      case symbol_kind::S_BE: // "be"
+      case symbol_kind::S_EQUAL: // "="
+      case symbol_kind::S_ANDAND: // "&&"
+      case symbol_kind::S_SLASH: // "/"
+      case symbol_kind::S_SLASHASSIGN: // "/="
+      case symbol_kind::S_STAR: // "*"
+      case symbol_kind::S_STARASSIGN: // "*="
+      case symbol_kind::S_PERCENT: // "%"
+      case symbol_kind::S_VLINEVLINE: // "||"
+      case symbol_kind::S_COLON: // ":"
+      case symbol_kind::S_PLUS: // "+"
+      case symbol_kind::S_PLUSPLUS: // "++"
+      case symbol_kind::S_PLUSASSIGN: // "+="
+      case symbol_kind::S_MINUS: // "-"
+      case symbol_kind::S_MINUSMINUS: // "--"
+      case symbol_kind::S_MINUSASSIGN: // "-="
+      case symbol_kind::S_LTEQUAL: // "<="
+      case symbol_kind::S_LT: // "<"
+      case symbol_kind::S_GTEQUAL: // ">="
+      case symbol_kind::S_GTGT: // ">>"
+      case symbol_kind::S_GT: // ">"
+      case symbol_kind::S_EQUALEQUALEQUAL: // "==="
+      case symbol_kind::S_EQUALEQUAL: // "=="
+      case symbol_kind::S_EXCLAMATIONMARKEQUALEQUAL: // "!=="
+      case symbol_kind::S_EXCLAMATIONMARKEQUAL: // "!="
+      case symbol_kind::S_EXCLAMATIONMARK: // "!"
+      case symbol_kind::S_NUMBER: // NUMBER
+      case symbol_kind::S_IDENT: // IDENT
+      case symbol_kind::S_STRING: // STRING
+      case symbol_kind::S_FORMAT_STRING_START: // FORMAT_STRING_START
+      case symbol_kind::S_FORMAT_STRING_CONTINUE: // FORMAT_STRING_CONTINUE
+      case symbol_kind::S_FORMAT_STRING_FINAL: // FORMAT_STRING_FINAL
+        yylhs.value.emplace< tokenizer::token > ();
         break;
 
       default:
@@ -745,920 +915,927 @@ namespace  sqf { namespace sqc { namespace bison  {
     }
 
 
-      // Compute the default @$.
+      // Default location.
       {
-        slice<stack_symbol_type, stack_type> slice (yystack_, yylen);
-        YYLLOC_DEFAULT (yylhs.location, slice, yylen);
+        stack_type::slice range (yystack_, yylen);
+        YYLLOC_DEFAULT (yylhs.location, range, yylen);
+        yyerror_range[1].location = yylhs.location;
       }
 
       // Perform the reduction.
       YY_REDUCE_PRINT (yyn);
+#if YY_EXCEPTIONS
       try
+#endif // YY_EXCEPTIONS
         {
           switch (yyn)
             {
-  case 3:
-#line 263 "parser.y" // lalr1.cc:859
-    { result = sqf::sqc::bison::astnode{}; result.append(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); result.append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 764 "parser.tab.cc" // lalr1.cc:859
+  case 3: // start: filehead statements
+#line 263 "parser.y"
+                                                  { result = sqf::sqc::bison::astnode{}; result.append(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); result.append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 937 "parser.tab.cc"
     break;
 
-  case 4:
-#line 264 "parser.y" // lalr1.cc:859
-    { result = sqf::sqc::bison::astnode{}; result.append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 770 "parser.tab.cc" // lalr1.cc:859
+  case 4: // start: statements
+#line 264 "parser.y"
+                                                  { result = sqf::sqc::bison::astnode{}; result.append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 943 "parser.tab.cc"
     break;
 
-  case 5:
-#line 267 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[0].value.as< sqf::sqc::bison::astnode > (); }
-#line 776 "parser.tab.cc" // lalr1.cc:859
+  case 5: // filehead: "params" funchead
+#line 267 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[0].value.as < sqf::sqc::bison::astnode > (); }
+#line 949 "parser.tab.cc"
     break;
 
-  case 6:
-#line 270 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::STATEMENTS, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 782 "parser.tab.cc" // lalr1.cc:859
+  case 6: // statements: statement
+#line 270 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::STATEMENTS, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 955 "parser.tab.cc"
     break;
 
-  case 7:
-#line 271 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[1].value.as< sqf::sqc::bison::astnode > (); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 788 "parser.tab.cc" // lalr1.cc:859
+  case 7: // statements: statements statement
+#line 271 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[1].value.as < sqf::sqc::bison::astnode > (); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 961 "parser.tab.cc"
     break;
 
-  case 8:
-#line 274 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::RETURN, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); }
-#line 794 "parser.tab.cc" // lalr1.cc:859
+  case 8: // statement: "return" exp01 ";"
+#line 274 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::RETURN, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); }
+#line 967 "parser.tab.cc"
     break;
 
-  case 9:
-#line 275 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::RETURN, tokenizer.create_token() }; }
-#line 800 "parser.tab.cc" // lalr1.cc:859
+  case 9: // statement: "return" ";"
+#line 275 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::RETURN, tokenizer.create_token() }; }
+#line 973 "parser.tab.cc"
     break;
 
-  case 10:
-#line 276 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::THROW, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); }
-#line 806 "parser.tab.cc" // lalr1.cc:859
+  case 10: // statement: "throw" exp01 ";"
+#line 276 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::THROW, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); }
+#line 979 "parser.tab.cc"
     break;
 
-  case 11:
-#line 277 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[1].value.as< sqf::sqc::bison::astnode > (); }
-#line 812 "parser.tab.cc" // lalr1.cc:859
+  case 11: // statement: vardecl ";"
+#line 277 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[1].value.as < sqf::sqc::bison::astnode > (); }
+#line 985 "parser.tab.cc"
     break;
 
-  case 12:
-#line 278 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[0].value.as< sqf::sqc::bison::astnode > (); }
-#line 818 "parser.tab.cc" // lalr1.cc:859
+  case 12: // statement: funcdecl
+#line 278 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[0].value.as < sqf::sqc::bison::astnode > (); }
+#line 991 "parser.tab.cc"
     break;
 
-  case 13:
-#line 279 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[0].value.as< sqf::sqc::bison::astnode > (); }
-#line 824 "parser.tab.cc" // lalr1.cc:859
+  case 13: // statement: if
+#line 279 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[0].value.as < sqf::sqc::bison::astnode > (); }
+#line 997 "parser.tab.cc"
     break;
 
-  case 14:
-#line 280 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[0].value.as< sqf::sqc::bison::astnode > (); }
-#line 830 "parser.tab.cc" // lalr1.cc:859
+  case 14: // statement: for
+#line 280 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[0].value.as < sqf::sqc::bison::astnode > (); }
+#line 1003 "parser.tab.cc"
     break;
 
-  case 15:
-#line 281 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[0].value.as< sqf::sqc::bison::astnode > (); }
-#line 836 "parser.tab.cc" // lalr1.cc:859
+  case 15: // statement: while
+#line 281 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[0].value.as < sqf::sqc::bison::astnode > (); }
+#line 1009 "parser.tab.cc"
     break;
 
-  case 16:
-#line 282 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[0].value.as< sqf::sqc::bison::astnode > (); }
-#line 842 "parser.tab.cc" // lalr1.cc:859
+  case 16: // statement: trycatch
+#line 282 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[0].value.as < sqf::sqc::bison::astnode > (); }
+#line 1015 "parser.tab.cc"
     break;
 
-  case 17:
-#line 283 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[0].value.as< sqf::sqc::bison::astnode > (); }
-#line 848 "parser.tab.cc" // lalr1.cc:859
+  case 17: // statement: switch
+#line 283 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[0].value.as < sqf::sqc::bison::astnode > (); }
+#line 1021 "parser.tab.cc"
     break;
 
-  case 18:
-#line 284 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[1].value.as< sqf::sqc::bison::astnode > (); }
-#line 854 "parser.tab.cc" // lalr1.cc:859
+  case 18: // statement: assignment ";"
+#line 284 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[1].value.as < sqf::sqc::bison::astnode > (); }
+#line 1027 "parser.tab.cc"
     break;
 
-  case 19:
-#line 285 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[1].value.as< sqf::sqc::bison::astnode > (); }
-#line 860 "parser.tab.cc" // lalr1.cc:859
+  case 19: // statement: exp01 ";"
+#line 285 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[1].value.as < sqf::sqc::bison::astnode > (); }
+#line 1033 "parser.tab.cc"
     break;
 
-  case 20:
-#line 286 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; }
-#line 866 "parser.tab.cc" // lalr1.cc:859
+  case 20: // statement: ";"
+#line 286 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; }
+#line 1039 "parser.tab.cc"
     break;
 
-  case 21:
-#line 287 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; }
-#line 872 "parser.tab.cc" // lalr1.cc:859
+  case 21: // statement: error
+#line 287 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; }
+#line 1045 "parser.tab.cc"
     break;
 
-  case 22:
-#line 290 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::ASSIGNMENT, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< tokenizer::token > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 878 "parser.tab.cc" // lalr1.cc:859
+  case 22: // assignment: IDENT "=" exp01
+#line 290 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::ASSIGNMENT, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < tokenizer::token > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1051 "parser.tab.cc"
     break;
 
-  case 23:
-#line 291 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::ASSIGNMENT_PLUS, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< tokenizer::token > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 884 "parser.tab.cc" // lalr1.cc:859
+  case 23: // assignment: IDENT "+=" exp01
+#line 291 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::ASSIGNMENT_PLUS, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < tokenizer::token > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1057 "parser.tab.cc"
     break;
 
-  case 24:
-#line 292 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::ASSIGNMENT_MINUS, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< tokenizer::token > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 890 "parser.tab.cc" // lalr1.cc:859
+  case 24: // assignment: IDENT "-=" exp01
+#line 292 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::ASSIGNMENT_MINUS, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < tokenizer::token > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1063 "parser.tab.cc"
     break;
 
-  case 25:
-#line 293 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::ASSIGNMENT_STAR, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< tokenizer::token > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 896 "parser.tab.cc" // lalr1.cc:859
+  case 25: // assignment: IDENT "*=" exp01
+#line 293 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::ASSIGNMENT_STAR, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < tokenizer::token > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1069 "parser.tab.cc"
     break;
 
-  case 26:
-#line 294 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::ASSIGNMENT_SLASH, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< tokenizer::token > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 902 "parser.tab.cc" // lalr1.cc:859
+  case 26: // assignment: IDENT "/=" exp01
+#line 294 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::ASSIGNMENT_SLASH, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < tokenizer::token > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1075 "parser.tab.cc"
     break;
 
-  case 27:
-#line 295 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_ARRAY_SET, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 908 "parser.tab.cc" // lalr1.cc:859
+  case 27: // assignment: arrget "=" exp01
+#line 295 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_ARRAY_SET, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1081 "parser.tab.cc"
     break;
 
-  case 28:
-#line 296 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_ARRAY_SET_PLUS, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 914 "parser.tab.cc" // lalr1.cc:859
+  case 28: // assignment: arrget "+=" exp01
+#line 296 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_ARRAY_SET_PLUS, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1087 "parser.tab.cc"
     break;
 
-  case 29:
-#line 297 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_ARRAY_SET_MINUS, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 920 "parser.tab.cc" // lalr1.cc:859
+  case 29: // assignment: arrget "-=" exp01
+#line 297 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_ARRAY_SET_MINUS, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1093 "parser.tab.cc"
     break;
 
-  case 30:
-#line 298 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_ARRAY_SET_STAR, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 926 "parser.tab.cc" // lalr1.cc:859
+  case 30: // assignment: arrget "*=" exp01
+#line 298 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_ARRAY_SET_STAR, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1099 "parser.tab.cc"
     break;
 
-  case 31:
-#line 299 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_ARRAY_SET_SLASH, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 932 "parser.tab.cc" // lalr1.cc:859
+  case 31: // assignment: arrget "/=" exp01
+#line 299 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_ARRAY_SET_SLASH, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1105 "parser.tab.cc"
     break;
 
-  case 32:
-#line 300 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_ACCESS_SET, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 938 "parser.tab.cc" // lalr1.cc:859
+  case 32: // assignment: objget "=" exp01
+#line 300 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_ACCESS_SET, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1111 "parser.tab.cc"
     break;
 
-  case 33:
-#line 301 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_ACCESS_SET_PLUS, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 944 "parser.tab.cc" // lalr1.cc:859
+  case 33: // assignment: objget "+=" exp01
+#line 301 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_ACCESS_SET_PLUS, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1117 "parser.tab.cc"
     break;
 
-  case 34:
-#line 302 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_ACCESS_SET_MINUS, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 950 "parser.tab.cc" // lalr1.cc:859
+  case 34: // assignment: objget "-=" exp01
+#line 302 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_ACCESS_SET_MINUS, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1123 "parser.tab.cc"
     break;
 
-  case 35:
-#line 303 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_ACCESS_SET_STAR, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 956 "parser.tab.cc" // lalr1.cc:859
+  case 35: // assignment: objget "*=" exp01
+#line 303 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_ACCESS_SET_STAR, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1129 "parser.tab.cc"
     break;
 
-  case 36:
-#line 304 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_ACCESS_SET_SLASH, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 962 "parser.tab.cc" // lalr1.cc:859
+  case 36: // assignment: objget "/=" exp01
+#line 304 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_ACCESS_SET_SLASH, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1135 "parser.tab.cc"
     break;
 
-  case 37:
-#line 307 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::DECLARATION, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< tokenizer::token > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 968 "parser.tab.cc" // lalr1.cc:859
+  case 37: // vardecl: "let" IDENT "=" exp01
+#line 307 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::DECLARATION, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < tokenizer::token > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1141 "parser.tab.cc"
     break;
 
-  case 38:
-#line 308 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::DECLARATION, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< tokenizer::token > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 974 "parser.tab.cc" // lalr1.cc:859
+  case 38: // vardecl: "let" IDENT "be" exp01
+#line 308 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::DECLARATION, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < tokenizer::token > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1147 "parser.tab.cc"
     break;
 
-  case 39:
-#line 309 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::FORWARD_DECLARATION, yystack_[0].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< tokenizer::token > ()); }
-#line 980 "parser.tab.cc" // lalr1.cc:859
+  case 39: // vardecl: "let" IDENT
+#line 309 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::FORWARD_DECLARATION, yystack_[0].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < tokenizer::token > ()); }
+#line 1153 "parser.tab.cc"
     break;
 
-  case 40:
-#line 310 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::DECLARATION, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< tokenizer::token > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 986 "parser.tab.cc" // lalr1.cc:859
+  case 40: // vardecl: "private" IDENT "=" exp01
+#line 310 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::DECLARATION, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < tokenizer::token > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1159 "parser.tab.cc"
     break;
 
-  case 41:
-#line 311 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::DECLARATION, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< tokenizer::token > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 992 "parser.tab.cc" // lalr1.cc:859
+  case 41: // vardecl: "private" IDENT "be" exp01
+#line 311 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::DECLARATION, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < tokenizer::token > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1165 "parser.tab.cc"
     break;
 
-  case 42:
-#line 312 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::FORWARD_DECLARATION, yystack_[0].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< tokenizer::token > ()); }
-#line 998 "parser.tab.cc" // lalr1.cc:859
+  case 42: // vardecl: "private" IDENT
+#line 312 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::FORWARD_DECLARATION, yystack_[0].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < tokenizer::token > ()); }
+#line 1171 "parser.tab.cc"
     break;
 
-  case 43:
-#line 315 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::FUNCTION_DECLARATION, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< tokenizer::token > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1004 "parser.tab.cc" // lalr1.cc:859
+  case 43: // funcdecl: "function" IDENT funchead codeblock
+#line 315 "parser.y"
+                                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::FUNCTION_DECLARATION, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < tokenizer::token > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1177 "parser.tab.cc"
     break;
 
-  case 44:
-#line 316 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::FINAL_FUNCTION_DECLARATION, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< tokenizer::token > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1010 "parser.tab.cc" // lalr1.cc:859
+  case 44: // funcdecl: "final" "function" IDENT funchead codeblock
+#line 316 "parser.y"
+                                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::FINAL_FUNCTION_DECLARATION, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < tokenizer::token > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1183 "parser.tab.cc"
     break;
 
-  case 45:
-#line 319 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::FUNCTION, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1016 "parser.tab.cc" // lalr1.cc:859
+  case 45: // function: "function" funchead codeblock
+#line 319 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::FUNCTION, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1189 "parser.tab.cc"
     break;
 
-  case 46:
-#line 322 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::ARGLIST, tokenizer.create_token() }; }
-#line 1022 "parser.tab.cc" // lalr1.cc:859
+  case 46: // funchead: "(" ")"
+#line 322 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::ARGLIST, tokenizer.create_token() }; }
+#line 1195 "parser.tab.cc"
     break;
 
-  case 47:
-#line 323 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::ARGLIST, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append_children(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1028 "parser.tab.cc" // lalr1.cc:859
+  case 47: // funchead: "(" arglist ")"
+#line 323 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::ARGLIST, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append_children(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1201 "parser.tab.cc"
     break;
 
-  case 48:
-#line 326 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1034 "parser.tab.cc" // lalr1.cc:859
+  case 48: // arglist: argitem
+#line 326 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1207 "parser.tab.cc"
     break;
 
-  case 49:
-#line 327 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1040 "parser.tab.cc" // lalr1.cc:859
+  case 49: // arglist: argitem ","
+#line 327 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1213 "parser.tab.cc"
     break;
 
-  case 50:
-#line 328 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append_children(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1046 "parser.tab.cc" // lalr1.cc:859
+  case 50: // arglist: argitem "," arglist
+#line 328 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append_children(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1219 "parser.tab.cc"
     break;
 
-  case 51:
-#line 330 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::ARGITEM, yystack_[0].value.as< tokenizer::token > () }; }
-#line 1052 "parser.tab.cc" // lalr1.cc:859
+  case 51: // argitem: IDENT
+#line 330 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::ARGITEM, yystack_[0].value.as < tokenizer::token > () }; }
+#line 1225 "parser.tab.cc"
     break;
 
-  case 52:
-#line 331 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::ARGITEM_DEFAULT, yystack_[2].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1058 "parser.tab.cc" // lalr1.cc:859
+  case 52: // argitem: IDENT "=" exp01
+#line 331 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::ARGITEM_DEFAULT, yystack_[2].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1231 "parser.tab.cc"
     break;
 
-  case 53:
-#line 332 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::ARGITEM_TYPE, yystack_[0].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[1].value.as< tokenizer::token > ()); }
-#line 1064 "parser.tab.cc" // lalr1.cc:859
+  case 53: // argitem: IDENT IDENT
+#line 332 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::ARGITEM_TYPE, yystack_[0].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[1].value.as < tokenizer::token > ()); }
+#line 1237 "parser.tab.cc"
     break;
 
-  case 54:
-#line 333 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::ARGITEM_TYPE_DEFAULT, yystack_[2].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[3].value.as< tokenizer::token > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1070 "parser.tab.cc" // lalr1.cc:859
+  case 54: // argitem: IDENT IDENT "=" exp01
+#line 333 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::ARGITEM_TYPE_DEFAULT, yystack_[2].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[3].value.as < tokenizer::token > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1243 "parser.tab.cc"
     break;
 
-  case 55:
-#line 334 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::ARGITEM_EMPLACE, yystack_[2].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< tokenizer::token > ()); }
-#line 1076 "parser.tab.cc" // lalr1.cc:859
+  case 55: // argitem: IDENT ":" STRING
+#line 334 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::ARGITEM_EMPLACE, yystack_[2].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < tokenizer::token > ()); }
+#line 1249 "parser.tab.cc"
     break;
 
-  case 56:
-#line 337 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::IF, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1082 "parser.tab.cc" // lalr1.cc:859
+  case 56: // if: "if" "(" exp01 ")" codeblock
+#line 337 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::IF, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1255 "parser.tab.cc"
     break;
 
-  case 57:
-#line 338 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::IFELSE, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[4].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1088 "parser.tab.cc" // lalr1.cc:859
+  case 57: // if: "if" "(" exp01 ")" codeblock "else" codeblock
+#line 338 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::IFELSE, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[4].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1261 "parser.tab.cc"
     break;
 
-  case 58:
-#line 341 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::FOR, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[5].value.as< tokenizer::token > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[3].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1094 "parser.tab.cc" // lalr1.cc:859
+  case 58: // for: "for" IDENT "from" exp01 "to" exp01 codeblock
+#line 341 "parser.y"
+                                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::FOR, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[5].value.as < tokenizer::token > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[3].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1267 "parser.tab.cc"
     break;
 
-  case 59:
-#line 342 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::FORSTEP, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[7].value.as< tokenizer::token > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[5].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[3].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1100 "parser.tab.cc" // lalr1.cc:859
+  case 59: // for: "for" IDENT "from" exp01 "to" exp01 "step" exp01 codeblock
+#line 342 "parser.y"
+                                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::FORSTEP, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[7].value.as < tokenizer::token > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[5].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[3].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1273 "parser.tab.cc"
     break;
 
-  case 60:
-#line 343 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::FOREACH, yystack_[3].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[4].value.as< tokenizer::token > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1106 "parser.tab.cc" // lalr1.cc:859
+  case 60: // for: "for" "(" IDENT ":" exp01 ")" codeblock
+#line 343 "parser.y"
+                                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::FOREACH, yystack_[3].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[4].value.as < tokenizer::token > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1279 "parser.tab.cc"
     break;
 
-  case 61:
-#line 346 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::WHILE, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1112 "parser.tab.cc" // lalr1.cc:859
+  case 61: // while: "while" "(" exp01 ")" codeblock
+#line 346 "parser.y"
+                                                          { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::WHILE, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1285 "parser.tab.cc"
     break;
 
-  case 62:
-#line 347 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::DOWHILE, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[4].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1118 "parser.tab.cc" // lalr1.cc:859
+  case 62: // while: "do" codeblock "while" "(" exp01 ")"
+#line 347 "parser.y"
+                                                          { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::DOWHILE, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[4].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1291 "parser.tab.cc"
     break;
 
-  case 63:
-#line 350 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::TRYCATCH, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[5].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< tokenizer::token > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1124 "parser.tab.cc" // lalr1.cc:859
+  case 63: // trycatch: "try" codeblock "catch" "(" IDENT ")" codeblock
+#line 350 "parser.y"
+                                                          { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::TRYCATCH, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[5].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < tokenizer::token > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1297 "parser.tab.cc"
     break;
 
-  case 64:
-#line 353 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::SWITCH, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[4].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append_children(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1130 "parser.tab.cc" // lalr1.cc:859
+  case 64: // switch: "switch" "(" exp01 ")" "{" caselist "}"
+#line 353 "parser.y"
+                                                          { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::SWITCH, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[4].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append_children(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1303 "parser.tab.cc"
     break;
 
-  case 65:
-#line 356 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1136 "parser.tab.cc" // lalr1.cc:859
+  case 65: // caselist: case
+#line 356 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1309 "parser.tab.cc"
     break;
 
-  case 66:
-#line 357 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; yylhs.value.as< sqf::sqc::bison::astnode > ().append_children(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1142 "parser.tab.cc" // lalr1.cc:859
+  case 66: // caselist: caselist case
+#line 357 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; yylhs.value.as < sqf::sqc::bison::astnode > ().append_children(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1315 "parser.tab.cc"
     break;
 
-  case 67:
-#line 360 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::CASE, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1148 "parser.tab.cc" // lalr1.cc:859
+  case 67: // case: "case" exp01 ":" codeblock
+#line 360 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::CASE, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1321 "parser.tab.cc"
     break;
 
-  case 68:
-#line 361 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::CASE, yystack_[0].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1154 "parser.tab.cc" // lalr1.cc:859
+  case 68: // case: "case" exp01 ":"
+#line 361 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::CASE, yystack_[0].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1327 "parser.tab.cc"
     break;
 
-  case 69:
-#line 362 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::CASE_DEFAULT, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1160 "parser.tab.cc" // lalr1.cc:859
+  case 69: // case: "default" ":" codeblock
+#line 362 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::CASE_DEFAULT, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1333 "parser.tab.cc"
     break;
 
-  case 70:
-#line 364 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[0].value.as< sqf::sqc::bison::astnode > (); }
-#line 1166 "parser.tab.cc" // lalr1.cc:859
+  case 70: // exp01: exp02
+#line 364 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[0].value.as < sqf::sqc::bison::astnode > (); }
+#line 1339 "parser.tab.cc"
     break;
 
-  case 71:
-#line 365 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_TERNARY, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[4].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1172 "parser.tab.cc" // lalr1.cc:859
+  case 71: // exp01: exp02 "?" exp01 ":" exp01
+#line 365 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_TERNARY, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[4].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1345 "parser.tab.cc"
     break;
 
-  case 72:
-#line 367 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[0].value.as< sqf::sqc::bison::astnode > (); }
-#line 1178 "parser.tab.cc" // lalr1.cc:859
+  case 72: // exp02: exp03
+#line 367 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[0].value.as < sqf::sqc::bison::astnode > (); }
+#line 1351 "parser.tab.cc"
     break;
 
-  case 73:
-#line 368 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_OR, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1184 "parser.tab.cc" // lalr1.cc:859
+  case 73: // exp02: exp02 "||" exp03
+#line 368 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_OR, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1357 "parser.tab.cc"
     break;
 
-  case 74:
-#line 370 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[0].value.as< sqf::sqc::bison::astnode > (); }
-#line 1190 "parser.tab.cc" // lalr1.cc:859
+  case 74: // exp03: exp04
+#line 370 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[0].value.as < sqf::sqc::bison::astnode > (); }
+#line 1363 "parser.tab.cc"
     break;
 
-  case 75:
-#line 371 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_AND, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1196 "parser.tab.cc" // lalr1.cc:859
+  case 75: // exp03: exp03 "&&" exp04
+#line 371 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_AND, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1369 "parser.tab.cc"
     break;
 
-  case 76:
-#line 373 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[0].value.as< sqf::sqc::bison::astnode > (); }
-#line 1202 "parser.tab.cc" // lalr1.cc:859
+  case 76: // exp04: exp05
+#line 373 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[0].value.as < sqf::sqc::bison::astnode > (); }
+#line 1375 "parser.tab.cc"
     break;
 
-  case 77:
-#line 374 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_EQUALEXACT, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1208 "parser.tab.cc" // lalr1.cc:859
+  case 77: // exp04: exp04 "===" exp05
+#line 374 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_EQUALEXACT, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1381 "parser.tab.cc"
     break;
 
-  case 78:
-#line 375 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_NOTEQUALEXACT, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1214 "parser.tab.cc" // lalr1.cc:859
+  case 78: // exp04: exp04 "!==" exp05
+#line 375 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_NOTEQUALEXACT, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1387 "parser.tab.cc"
     break;
 
-  case 79:
-#line 376 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_EQUAL, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1220 "parser.tab.cc" // lalr1.cc:859
+  case 79: // exp04: exp04 "==" exp05
+#line 376 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_EQUAL, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1393 "parser.tab.cc"
     break;
 
-  case 80:
-#line 377 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_NOTEQUAL, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1226 "parser.tab.cc" // lalr1.cc:859
+  case 80: // exp04: exp04 "!=" exp05
+#line 377 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_NOTEQUAL, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1399 "parser.tab.cc"
     break;
 
-  case 81:
-#line 379 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[0].value.as< sqf::sqc::bison::astnode > (); }
-#line 1232 "parser.tab.cc" // lalr1.cc:859
+  case 81: // exp05: exp06
+#line 379 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[0].value.as < sqf::sqc::bison::astnode > (); }
+#line 1405 "parser.tab.cc"
     break;
 
-  case 82:
-#line 380 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_LESSTHAN, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1238 "parser.tab.cc" // lalr1.cc:859
+  case 82: // exp05: exp05 "<" exp06
+#line 380 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_LESSTHAN, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1411 "parser.tab.cc"
     break;
 
-  case 83:
-#line 381 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_LESSTHANEQUAL, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1244 "parser.tab.cc" // lalr1.cc:859
+  case 83: // exp05: exp05 "<=" exp06
+#line 381 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_LESSTHANEQUAL, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1417 "parser.tab.cc"
     break;
 
-  case 84:
-#line 382 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_GREATERTHAN, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1250 "parser.tab.cc" // lalr1.cc:859
+  case 84: // exp05: exp05 ">" exp06
+#line 382 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_GREATERTHAN, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1423 "parser.tab.cc"
     break;
 
-  case 85:
-#line 383 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_GREATERTHANEQUAL, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1256 "parser.tab.cc" // lalr1.cc:859
+  case 85: // exp05: exp05 ">=" exp06
+#line 383 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_GREATERTHANEQUAL, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1429 "parser.tab.cc"
     break;
 
-  case 86:
-#line 384 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_CONFIGNAV, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1262 "parser.tab.cc" // lalr1.cc:859
+  case 86: // exp05: exp05 ">>" exp06
+#line 384 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_CONFIGNAV, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1435 "parser.tab.cc"
     break;
 
-  case 87:
-#line 386 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[0].value.as< sqf::sqc::bison::astnode > (); }
-#line 1268 "parser.tab.cc" // lalr1.cc:859
+  case 87: // exp06: exp07
+#line 386 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[0].value.as < sqf::sqc::bison::astnode > (); }
+#line 1441 "parser.tab.cc"
     break;
 
-  case 88:
-#line 387 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_PLUS, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1274 "parser.tab.cc" // lalr1.cc:859
+  case 88: // exp06: exp06 "+" exp07
+#line 387 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_PLUS, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1447 "parser.tab.cc"
     break;
 
-  case 89:
-#line 388 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_MINUS, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1280 "parser.tab.cc" // lalr1.cc:859
+  case 89: // exp06: exp06 "-" exp07
+#line 388 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_MINUS, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1453 "parser.tab.cc"
     break;
 
-  case 90:
-#line 390 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[0].value.as< sqf::sqc::bison::astnode > (); }
-#line 1286 "parser.tab.cc" // lalr1.cc:859
+  case 90: // exp07: exp08
+#line 390 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[0].value.as < sqf::sqc::bison::astnode > (); }
+#line 1459 "parser.tab.cc"
     break;
 
-  case 91:
-#line 391 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_MULTIPLY, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1292 "parser.tab.cc" // lalr1.cc:859
+  case 91: // exp07: exp07 "*" exp08
+#line 391 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_MULTIPLY, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1465 "parser.tab.cc"
     break;
 
-  case 92:
-#line 392 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_DIVIDE, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1298 "parser.tab.cc" // lalr1.cc:859
+  case 92: // exp07: exp07 "/" exp08
+#line 392 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_DIVIDE, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1471 "parser.tab.cc"
     break;
 
-  case 93:
-#line 393 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_REMAINDER, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1304 "parser.tab.cc" // lalr1.cc:859
+  case 93: // exp07: exp07 "%" exp08
+#line 393 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_REMAINDER, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1477 "parser.tab.cc"
     break;
 
-  case 94:
-#line 395 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[0].value.as< sqf::sqc::bison::astnode > (); }
-#line 1310 "parser.tab.cc" // lalr1.cc:859
+  case 94: // exp08: exp09
+#line 395 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[0].value.as < sqf::sqc::bison::astnode > (); }
+#line 1483 "parser.tab.cc"
     break;
 
-  case 95:
-#line 396 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_NOT, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ());  }
-#line 1316 "parser.tab.cc" // lalr1.cc:859
+  case 95: // exp08: "!" exp08
+#line 396 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_NOT, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ());  }
+#line 1489 "parser.tab.cc"
     break;
 
-  case 96:
-#line 398 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[0].value.as< sqf::sqc::bison::astnode > (); }
-#line 1322 "parser.tab.cc" // lalr1.cc:859
+  case 96: // exp09: expp
+#line 398 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[0].value.as < sqf::sqc::bison::astnode > (); }
+#line 1495 "parser.tab.cc"
     break;
 
-  case 97:
-#line 399 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[0].value.as< sqf::sqc::bison::astnode > (); }
-#line 1328 "parser.tab.cc" // lalr1.cc:859
+  case 97: // exp09: arrget
+#line 399 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[0].value.as < sqf::sqc::bison::astnode > (); }
+#line 1501 "parser.tab.cc"
     break;
 
-  case 98:
-#line 400 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[0].value.as< sqf::sqc::bison::astnode > (); }
-#line 1334 "parser.tab.cc" // lalr1.cc:859
+  case 98: // exp09: objget
+#line 400 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[0].value.as < sqf::sqc::bison::astnode > (); }
+#line 1507 "parser.tab.cc"
     break;
 
-  case 99:
-#line 401 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[0].value.as< sqf::sqc::bison::astnode > (); }
-#line 1340 "parser.tab.cc" // lalr1.cc:859
+  case 99: // exp09: call
+#line 401 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[0].value.as < sqf::sqc::bison::astnode > (); }
+#line 1513 "parser.tab.cc"
     break;
 
-  case 100:
-#line 403 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_RANGE_INDEX, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[4].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1346 "parser.tab.cc" // lalr1.cc:859
+  case 100: // arrget: exp09 "[" exp01 ".." "]"
+#line 403 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_RANGE_INDEX, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[4].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1519 "parser.tab.cc"
     break;
 
-  case 101:
-#line 404 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_RANGE_INDEX_LENGTH, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[5].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[3].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1352 "parser.tab.cc" // lalr1.cc:859
+  case 101: // arrget: exp09 "[" exp01 ".." exp01 "]"
+#line 404 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_RANGE_INDEX_LENGTH, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[5].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[3].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1525 "parser.tab.cc"
     break;
 
-  case 102:
-#line 405 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_RANGE_RINDEX_LENGTH, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[6].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[3].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1358 "parser.tab.cc" // lalr1.cc:859
+  case 102: // arrget: exp09 "[" "^" exp01 ".." exp01 "]"
+#line 405 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_RANGE_RINDEX_LENGTH, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[6].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[3].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1531 "parser.tab.cc"
     break;
 
-  case 103:
-#line 406 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_RANGE_INDEX_RLENGTH, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[6].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[4].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1364 "parser.tab.cc" // lalr1.cc:859
+  case 103: // arrget: exp09 "[" exp01 ".." "^" exp01 "]"
+#line 406 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_RANGE_INDEX_RLENGTH, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[6].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[4].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1537 "parser.tab.cc"
     break;
 
-  case 104:
-#line 407 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_RANGE_LENGTH, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[4].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1370 "parser.tab.cc" // lalr1.cc:859
+  case 104: // arrget: exp09 "[" ".." exp01 "]"
+#line 407 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_RANGE_LENGTH, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[4].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1543 "parser.tab.cc"
     break;
 
-  case 105:
-#line 408 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_RANGE_RINDEX, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[5].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1376 "parser.tab.cc" // lalr1.cc:859
+  case 105: // arrget: exp09 "[" "^" exp01 ".." "]"
+#line 408 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_RANGE_RINDEX, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[5].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1549 "parser.tab.cc"
     break;
 
-  case 106:
-#line 409 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_RANGE_RINDEX_RLENGTH, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[7].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[4].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1382 "parser.tab.cc" // lalr1.cc:859
+  case 106: // arrget: exp09 "[" "^" exp01 ".." "^" exp01 "]"
+#line 409 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_RANGE_RINDEX_RLENGTH, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[7].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[4].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1555 "parser.tab.cc"
     break;
 
-  case 107:
-#line 410 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_RANGE_RLENGTH, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[5].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1388 "parser.tab.cc" // lalr1.cc:859
+  case 107: // arrget: exp09 "[" ".." "^" exp01 "]"
+#line 410 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_RANGE_RLENGTH, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[5].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1561 "parser.tab.cc"
     break;
 
-  case 108:
-#line 411 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_ARRAY_GET, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[3].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1394 "parser.tab.cc" // lalr1.cc:859
+  case 108: // arrget: exp09 "[" exp01 "]"
+#line 411 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_ARRAY_GET, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[3].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1567 "parser.tab.cc"
     break;
 
-  case 109:
-#line 413 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_CALL, yystack_[3].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[5].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[3].value.as< tokenizer::token > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1400 "parser.tab.cc" // lalr1.cc:859
+  case 109: // call: exp09 "." IDENT "(" explist ")"
+#line 413 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_CALL, yystack_[3].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[5].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[3].value.as < tokenizer::token > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1573 "parser.tab.cc"
     break;
 
-  case 110:
-#line 414 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_CALL, yystack_[2].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[4].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< tokenizer::token > ()); }
-#line 1406 "parser.tab.cc" // lalr1.cc:859
+  case 110: // call: exp09 "." IDENT "(" ")"
+#line 414 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_CALL, yystack_[2].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[4].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < tokenizer::token > ()); }
+#line 1579 "parser.tab.cc"
     break;
 
-  case 111:
-#line 416 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_ACCESS_GET, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< tokenizer::token > ()); }
-#line 1412 "parser.tab.cc" // lalr1.cc:859
+  case 111: // objget: exp09 "." IDENT
+#line 416 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_ACCESS_GET, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < tokenizer::token > ()); }
+#line 1585 "parser.tab.cc"
     break;
 
-  case 112:
-#line 418 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_UNARY, yystack_[2].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< tokenizer::token > ()); }
-#line 1418 "parser.tab.cc" // lalr1.cc:859
+  case 112: // expp: IDENT "(" ")"
+#line 418 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_UNARY, yystack_[2].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < tokenizer::token > ()); }
+#line 1591 "parser.tab.cc"
     break;
 
-  case 113:
-#line 419 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_UNARY, yystack_[3].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[3].value.as< tokenizer::token > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1424 "parser.tab.cc" // lalr1.cc:859
+  case 113: // expp: IDENT "(" explist ")"
+#line 419 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OP_UNARY, yystack_[3].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[3].value.as < tokenizer::token > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1597 "parser.tab.cc"
     break;
 
-  case 114:
-#line 420 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::INC_PRE, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(sqf::sqc::bison::astnode{ astkind::GET_VARIABLE, yystack_[0].value.as< tokenizer::token > () }); }
-#line 1430 "parser.tab.cc" // lalr1.cc:859
+  case 114: // expp: "++" IDENT
+#line 420 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::INC_PRE, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(sqf::sqc::bison::astnode{ astkind::GET_VARIABLE, yystack_[0].value.as < tokenizer::token > () }); }
+#line 1603 "parser.tab.cc"
     break;
 
-  case 115:
-#line 421 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::DEC_PRE, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(sqf::sqc::bison::astnode{ astkind::GET_VARIABLE, yystack_[0].value.as< tokenizer::token > () }); }
-#line 1436 "parser.tab.cc" // lalr1.cc:859
+  case 115: // expp: "--" IDENT
+#line 421 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::DEC_PRE, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(sqf::sqc::bison::astnode{ astkind::GET_VARIABLE, yystack_[0].value.as < tokenizer::token > () }); }
+#line 1609 "parser.tab.cc"
     break;
 
-  case 116:
-#line 422 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::INC_POST, yystack_[0].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(sqf::sqc::bison::astnode{ astkind::GET_VARIABLE, yystack_[1].value.as< tokenizer::token > () }); }
-#line 1442 "parser.tab.cc" // lalr1.cc:859
+  case 116: // expp: IDENT "++"
+#line 422 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::INC_POST, yystack_[0].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(sqf::sqc::bison::astnode{ astkind::GET_VARIABLE, yystack_[1].value.as < tokenizer::token > () }); }
+#line 1615 "parser.tab.cc"
     break;
 
-  case 117:
-#line 423 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::DEC_POST, yystack_[0].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(sqf::sqc::bison::astnode{ astkind::GET_VARIABLE, yystack_[1].value.as< tokenizer::token > () }); }
-#line 1448 "parser.tab.cc" // lalr1.cc:859
+  case 117: // expp: IDENT "--"
+#line 423 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::DEC_POST, yystack_[0].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(sqf::sqc::bison::astnode{ astkind::GET_VARIABLE, yystack_[1].value.as < tokenizer::token > () }); }
+#line 1621 "parser.tab.cc"
     break;
 
-  case 118:
-#line 424 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[1].value.as< sqf::sqc::bison::astnode > (); }
-#line 1454 "parser.tab.cc" // lalr1.cc:859
+  case 118: // expp: "(" exp01 ")"
+#line 424 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[1].value.as < sqf::sqc::bison::astnode > (); }
+#line 1627 "parser.tab.cc"
     break;
 
-  case 119:
-#line 425 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::GET_VARIABLE, yystack_[0].value.as< tokenizer::token > () }; }
-#line 1460 "parser.tab.cc" // lalr1.cc:859
+  case 119: // expp: IDENT
+#line 425 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::GET_VARIABLE, yystack_[0].value.as < tokenizer::token > () }; }
+#line 1633 "parser.tab.cc"
     break;
 
-  case 120:
-#line 426 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[0].value.as< sqf::sqc::bison::astnode > (); }
-#line 1466 "parser.tab.cc" // lalr1.cc:859
+  case 120: // expp: value
+#line 426 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[0].value.as < sqf::sqc::bison::astnode > (); }
+#line 1639 "parser.tab.cc"
     break;
 
-  case 121:
-#line 428 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OBJECT, tokenizer.create_token() }; }
-#line 1472 "parser.tab.cc" // lalr1.cc:859
+  case 121: // obj: "{" "}"
+#line 428 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OBJECT, tokenizer.create_token() }; }
+#line 1645 "parser.tab.cc"
     break;
 
-  case 122:
-#line 429 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OBJECT, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append_children(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1478 "parser.tab.cc" // lalr1.cc:859
+  case 122: // obj: "{" obj_items "}"
+#line 429 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OBJECT, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append_children(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1651 "parser.tab.cc"
     break;
 
-  case 123:
-#line 430 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OBJECT, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append_children(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1484 "parser.tab.cc" // lalr1.cc:859
+  case 123: // obj: "{" obj_items "," "}"
+#line 430 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OBJECT, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append_children(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1657 "parser.tab.cc"
     break;
 
-  case 124:
-#line 432 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OBJECT_ITEM, yystack_[2].value.as< tokenizer::token > () }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1490 "parser.tab.cc" // lalr1.cc:859
+  case 124: // obj_item: IDENT ":" exp01
+#line 432 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OBJECT_ITEM, yystack_[2].value.as < tokenizer::token > () }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1663 "parser.tab.cc"
     break;
 
-  case 125:
-#line 434 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OBJECT_ITEMS, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1496 "parser.tab.cc" // lalr1.cc:859
+  case 125: // obj_items: obj_item
+#line 434 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::OBJECT_ITEMS, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1669 "parser.tab.cc"
     break;
 
-  case 126:
-#line 435 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[2].value.as< sqf::sqc::bison::astnode > (); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1502 "parser.tab.cc" // lalr1.cc:859
+  case 126: // obj_items: obj_items "," obj_item
+#line 435 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[2].value.as < sqf::sqc::bison::astnode > (); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1675 "parser.tab.cc"
     break;
 
-  case 127:
-#line 437 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::CODEBLOCK, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1508 "parser.tab.cc" // lalr1.cc:859
+  case 127: // codeblock: statement
+#line 437 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::CODEBLOCK, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1681 "parser.tab.cc"
     break;
 
-  case 128:
-#line 439 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::CODEBLOCK, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append_children(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1514 "parser.tab.cc" // lalr1.cc:859
+  case 128: // codeblock: "{" statements "}"
+#line 439 "parser.y"
+                                                  { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::CODEBLOCK, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append_children(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1687 "parser.tab.cc"
     break;
 
-  case 129:
-#line 441 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[0].value.as< sqf::sqc::bison::astnode > (); }
-#line 1520 "parser.tab.cc" // lalr1.cc:859
+  case 129: // value: function
+#line 441 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[0].value.as < sqf::sqc::bison::astnode > (); }
+#line 1693 "parser.tab.cc"
     break;
 
-  case 130:
-#line 442 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[0].value.as< sqf::sqc::bison::astnode > (); }
-#line 1526 "parser.tab.cc" // lalr1.cc:859
+  case 130: // value: array
+#line 442 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[0].value.as < sqf::sqc::bison::astnode > (); }
+#line 1699 "parser.tab.cc"
     break;
 
-  case 131:
-#line 443 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[0].value.as< sqf::sqc::bison::astnode > (); }
-#line 1532 "parser.tab.cc" // lalr1.cc:859
+  case 131: // value: format_string
+#line 443 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[0].value.as < sqf::sqc::bison::astnode > (); }
+#line 1705 "parser.tab.cc"
     break;
 
-  case 132:
-#line 444 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = yystack_[0].value.as< sqf::sqc::bison::astnode > (); }
-#line 1538 "parser.tab.cc" // lalr1.cc:859
+  case 132: // value: obj
+#line 444 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = yystack_[0].value.as < sqf::sqc::bison::astnode > (); }
+#line 1711 "parser.tab.cc"
     break;
 
-  case 133:
-#line 445 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::VAL_STRING, yystack_[0].value.as< tokenizer::token > () }; }
-#line 1544 "parser.tab.cc" // lalr1.cc:859
+  case 133: // value: STRING
+#line 445 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::VAL_STRING, yystack_[0].value.as < tokenizer::token > () }; }
+#line 1717 "parser.tab.cc"
     break;
 
-  case 134:
-#line 446 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::VAL_NUMBER, yystack_[0].value.as< tokenizer::token > () }; }
-#line 1550 "parser.tab.cc" // lalr1.cc:859
+  case 134: // value: NUMBER
+#line 446 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::VAL_NUMBER, yystack_[0].value.as < tokenizer::token > () }; }
+#line 1723 "parser.tab.cc"
     break;
 
-  case 135:
-#line 447 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::VAL_TRUE, tokenizer.create_token() }; }
-#line 1556 "parser.tab.cc" // lalr1.cc:859
+  case 135: // value: "true"
+#line 447 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::VAL_TRUE, tokenizer.create_token() }; }
+#line 1729 "parser.tab.cc"
     break;
 
-  case 136:
-#line 448 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::VAL_FALSE, tokenizer.create_token() }; }
-#line 1562 "parser.tab.cc" // lalr1.cc:859
+  case 136: // value: "false"
+#line 448 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::VAL_FALSE, tokenizer.create_token() }; }
+#line 1735 "parser.tab.cc"
     break;
 
-  case 137:
-#line 449 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::VAL_NIL, tokenizer.create_token() }; }
-#line 1568 "parser.tab.cc" // lalr1.cc:859
+  case 137: // value: "nil"
+#line 449 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::VAL_NIL, tokenizer.create_token() }; }
+#line 1741 "parser.tab.cc"
     break;
 
-  case 138:
-#line 450 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::VAL_THIS, tokenizer.create_token() }; }
-#line 1574 "parser.tab.cc" // lalr1.cc:859
+  case 138: // value: "this"
+#line 450 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::VAL_THIS, tokenizer.create_token() }; }
+#line 1747 "parser.tab.cc"
     break;
 
-  case 139:
-#line 452 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::VAL_ARRAY, tokenizer.create_token() }; }
-#line 1580 "parser.tab.cc" // lalr1.cc:859
+  case 139: // array: "[" "]"
+#line 452 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::VAL_ARRAY, tokenizer.create_token() }; }
+#line 1753 "parser.tab.cc"
     break;
 
-  case 140:
-#line 453 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::VAL_ARRAY, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append_children(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1586 "parser.tab.cc" // lalr1.cc:859
+  case 140: // array: "[" explist "]"
+#line 453 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::VAL_ARRAY, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append_children(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1759 "parser.tab.cc"
     break;
 
-  case 141:
-#line 454 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::VAL_ARRAY, tokenizer.create_token() }; yylhs.value.as< sqf::sqc::bison::astnode > ().append_children(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1592 "parser.tab.cc" // lalr1.cc:859
+  case 141: // array: "[" explist "," "]"
+#line 454 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::VAL_ARRAY, tokenizer.create_token() }; yylhs.value.as < sqf::sqc::bison::astnode > ().append_children(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1765 "parser.tab.cc"
     break;
 
-  case 142:
-#line 456 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1598 "parser.tab.cc" // lalr1.cc:859
+  case 142: // explist: exp01
+#line 456 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1771 "parser.tab.cc"
     break;
 
-  case 143:
-#line 457 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; yylhs.value.as< sqf::sqc::bison::astnode > ().append_children(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1604 "parser.tab.cc" // lalr1.cc:859
+  case 143: // explist: explist "," exp01
+#line 457 "parser.y"
+                                      { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; yylhs.value.as < sqf::sqc::bison::astnode > ().append_children(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1777 "parser.tab.cc"
     break;
 
-  case 144:
-#line 459 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::SVAL_FORMAT_STRING }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< tokenizer::token > ());}
-#line 1610 "parser.tab.cc" // lalr1.cc:859
+  case 144: // format_string: FORMAT_STRING_START
+#line 459 "parser.y"
+                                                                           { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::SVAL_FORMAT_STRING }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < tokenizer::token > ());}
+#line 1783 "parser.tab.cc"
     break;
 
-  case 145:
-#line 460 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::SVAL_FORMAT_STRING }; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[1].value.as< tokenizer::token > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append_children(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1616 "parser.tab.cc" // lalr1.cc:859
+  case 145: // format_string: FORMAT_STRING_START format_string_match
+#line 460 "parser.y"
+                                                                           { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{ astkind::SVAL_FORMAT_STRING }; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[1].value.as < tokenizer::token > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append_children(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1789 "parser.tab.cc"
     break;
 
-  case 146:
-#line 462 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; yylhs.value.as< sqf::sqc::bison::astnode > ().append(sqf::sqc::bison::astnode{ astkind::VAL_NIL, tokenizer.create_token() }); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[1].value.as< tokenizer::token > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append_children(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1622 "parser.tab.cc" // lalr1.cc:859
+  case 146: // format_string_match: FORMAT_STRING_CONTINUE format_string_match
+#line 462 "parser.y"
+                                                                           { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; yylhs.value.as < sqf::sqc::bison::astnode > ().append(sqf::sqc::bison::astnode{ astkind::VAL_NIL, tokenizer.create_token() }); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[1].value.as < tokenizer::token > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append_children(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1795 "parser.tab.cc"
     break;
 
-  case 147:
-#line 463 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[2].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[1].value.as< tokenizer::token > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append_children(yystack_[0].value.as< sqf::sqc::bison::astnode > ()); }
-#line 1628 "parser.tab.cc" // lalr1.cc:859
+  case 147: // format_string_match: exp01 FORMAT_STRING_CONTINUE format_string_match
+#line 463 "parser.y"
+                                                                           { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[2].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[1].value.as < tokenizer::token > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append_children(yystack_[0].value.as < sqf::sqc::bison::astnode > ()); }
+#line 1801 "parser.tab.cc"
     break;
 
-  case 148:
-#line 464 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; yylhs.value.as< sqf::sqc::bison::astnode > ().append(sqf::sqc::bison::astnode{ astkind::VAL_NIL, tokenizer.create_token() });yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< tokenizer::token > ());  }
-#line 1634 "parser.tab.cc" // lalr1.cc:859
+  case 148: // format_string_match: FORMAT_STRING_FINAL
+#line 464 "parser.y"
+                                                                           { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; yylhs.value.as < sqf::sqc::bison::astnode > ().append(sqf::sqc::bison::astnode{ astkind::VAL_NIL, tokenizer.create_token() });yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < tokenizer::token > ());  }
+#line 1807 "parser.tab.cc"
     break;
 
-  case 149:
-#line 465 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[1].value.as< sqf::sqc::bison::astnode > ()); yylhs.value.as< sqf::sqc::bison::astnode > ().append(yystack_[0].value.as< tokenizer::token > ()); }
-#line 1640 "parser.tab.cc" // lalr1.cc:859
+  case 149: // format_string_match: exp01 FORMAT_STRING_FINAL
+#line 465 "parser.y"
+                                                                           { yylhs.value.as < sqf::sqc::bison::astnode > () = sqf::sqc::bison::astnode{}; yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[1].value.as < sqf::sqc::bison::astnode > ()); yylhs.value.as < sqf::sqc::bison::astnode > ().append(yystack_[0].value.as < tokenizer::token > ()); }
+#line 1813 "parser.tab.cc"
     break;
 
 
-#line 1644 "parser.tab.cc" // lalr1.cc:859
+#line 1817 "parser.tab.cc"
+
             default:
               break;
             }
         }
+#if YY_EXCEPTIONS
       catch (const syntax_error& yyexc)
         {
+          YYCDEBUG << "Caught exception: " << yyexc.what() << '\n';
           error (yyexc);
           YYERROR;
         }
+#endif // YY_EXCEPTIONS
       YY_SYMBOL_PRINT ("-> $$ =", yylhs);
       yypop_ (yylen);
       yylen = 0;
-      YY_STACK_PRINT ();
 
       // Shift the result of the reduction.
-      yypush_ (YY_NULLPTR, yylhs);
+      yypush_ (YY_NULLPTR, YY_MOVE (yylhs));
     }
     goto yynewstate;
+
 
   /*--------------------------------------.
   | yyerrlab -- here on detecting error.  |
@@ -1668,7 +1845,9 @@ namespace  sqf { namespace sqc { namespace bison  {
     if (!yyerrstatus_)
       {
         ++yynerrs_;
-        error (yyla.location, yysyntax_error_ (yystack_[0].state, yyla));
+        context yyctx (*this, yyla);
+        std::string msg = yysyntax_error_ (yyctx);
+        error (yyla.location, YY_MOVE (msg));
       }
 
 
@@ -1679,7 +1858,7 @@ namespace  sqf { namespace sqc { namespace bison  {
            error, discard it.  */
 
         // Return failure if at end of input.
-        if (yyla.type_get () == yyeof_)
+        if (yyla.kind () == symbol_kind::S_YYEOF)
           YYABORT;
         else if (!yyla.empty ())
           {
@@ -1696,69 +1875,81 @@ namespace  sqf { namespace sqc { namespace bison  {
   | yyerrorlab -- error raised explicitly by YYERROR.  |
   `---------------------------------------------------*/
   yyerrorlab:
-
-    /* Pacify compilers like GCC when the user code never invokes
-       YYERROR and the label yyerrorlab therefore never appears in user
-       code.  */
+    /* Pacify compilers when the user code never invokes YYERROR and
+       the label yyerrorlab therefore never appears in user code.  */
     if (false)
-      goto yyerrorlab;
-    yyerror_range[1].location = yystack_[yylen - 1].location;
+      YYERROR;
+
     /* Do not reclaim the symbols of the rule whose action triggered
        this YYERROR.  */
     yypop_ (yylen);
     yylen = 0;
+    YY_STACK_PRINT ();
     goto yyerrlab1;
+
 
   /*-------------------------------------------------------------.
   | yyerrlab1 -- common code for both syntax error and YYERROR.  |
   `-------------------------------------------------------------*/
   yyerrlab1:
     yyerrstatus_ = 3;   // Each real token shifted decrements this.
+    // Pop stack until we find a state that shifts the error token.
+    for (;;)
+      {
+        yyn = yypact_[+yystack_[0].state];
+        if (!yy_pact_value_is_default_ (yyn))
+          {
+            yyn += symbol_kind::S_YYerror;
+            if (0 <= yyn && yyn <= yylast_
+                && yycheck_[yyn] == symbol_kind::S_YYerror)
+              {
+                yyn = yytable_[yyn];
+                if (0 < yyn)
+                  break;
+              }
+          }
+
+        // Pop the current state because it cannot handle the error token.
+        if (yystack_.size () == 1)
+          YYABORT;
+
+        yyerror_range[1].location = yystack_[0].location;
+        yy_destroy_ ("Error: popping", yystack_[0]);
+        yypop_ ();
+        YY_STACK_PRINT ();
+      }
     {
       stack_symbol_type error_token;
-      for (;;)
-        {
-          yyn = yypact_[yystack_[0].state];
-          if (!yy_pact_value_is_default_ (yyn))
-            {
-              yyn += yyterror_;
-              if (0 <= yyn && yyn <= yylast_ && yycheck_[yyn] == yyterror_)
-                {
-                  yyn = yytable_[yyn];
-                  if (0 < yyn)
-                    break;
-                }
-            }
-
-          // Pop the current state because it cannot handle the error token.
-          if (yystack_.size () == 1)
-            YYABORT;
-
-          yyerror_range[1].location = yystack_[0].location;
-          yy_destroy_ ("Error: popping", yystack_[0]);
-          yypop_ ();
-          YY_STACK_PRINT ();
-        }
 
       yyerror_range[2].location = yyla.location;
       YYLLOC_DEFAULT (error_token.location, yyerror_range, 2);
 
       // Shift the error token.
-      error_token.state = yyn;
-      yypush_ ("Shifting", error_token);
+      error_token.state = state_type (yyn);
+      yypush_ ("Shifting", YY_MOVE (error_token));
     }
     goto yynewstate;
 
-    // Accept.
+
+  /*-------------------------------------.
+  | yyacceptlab -- YYACCEPT comes here.  |
+  `-------------------------------------*/
   yyacceptlab:
     yyresult = 0;
     goto yyreturn;
 
-    // Abort.
+
+  /*-----------------------------------.
+  | yyabortlab -- YYABORT comes here.  |
+  `-----------------------------------*/
   yyabortlab:
     yyresult = 1;
     goto yyreturn;
 
+
+  /*-----------------------------------------------------.
+  | yyreturn -- parsing is finished, return the result.  |
+  `-----------------------------------------------------*/
   yyreturn:
     if (!yyla.empty ())
       yy_destroy_ ("Cleanup: discarding lookahead", yyla);
@@ -1766,6 +1957,7 @@ namespace  sqf { namespace sqc { namespace bison  {
     /* Do not reclaim the symbols of the rule whose action triggered
        this YYABORT or YYACCEPT.  */
     yypop_ (yylen);
+    YY_STACK_PRINT ();
     while (1 < yystack_.size ())
       {
         yy_destroy_ ("Cleanup: popping", yystack_[0]);
@@ -1774,12 +1966,12 @@ namespace  sqf { namespace sqc { namespace bison  {
 
     return yyresult;
   }
+#if YY_EXCEPTIONS
     catch (...)
       {
-        YYCDEBUG << "Exception caught: cleaning lookahead and stack"
-                 << std::endl;
+        YYCDEBUG << "Exception caught: cleaning lookahead and stack\n";
         // Do not try to display the values of the reclaimed symbols,
-        // as their printer might throw an exception.
+        // as their printers might throw an exception.
         if (!yyla.empty ())
           yy_destroy_ (YY_NULLPTR, yyla);
 
@@ -1790,26 +1982,112 @@ namespace  sqf { namespace sqc { namespace bison  {
           }
         throw;
       }
+#endif // YY_EXCEPTIONS
   }
 
   void
   parser::error (const syntax_error& yyexc)
   {
-    error (yyexc.location, yyexc.what());
+    error (yyexc.location, yyexc.what ());
   }
 
-  // Generate an error message.
+  /* Return YYSTR after stripping away unnecessary quotes and
+     backslashes, so that it's suitable for yyerror.  The heuristic is
+     that double-quoting is unnecessary unless the string contains an
+     apostrophe, a comma, or backslash (other than backslash-backslash).
+     YYSTR is taken from yytname.  */
   std::string
-  parser::yysyntax_error_ (state_type yystate, const symbol_type& yyla) const
+  parser::yytnamerr_ (const char *yystr)
   {
-    // Number of reported tokens (one for the "unexpected", one per
-    // "expected").
-    size_t yycount = 0;
-    // Its maximum.
-    enum { YYERROR_VERBOSE_ARGS_MAXIMUM = 5 };
-    // Arguments of yyformat.
-    char const *yyarg[YYERROR_VERBOSE_ARGS_MAXIMUM];
+    if (*yystr == '"')
+      {
+        std::string yyr;
+        char const *yyp = yystr;
 
+        for (;;)
+          switch (*++yyp)
+            {
+            case '\'':
+            case ',':
+              goto do_not_strip_quotes;
+
+            case '\\':
+              if (*++yyp != '\\')
+                goto do_not_strip_quotes;
+              else
+                goto append;
+
+            append:
+            default:
+              yyr += *yyp;
+              break;
+
+            case '"':
+              return yyr;
+            }
+      do_not_strip_quotes: ;
+      }
+
+    return yystr;
+  }
+
+  std::string
+  parser::symbol_name (symbol_kind_type yysymbol)
+  {
+    return yytnamerr_ (yytname_[yysymbol]);
+  }
+
+
+
+  // parser::context.
+  parser::context::context (const parser& yyparser, const symbol_type& yyla)
+    : yyparser_ (yyparser)
+    , yyla_ (yyla)
+  {}
+
+  int
+  parser::context::expected_tokens (symbol_kind_type yyarg[], int yyargn) const
+  {
+    // Actual number of expected tokens
+    int yycount = 0;
+
+    const int yyn = yypact_[+yyparser_.yystack_[0].state];
+    if (!yy_pact_value_is_default_ (yyn))
+      {
+        /* Start YYX at -YYN if negative to avoid negative indexes in
+           YYCHECK.  In other words, skip the first -YYN actions for
+           this state because they are default actions.  */
+        const int yyxbegin = yyn < 0 ? -yyn : 0;
+        // Stay within bounds of both yycheck and yytname.
+        const int yychecklim = yylast_ - yyn + 1;
+        const int yyxend = yychecklim < YYNTOKENS ? yychecklim : YYNTOKENS;
+        for (int yyx = yyxbegin; yyx < yyxend; ++yyx)
+          if (yycheck_[yyx + yyn] == yyx && yyx != symbol_kind::S_YYerror
+              && !yy_table_value_is_error_ (yytable_[yyx + yyn]))
+            {
+              if (!yyarg)
+                ++yycount;
+              else if (yycount == yyargn)
+                return 0;
+              else
+                yyarg[yycount++] = YY_CAST (symbol_kind_type, yyx);
+            }
+      }
+
+    if (yyarg && yycount == 0 && 0 < yyargn)
+      yyarg[0] = symbol_kind::S_YYEMPTY;
+    return yycount;
+  }
+
+
+
+
+
+
+  int
+  parser::yy_syntax_error_arguments_ (const context& yyctx,
+                                                 symbol_kind_type yyarg[], int yyargn) const
+  {
     /* There are many possibilities here to consider:
        - If this state is a consistent state with a default action, then
          the only way this function was invoked is if the default action
@@ -1828,41 +2106,32 @@ namespace  sqf { namespace sqc { namespace bison  {
        - Of course, the expected token list depends on states to have
          correct lookahead information, and it depends on the parser not
          to perform extra reductions after fetching a lookahead from the
-         scanner and before detecting a syntax error.  Thus, state
-         merging (from LALR or IELR) and default reductions corrupt the
-         expected token list.  However, the list is correct for
-         canonical LR with one exception: it will still contain any
-         token that will not be accepted due to an error action in a
-         later state.
+         scanner and before detecting a syntax error.  Thus, state merging
+         (from LALR or IELR) and default reductions corrupt the expected
+         token list.  However, the list is correct for canonical LR with
+         one exception: it will still contain any token that will not be
+         accepted due to an error action in a later state.
     */
-    if (!yyla.empty ())
+
+    if (!yyctx.lookahead ().empty ())
       {
-        int yytoken = yyla.type_get ();
-        yyarg[yycount++] = yytname_[yytoken];
-        int yyn = yypact_[yystate];
-        if (!yy_pact_value_is_default_ (yyn))
-          {
-            /* Start YYX at -YYN if negative to avoid negative indexes in
-               YYCHECK.  In other words, skip the first -YYN actions for
-               this state because they are default actions.  */
-            int yyxbegin = yyn < 0 ? -yyn : 0;
-            // Stay within bounds of both yycheck and yytname.
-            int yychecklim = yylast_ - yyn + 1;
-            int yyxend = yychecklim < yyntokens_ ? yychecklim : yyntokens_;
-            for (int yyx = yyxbegin; yyx < yyxend; ++yyx)
-              if (yycheck_[yyx + yyn] == yyx && yyx != yyterror_
-                  && !yy_table_value_is_error_ (yytable_[yyx + yyn]))
-                {
-                  if (yycount == YYERROR_VERBOSE_ARGS_MAXIMUM)
-                    {
-                      yycount = 1;
-                      break;
-                    }
-                  else
-                    yyarg[yycount++] = yytname_[yyx];
-                }
-          }
+        if (yyarg)
+          yyarg[0] = yyctx.token ();
+        int yyn = yyctx.expected_tokens (yyarg ? yyarg + 1 : yyarg, yyargn - 1);
+        return yyn + 1;
       }
+    return 0;
+  }
+
+  // Generate an error message.
+  std::string
+  parser::yysyntax_error_ (const context& yyctx) const
+  {
+    // Its maximum.
+    enum { YYARGS_MAX = 5 };
+    // Arguments of yyformat.
+    symbol_kind_type yyarg[YYARGS_MAX];
+    int yycount = yy_syntax_error_arguments_ (yyctx, yyarg, YYARGS_MAX);
 
     char const* yyformat = YY_NULLPTR;
     switch (yycount)
@@ -1871,22 +2140,23 @@ namespace  sqf { namespace sqc { namespace bison  {
         case N:                               \
           yyformat = S;                       \
         break
-        YYCASE_(0, YY_("syntax error"));
-        YYCASE_(1, YY_("syntax error, unexpected %s"));
-        YYCASE_(2, YY_("syntax error, unexpected %s, expecting %s"));
-        YYCASE_(3, YY_("syntax error, unexpected %s, expecting %s or %s"));
-        YYCASE_(4, YY_("syntax error, unexpected %s, expecting %s or %s or %s"));
-        YYCASE_(5, YY_("syntax error, unexpected %s, expecting %s or %s or %s or %s"));
+      default: // Avoid compiler warnings.
+        YYCASE_ (0, YY_("syntax error"));
+        YYCASE_ (1, YY_("syntax error, unexpected %s"));
+        YYCASE_ (2, YY_("syntax error, unexpected %s, expecting %s"));
+        YYCASE_ (3, YY_("syntax error, unexpected %s, expecting %s or %s"));
+        YYCASE_ (4, YY_("syntax error, unexpected %s, expecting %s or %s or %s"));
+        YYCASE_ (5, YY_("syntax error, unexpected %s, expecting %s or %s or %s or %s"));
 #undef YYCASE_
       }
 
     std::string yyres;
     // Argument number.
-    size_t yyi = 0;
+    std::ptrdiff_t yyi = 0;
     for (char const* yyp = yyformat; *yyp; ++yyp)
       if (yyp[0] == '%' && yyp[1] == 's' && yyi < yycount)
         {
-          yyres += yytnamerr_ (yyarg[yyi++]);
+          yyres += symbol_name (yyarg[yyi++]);
           ++yyp;
         }
       else
@@ -1899,7 +2169,7 @@ namespace  sqf { namespace sqc { namespace bison  {
 
   const signed char parser::yytable_ninf_ = -69;
 
-  const short int
+  const short
   parser::yypact_[] =
   {
      173,   -98,  1041,  1245,   -37,   -10,    31,   -98,    -8,    15,
@@ -1969,7 +2239,7 @@ namespace  sqf { namespace sqc { namespace bison  {
       66,     0,   102,   103,     0,     0,    69,   106,    59,    67
   };
 
-  const short int
+  const short
   parser::yypgoto_[] =
   {
      -98,   -98,   -98,   -22,     4,   -98,   -98,   -98,   -98,   -13,
@@ -1979,17 +2249,17 @@ namespace  sqf { namespace sqc { namespace bison  {
      -97
   };
 
-  const short int
+  const short
   parser::yydefgoto_[] =
   {
-      -1,    30,    31,    32,    76,    34,    35,    36,    37,    70,
+       0,    30,    31,    32,    76,    34,    35,    36,    37,    70,
      147,   148,    38,    39,    40,    41,    42,   273,   274,    43,
       44,    45,    46,    47,    48,    49,    50,    51,    64,    53,
       65,    55,    56,    85,    86,    77,    57,    58,    90,    59,
      105
   };
 
-  const short int
+  const short
   parser::yytable_[] =
   {
       52,   170,    78,    80,    33,   176,   112,    93,    54,   107,
@@ -2126,7 +2396,7 @@ namespace  sqf { namespace sqc { namespace bison  {
       25,    26,    62,    28,    29
   };
 
-  const short int
+  const short
   parser::yycheck_[] =
   {
        0,    94,    11,    16,     0,   102,    38,    25,     0,    31,
@@ -2263,7 +2533,7 @@ namespace  sqf { namespace sqc { namespace bison  {
       65,    66,    67,    68,    69
   };
 
-  const unsigned char
+  const signed char
   parser::yystos_[] =
   {
        0,     1,     4,     5,     6,     7,     8,     9,    10,    11,
@@ -2298,7 +2568,7 @@ namespace  sqf { namespace sqc { namespace bison  {
       90,    91,    33,    33,    91,    49,   107,    33,   107,   107
   };
 
-  const unsigned char
+  const signed char
   parser::yyr1_[] =
   {
        0,    72,    73,    73,    73,    74,    75,    75,    76,    76,
@@ -2318,7 +2588,7 @@ namespace  sqf { namespace sqc { namespace bison  {
      109,   109,   110,   110,   111,   111,   112,   112,   112,   112
   };
 
-  const unsigned char
+  const signed char
   parser::yyr2_[] =
   {
        0,     2,     0,     2,     1,     2,     1,     2,     3,     2,
@@ -2339,34 +2609,37 @@ namespace  sqf { namespace sqc { namespace bison  {
   };
 
 
-
+#if YYDEBUG || 1
   // YYTNAME[SYMBOL-NUM] -- String name of the symbol SYMBOL-NUM.
-  // First, the terminals, then, starting at \a yyntokens_, nonterminals.
+  // First, the terminals, then, starting at \a YYNTOKENS, nonterminals.
   const char*
   const parser::yytname_[] =
   {
-  "NA", "error", "$undefined", "\"break\"", "\"return\"", "\"throw\"",
-  "\"let\"", "\"function\"", "\"final\"", "\"false\"", "\"for\"", "\"if\"",
-  "\"else\"", "\"from\"", "\"to\"", "\"do\"", "\"try\"", "\"catch\"",
-  "\"step\"", "\"switch\"", "\"case\"", "\"default\"", "\"nil\"",
-  "\"this\"", "\"true\"", "\"params\"", "\"private\"", "\"while\"",
-  "\"{\"", "\"}\"", "\"(\"", "\")\"", "\"[\"", "\"]\"", "\";\"", "\",\"",
-  "\"..\"", "\".\"", "\"?\"", "\"^\"", "\"be\"", "\"=\"", "\"&&\"",
-  "\"/\"", "\"/=\"", "\"*\"", "\"*=\"", "\"%\"", "\"||\"", "\":\"",
-  "\"+\"", "\"++\"", "\"+=\"", "\"-\"", "\"--\"", "\"-=\"", "\"<=\"",
-  "\"<\"", "\">=\"", "\">>\"", "\">\"", "\"===\"", "\"==\"", "\"!==\"",
-  "\"!=\"", "\"!\"", "NUMBER", "IDENT", "STRING", "FORMAT_STRING_START",
-  "FORMAT_STRING_CONTINUE", "FORMAT_STRING_FINAL", "$accept", "start",
-  "filehead", "statements", "statement", "assignment", "vardecl",
-  "funcdecl", "function", "funchead", "arglist", "argitem", "if", "for",
-  "while", "trycatch", "switch", "caselist", "case", "exp01", "exp02",
-  "exp03", "exp04", "exp05", "exp06", "exp07", "exp08", "exp09", "arrget",
-  "call", "objget", "expp", "obj", "obj_item", "obj_items", "codeblock",
-  "value", "array", "explist", "format_string", "format_string_match", YY_NULLPTR
+  "NA", "error", "\"invalid token\"", "\"break\"", "\"return\"",
+  "\"throw\"", "\"let\"", "\"function\"", "\"final\"", "\"false\"",
+  "\"for\"", "\"if\"", "\"else\"", "\"from\"", "\"to\"", "\"do\"",
+  "\"try\"", "\"catch\"", "\"step\"", "\"switch\"", "\"case\"",
+  "\"default\"", "\"nil\"", "\"this\"", "\"true\"", "\"params\"",
+  "\"private\"", "\"while\"", "\"{\"", "\"}\"", "\"(\"", "\")\"", "\"[\"",
+  "\"]\"", "\";\"", "\",\"", "\"..\"", "\".\"", "\"?\"", "\"^\"", "\"be\"",
+  "\"=\"", "\"&&\"", "\"/\"", "\"/=\"", "\"*\"", "\"*=\"", "\"%\"",
+  "\"||\"", "\":\"", "\"+\"", "\"++\"", "\"+=\"", "\"-\"", "\"--\"",
+  "\"-=\"", "\"<=\"", "\"<\"", "\">=\"", "\">>\"", "\">\"", "\"===\"",
+  "\"==\"", "\"!==\"", "\"!=\"", "\"!\"", "NUMBER", "IDENT", "STRING",
+  "FORMAT_STRING_START", "FORMAT_STRING_CONTINUE", "FORMAT_STRING_FINAL",
+  "$accept", "start", "filehead", "statements", "statement", "assignment",
+  "vardecl", "funcdecl", "function", "funchead", "arglist", "argitem",
+  "if", "for", "while", "trycatch", "switch", "caselist", "case", "exp01",
+  "exp02", "exp03", "exp04", "exp05", "exp06", "exp07", "exp08", "exp09",
+  "arrget", "call", "objget", "expp", "obj", "obj_item", "obj_items",
+  "codeblock", "value", "array", "explist", "format_string",
+  "format_string_match", YY_NULLPTR
   };
+#endif
+
 
 #if YYDEBUG
-  const unsigned short int
+  const short
   parser::yyrline_[] =
   {
        0,   262,   262,   263,   264,   267,   270,   271,   274,   275,
@@ -2386,28 +2659,26 @@ namespace  sqf { namespace sqc { namespace bison  {
      453,   454,   456,   457,   459,   460,   462,   463,   464,   465
   };
 
-  // Print the state stack on the debug stream.
   void
-  parser::yystack_print_ ()
+  parser::yy_stack_print_ () const
   {
     *yycdebug_ << "Stack now";
     for (stack_type::const_iterator
            i = yystack_.begin (),
            i_end = yystack_.end ();
          i != i_end; ++i)
-      *yycdebug_ << ' ' << i->state;
-    *yycdebug_ << std::endl;
+      *yycdebug_ << ' ' << int (i->state);
+    *yycdebug_ << '\n';
   }
 
-  // Report on the debug stream that the rule \a yyrule is going to be reduced.
   void
-  parser::yy_reduce_print_ (int yyrule)
+  parser::yy_reduce_print_ (int yyrule) const
   {
-    unsigned int yylno = yyrline_[yyrule];
+    int yylno = yyrline_[yyrule];
     int yynrhs = yyr2_[yyrule];
     // Print the symbols being reduced, and their result.
     *yycdebug_ << "Reducing stack by rule " << yyrule - 1
-               << " (line " << yylno << "):" << std::endl;
+               << " (line " << yylno << "):\n";
     // The symbols being reduced.
     for (int yyi = 0; yyi < yynrhs; yyi++)
       YY_SYMBOL_PRINT ("   $" << yyi + 1 << " =",
@@ -2416,10 +2687,11 @@ namespace  sqf { namespace sqc { namespace bison  {
 #endif // YYDEBUG
 
 
-#line 8 "parser.y" // lalr1.cc:1167
+#line 8 "parser.y"
 } } } //  sqf::sqc::bison 
-#line 2422 "parser.tab.cc" // lalr1.cc:1167
-#line 467 "parser.y" // lalr1.cc:1168
+#line 2693 "parser.tab.cc"
+
+#line 467 "parser.y"
 
 #ifdef __GNUG__
     #pragma GCC diagnostic pop
@@ -2433,16 +2705,16 @@ namespace sqf::sqc::bison
 {
      void parser::error (const location_type& loc, const std::string& msg)
      {
-          actual.__log(logmessage::sqf::ParseError({ fpath, loc.begin.line, loc.begin.column }, msg));
+          actual.__log(logmessage::sqf::ParseError({ fpath, static_cast<size_t>(loc.begin.line), static_cast<size_t>(loc.begin.column) }, msg));
      }
      inline parser::symbol_type yylex (sqf::sqc::tokenizer& tokenizer)
      {
          auto token = tokenizer.next();
          parser::location_type loc;
-         loc.begin.line = token.line;
-         loc.begin.column = token.column;
-         loc.end.line = token.line;
-         loc.end.column = token.column + token.contents.length();
+         loc.begin.line = static_cast<parser::location_type::counter_type>(token.line);
+         loc.begin.column = static_cast<parser::location_type::counter_type>(token.column);
+         loc.end.line = static_cast<parser::location_type::counter_type>(token.line);
+         loc.end.column = static_cast<parser::location_type::counter_type>(token.column + token.contents.length());
 
          switch (token.type)
          {

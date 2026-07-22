@@ -1,13 +1,13 @@
-Terminale, die in Grammatik unbenutzt sind
+Terminals unused in grammar
 
-   INVALID
-   "("
-   ")"
-   ";"
-   "="
+    INVALID
+    "("
+    ")"
+    ";"
+    "="
 
 
-Grammatik
+Grammar
 
     0 $accept: start END_OF_FILE
 
@@ -61,530 +61,543 @@ Grammatik
    34      | "[" "]"
 
 
-Terminale und die Regeln, in denen sie verwendet werden
+Terminals, with rules where they appear
 
-END_OF_FILE (0) 0 1
-error (256) 13
-INVALID (258)
-"false" (259) 26
-"true" (260) 25
-"{" (261) 31 32
-"}" (262) 31 32
-"(" (263)
-")" (264)
-"[" (265) 33 34
-"]" (266) 33 34
-";" (267)
-"," (268) 30
-"=" (269)
-ASSIGN_TO (270) 14
-ASSIGN_TO_LOCAL (271) 15
-GET_VARIABLE (272) 16
-CALL_UNARY (273) 17
-CALL_NULAR (274) 18
-CALL_BINARY (275) 19
-PUSH (276) 20
-END_STATEMENT (277) 21
-IDENT (278) 17 18 19
-NUMBER (279) 23
-HEXNUMBER (280) 24
-STRING (281) 14 15 16 22
-
-
-Nicht-Terminal und die Regeln, in denen sie verwendet werden
-
-$accept (27)
-    auf der linken Seite: 0
-start (28)
-    auf der linken Seite: 1 2, auf der rechten Seite: 0
-statements (29)
-    auf der linken Seite: 3 4, auf der rechten Seite: 2 4 31
-statement (30)
-    auf der linken Seite: 5 6 7 8 9 10 11 12 13, auf der rechten Seite:
-    3 4
-assignto (31)
-    auf der linken Seite: 14, auf der rechten Seite: 5
-assigntolocal (32)
-    auf der linken Seite: 15, auf der rechten Seite: 6
-getvariable (33)
-    auf der linken Seite: 16, auf der rechten Seite: 7
-callunary (34)
-    auf der linken Seite: 17, auf der rechten Seite: 8
-callnular (35)
-    auf der linken Seite: 18, auf der rechten Seite: 9
-callbinary (36)
-    auf der linken Seite: 19, auf der rechten Seite: 10
-push (37)
-    auf der linken Seite: 20, auf der rechten Seite: 11
-endstatement (38)
-    auf der linken Seite: 21, auf der rechten Seite: 12
-value (39)
-    auf der linken Seite: 22 23 24 25 26 27 28, auf der rechten Seite:
-    20 29 30
-exp_list (40)
-    auf der linken Seite: 29 30, auf der rechten Seite: 30 33
-code (41)
-    auf der linken Seite: 31 32, auf der rechten Seite: 27
-array (42)
-    auf der linken Seite: 33 34, auf der rechten Seite: 28
+    END_OF_FILE (0) 0 1
+    error (256) 13
+    INVALID (258)
+    "false" <tokenizer::token> (259) 26
+    "true" <tokenizer::token> (260) 25
+    "{" <tokenizer::token> (261) 31 32
+    "}" <tokenizer::token> (262) 31 32
+    "(" <tokenizer::token> (263)
+    ")" <tokenizer::token> (264)
+    "[" <tokenizer::token> (265) 33 34
+    "]" <tokenizer::token> (266) 33 34
+    ";" <tokenizer::token> (267)
+    "," <tokenizer::token> (268) 30
+    "=" <tokenizer::token> (269)
+    ASSIGN_TO <tokenizer::token> (270) 14
+    ASSIGN_TO_LOCAL <tokenizer::token> (271) 15
+    GET_VARIABLE <tokenizer::token> (272) 16
+    CALL_UNARY <tokenizer::token> (273) 17
+    CALL_NULAR <tokenizer::token> (274) 18
+    CALL_BINARY <tokenizer::token> (275) 19
+    PUSH <tokenizer::token> (276) 20
+    END_STATEMENT <tokenizer::token> (277) 21
+    IDENT <tokenizer::token> (278) 17 18 19
+    NUMBER <tokenizer::token> (279) 23
+    HEXNUMBER <tokenizer::token> (280) 24
+    STRING <tokenizer::token> (281) 14 15 16 22
 
 
-Zustand 0
+Nonterminals, with rules where they appear
+
+    $accept (27)
+        on left: 0
+    start (28)
+        on left: 1 2
+        on right: 0
+    statements <::sqf::parser::assembly::bison::astnode> (29)
+        on left: 3 4
+        on right: 2 4 31
+    statement <::sqf::parser::assembly::bison::astnode> (30)
+        on left: 5 6 7 8 9 10 11 12 13
+        on right: 3 4
+    assignto <::sqf::parser::assembly::bison::astnode> (31)
+        on left: 14
+        on right: 5
+    assigntolocal <::sqf::parser::assembly::bison::astnode> (32)
+        on left: 15
+        on right: 6
+    getvariable <::sqf::parser::assembly::bison::astnode> (33)
+        on left: 16
+        on right: 7
+    callunary <::sqf::parser::assembly::bison::astnode> (34)
+        on left: 17
+        on right: 8
+    callnular <::sqf::parser::assembly::bison::astnode> (35)
+        on left: 18
+        on right: 9
+    callbinary <::sqf::parser::assembly::bison::astnode> (36)
+        on left: 19
+        on right: 10
+    push <::sqf::parser::assembly::bison::astnode> (37)
+        on left: 20
+        on right: 11
+    endstatement <::sqf::parser::assembly::bison::astnode> (38)
+        on left: 21
+        on right: 12
+    value <::sqf::parser::assembly::bison::astnode> (39)
+        on left: 22 23 24 25 26 27 28
+        on right: 20 29 30
+    exp_list <::sqf::parser::assembly::bison::astnode> (40)
+        on left: 29 30
+        on right: 30 33
+    code <::sqf::parser::assembly::bison::astnode> (41)
+        on left: 31 32
+        on right: 27
+    array <::sqf::parser::assembly::bison::astnode> (42)
+        on left: 33 34
+        on right: 28
+
+
+State 0
 
     0 $accept: . start END_OF_FILE
 
-    END_OF_FILE      schiebe und gehe zu Zustand 1 über
-    error            schiebe und gehe zu Zustand 2 über
-    ASSIGN_TO        schiebe und gehe zu Zustand 3 über
-    ASSIGN_TO_LOCAL  schiebe und gehe zu Zustand 4 über
-    GET_VARIABLE     schiebe und gehe zu Zustand 5 über
-    CALL_UNARY       schiebe und gehe zu Zustand 6 über
-    CALL_NULAR       schiebe und gehe zu Zustand 7 über
-    CALL_BINARY      schiebe und gehe zu Zustand 8 über
-    PUSH             schiebe und gehe zu Zustand 9 über
-    END_STATEMENT    schiebe und gehe zu Zustand 10 über
+    END_OF_FILE      shift, and go to state 1
+    error            shift, and go to state 2
+    ASSIGN_TO        shift, and go to state 3
+    ASSIGN_TO_LOCAL  shift, and go to state 4
+    GET_VARIABLE     shift, and go to state 5
+    CALL_UNARY       shift, and go to state 6
+    CALL_NULAR       shift, and go to state 7
+    CALL_BINARY      shift, and go to state 8
+    PUSH             shift, and go to state 9
+    END_STATEMENT    shift, and go to state 10
 
-    start          gehe zu Zustand 11 über
-    statements     gehe zu Zustand 12 über
-    statement      gehe zu Zustand 13 über
-    assignto       gehe zu Zustand 14 über
-    assigntolocal  gehe zu Zustand 15 über
-    getvariable    gehe zu Zustand 16 über
-    callunary      gehe zu Zustand 17 über
-    callnular      gehe zu Zustand 18 über
-    callbinary     gehe zu Zustand 19 über
-    push           gehe zu Zustand 20 über
-    endstatement   gehe zu Zustand 21 über
+    start          go to state 11
+    statements     go to state 12
+    statement      go to state 13
+    assignto       go to state 14
+    assigntolocal  go to state 15
+    getvariable    go to state 16
+    callunary      go to state 17
+    callnular      go to state 18
+    callbinary     go to state 19
+    push           go to state 20
+    endstatement   go to state 21
 
 
-Zustand 1
+State 1
 
     1 start: END_OF_FILE .
 
-    $default  reduziere mit Regel 1 (start)
+    $default  reduce using rule 1 (start)
 
 
-Zustand 2
+State 2
 
    13 statement: error .
 
-    $default  reduziere mit Regel 13 (statement)
+    $default  reduce using rule 13 (statement)
 
 
-Zustand 3
+State 3
 
    14 assignto: ASSIGN_TO . STRING
 
-    STRING  schiebe und gehe zu Zustand 22 über
+    STRING  shift, and go to state 22
 
 
-Zustand 4
+State 4
 
    15 assigntolocal: ASSIGN_TO_LOCAL . STRING
 
-    STRING  schiebe und gehe zu Zustand 23 über
+    STRING  shift, and go to state 23
 
 
-Zustand 5
+State 5
 
    16 getvariable: GET_VARIABLE . STRING
 
-    STRING  schiebe und gehe zu Zustand 24 über
+    STRING  shift, and go to state 24
 
 
-Zustand 6
+State 6
 
    17 callunary: CALL_UNARY . IDENT
 
-    IDENT  schiebe und gehe zu Zustand 25 über
+    IDENT  shift, and go to state 25
 
 
-Zustand 7
+State 7
 
    18 callnular: CALL_NULAR . IDENT
 
-    IDENT  schiebe und gehe zu Zustand 26 über
+    IDENT  shift, and go to state 26
 
 
-Zustand 8
+State 8
 
    19 callbinary: CALL_BINARY . IDENT
 
-    IDENT  schiebe und gehe zu Zustand 27 über
+    IDENT  shift, and go to state 27
 
 
-Zustand 9
+State 9
 
    20 push: PUSH . value
 
-    "false"    schiebe und gehe zu Zustand 28 über
-    "true"     schiebe und gehe zu Zustand 29 über
-    "{"        schiebe und gehe zu Zustand 30 über
-    "["        schiebe und gehe zu Zustand 31 über
-    NUMBER     schiebe und gehe zu Zustand 32 über
-    HEXNUMBER  schiebe und gehe zu Zustand 33 über
-    STRING     schiebe und gehe zu Zustand 34 über
+    "false"    shift, and go to state 28
+    "true"     shift, and go to state 29
+    "{"        shift, and go to state 30
+    "["        shift, and go to state 31
+    NUMBER     shift, and go to state 32
+    HEXNUMBER  shift, and go to state 33
+    STRING     shift, and go to state 34
 
-    value  gehe zu Zustand 35 über
-    code   gehe zu Zustand 36 über
-    array  gehe zu Zustand 37 über
+    value  go to state 35
+    code   go to state 36
+    array  go to state 37
 
 
-Zustand 10
+State 10
 
    21 endstatement: END_STATEMENT .
 
-    $default  reduziere mit Regel 21 (endstatement)
+    $default  reduce using rule 21 (endstatement)
 
 
-Zustand 11
+State 11
 
     0 $accept: start . END_OF_FILE
 
-    END_OF_FILE  schiebe und gehe zu Zustand 38 über
+    END_OF_FILE  shift, and go to state 38
 
 
-Zustand 12
+State 12
 
     2 start: statements .
     4 statements: statements . statement
 
-    error            schiebe und gehe zu Zustand 2 über
-    ASSIGN_TO        schiebe und gehe zu Zustand 3 über
-    ASSIGN_TO_LOCAL  schiebe und gehe zu Zustand 4 über
-    GET_VARIABLE     schiebe und gehe zu Zustand 5 über
-    CALL_UNARY       schiebe und gehe zu Zustand 6 über
-    CALL_NULAR       schiebe und gehe zu Zustand 7 über
-    CALL_BINARY      schiebe und gehe zu Zustand 8 über
-    PUSH             schiebe und gehe zu Zustand 9 über
-    END_STATEMENT    schiebe und gehe zu Zustand 10 über
+    error            shift, and go to state 2
+    ASSIGN_TO        shift, and go to state 3
+    ASSIGN_TO_LOCAL  shift, and go to state 4
+    GET_VARIABLE     shift, and go to state 5
+    CALL_UNARY       shift, and go to state 6
+    CALL_NULAR       shift, and go to state 7
+    CALL_BINARY      shift, and go to state 8
+    PUSH             shift, and go to state 9
+    END_STATEMENT    shift, and go to state 10
 
-    END_OF_FILE  reduziere mit Regel 2 (start)
+    END_OF_FILE  reduce using rule 2 (start)
 
-    statement      gehe zu Zustand 39 über
-    assignto       gehe zu Zustand 14 über
-    assigntolocal  gehe zu Zustand 15 über
-    getvariable    gehe zu Zustand 16 über
-    callunary      gehe zu Zustand 17 über
-    callnular      gehe zu Zustand 18 über
-    callbinary     gehe zu Zustand 19 über
-    push           gehe zu Zustand 20 über
-    endstatement   gehe zu Zustand 21 über
+    statement      go to state 39
+    assignto       go to state 14
+    assigntolocal  go to state 15
+    getvariable    go to state 16
+    callunary      go to state 17
+    callnular      go to state 18
+    callbinary     go to state 19
+    push           go to state 20
+    endstatement   go to state 21
 
 
-Zustand 13
+State 13
 
     3 statements: statement .
 
-    $default  reduziere mit Regel 3 (statements)
+    $default  reduce using rule 3 (statements)
 
 
-Zustand 14
+State 14
 
     5 statement: assignto .
 
-    $default  reduziere mit Regel 5 (statement)
+    $default  reduce using rule 5 (statement)
 
 
-Zustand 15
+State 15
 
     6 statement: assigntolocal .
 
-    $default  reduziere mit Regel 6 (statement)
+    $default  reduce using rule 6 (statement)
 
 
-Zustand 16
+State 16
 
     7 statement: getvariable .
 
-    $default  reduziere mit Regel 7 (statement)
+    $default  reduce using rule 7 (statement)
 
 
-Zustand 17
+State 17
 
     8 statement: callunary .
 
-    $default  reduziere mit Regel 8 (statement)
+    $default  reduce using rule 8 (statement)
 
 
-Zustand 18
+State 18
 
     9 statement: callnular .
 
-    $default  reduziere mit Regel 9 (statement)
+    $default  reduce using rule 9 (statement)
 
 
-Zustand 19
+State 19
 
    10 statement: callbinary .
 
-    $default  reduziere mit Regel 10 (statement)
+    $default  reduce using rule 10 (statement)
 
 
-Zustand 20
+State 20
 
    11 statement: push .
 
-    $default  reduziere mit Regel 11 (statement)
+    $default  reduce using rule 11 (statement)
 
 
-Zustand 21
+State 21
 
    12 statement: endstatement .
 
-    $default  reduziere mit Regel 12 (statement)
+    $default  reduce using rule 12 (statement)
 
 
-Zustand 22
+State 22
 
    14 assignto: ASSIGN_TO STRING .
 
-    $default  reduziere mit Regel 14 (assignto)
+    $default  reduce using rule 14 (assignto)
 
 
-Zustand 23
+State 23
 
    15 assigntolocal: ASSIGN_TO_LOCAL STRING .
 
-    $default  reduziere mit Regel 15 (assigntolocal)
+    $default  reduce using rule 15 (assigntolocal)
 
 
-Zustand 24
+State 24
 
    16 getvariable: GET_VARIABLE STRING .
 
-    $default  reduziere mit Regel 16 (getvariable)
+    $default  reduce using rule 16 (getvariable)
 
 
-Zustand 25
+State 25
 
    17 callunary: CALL_UNARY IDENT .
 
-    $default  reduziere mit Regel 17 (callunary)
+    $default  reduce using rule 17 (callunary)
 
 
-Zustand 26
+State 26
 
    18 callnular: CALL_NULAR IDENT .
 
-    $default  reduziere mit Regel 18 (callnular)
+    $default  reduce using rule 18 (callnular)
 
 
-Zustand 27
+State 27
 
    19 callbinary: CALL_BINARY IDENT .
 
-    $default  reduziere mit Regel 19 (callbinary)
+    $default  reduce using rule 19 (callbinary)
 
 
-Zustand 28
+State 28
 
    26 value: "false" .
 
-    $default  reduziere mit Regel 26 (value)
+    $default  reduce using rule 26 (value)
 
 
-Zustand 29
+State 29
 
    25 value: "true" .
 
-    $default  reduziere mit Regel 25 (value)
+    $default  reduce using rule 25 (value)
 
 
-Zustand 30
+State 30
 
    31 code: "{" . statements "}"
    32     | "{" . "}"
 
-    error            schiebe und gehe zu Zustand 2 über
-    "}"              schiebe und gehe zu Zustand 40 über
-    ASSIGN_TO        schiebe und gehe zu Zustand 3 über
-    ASSIGN_TO_LOCAL  schiebe und gehe zu Zustand 4 über
-    GET_VARIABLE     schiebe und gehe zu Zustand 5 über
-    CALL_UNARY       schiebe und gehe zu Zustand 6 über
-    CALL_NULAR       schiebe und gehe zu Zustand 7 über
-    CALL_BINARY      schiebe und gehe zu Zustand 8 über
-    PUSH             schiebe und gehe zu Zustand 9 über
-    END_STATEMENT    schiebe und gehe zu Zustand 10 über
+    error            shift, and go to state 2
+    "}"              shift, and go to state 40
+    ASSIGN_TO        shift, and go to state 3
+    ASSIGN_TO_LOCAL  shift, and go to state 4
+    GET_VARIABLE     shift, and go to state 5
+    CALL_UNARY       shift, and go to state 6
+    CALL_NULAR       shift, and go to state 7
+    CALL_BINARY      shift, and go to state 8
+    PUSH             shift, and go to state 9
+    END_STATEMENT    shift, and go to state 10
 
-    statements     gehe zu Zustand 41 über
-    statement      gehe zu Zustand 13 über
-    assignto       gehe zu Zustand 14 über
-    assigntolocal  gehe zu Zustand 15 über
-    getvariable    gehe zu Zustand 16 über
-    callunary      gehe zu Zustand 17 über
-    callnular      gehe zu Zustand 18 über
-    callbinary     gehe zu Zustand 19 über
-    push           gehe zu Zustand 20 über
-    endstatement   gehe zu Zustand 21 über
+    statements     go to state 41
+    statement      go to state 13
+    assignto       go to state 14
+    assigntolocal  go to state 15
+    getvariable    go to state 16
+    callunary      go to state 17
+    callnular      go to state 18
+    callbinary     go to state 19
+    push           go to state 20
+    endstatement   go to state 21
 
 
-Zustand 31
+State 31
 
    33 array: "[" . exp_list "]"
    34      | "[" . "]"
 
-    "false"    schiebe und gehe zu Zustand 28 über
-    "true"     schiebe und gehe zu Zustand 29 über
-    "{"        schiebe und gehe zu Zustand 30 über
-    "["        schiebe und gehe zu Zustand 31 über
-    "]"        schiebe und gehe zu Zustand 42 über
-    NUMBER     schiebe und gehe zu Zustand 32 über
-    HEXNUMBER  schiebe und gehe zu Zustand 33 über
-    STRING     schiebe und gehe zu Zustand 34 über
+    "false"    shift, and go to state 28
+    "true"     shift, and go to state 29
+    "{"        shift, and go to state 30
+    "["        shift, and go to state 31
+    "]"        shift, and go to state 42
+    NUMBER     shift, and go to state 32
+    HEXNUMBER  shift, and go to state 33
+    STRING     shift, and go to state 34
 
-    value     gehe zu Zustand 43 über
-    exp_list  gehe zu Zustand 44 über
-    code      gehe zu Zustand 36 über
-    array     gehe zu Zustand 37 über
+    value     go to state 43
+    exp_list  go to state 44
+    code      go to state 36
+    array     go to state 37
 
 
-Zustand 32
+State 32
 
    23 value: NUMBER .
 
-    $default  reduziere mit Regel 23 (value)
+    $default  reduce using rule 23 (value)
 
 
-Zustand 33
+State 33
 
    24 value: HEXNUMBER .
 
-    $default  reduziere mit Regel 24 (value)
+    $default  reduce using rule 24 (value)
 
 
-Zustand 34
+State 34
 
    22 value: STRING .
 
-    $default  reduziere mit Regel 22 (value)
+    $default  reduce using rule 22 (value)
 
 
-Zustand 35
+State 35
 
    20 push: PUSH value .
 
-    $default  reduziere mit Regel 20 (push)
+    $default  reduce using rule 20 (push)
 
 
-Zustand 36
+State 36
 
    27 value: code .
 
-    $default  reduziere mit Regel 27 (value)
+    $default  reduce using rule 27 (value)
 
 
-Zustand 37
+State 37
 
    28 value: array .
 
-    $default  reduziere mit Regel 28 (value)
+    $default  reduce using rule 28 (value)
 
 
-Zustand 38
+State 38
 
     0 $accept: start END_OF_FILE .
 
-    $default  annehmen
+    $default  accept
 
 
-Zustand 39
+State 39
 
     4 statements: statements statement .
 
-    $default  reduziere mit Regel 4 (statements)
+    $default  reduce using rule 4 (statements)
 
 
-Zustand 40
+State 40
 
    32 code: "{" "}" .
 
-    $default  reduziere mit Regel 32 (code)
+    $default  reduce using rule 32 (code)
 
 
-Zustand 41
+State 41
 
     4 statements: statements . statement
    31 code: "{" statements . "}"
 
-    error            schiebe und gehe zu Zustand 2 über
-    "}"              schiebe und gehe zu Zustand 45 über
-    ASSIGN_TO        schiebe und gehe zu Zustand 3 über
-    ASSIGN_TO_LOCAL  schiebe und gehe zu Zustand 4 über
-    GET_VARIABLE     schiebe und gehe zu Zustand 5 über
-    CALL_UNARY       schiebe und gehe zu Zustand 6 über
-    CALL_NULAR       schiebe und gehe zu Zustand 7 über
-    CALL_BINARY      schiebe und gehe zu Zustand 8 über
-    PUSH             schiebe und gehe zu Zustand 9 über
-    END_STATEMENT    schiebe und gehe zu Zustand 10 über
+    error            shift, and go to state 2
+    "}"              shift, and go to state 45
+    ASSIGN_TO        shift, and go to state 3
+    ASSIGN_TO_LOCAL  shift, and go to state 4
+    GET_VARIABLE     shift, and go to state 5
+    CALL_UNARY       shift, and go to state 6
+    CALL_NULAR       shift, and go to state 7
+    CALL_BINARY      shift, and go to state 8
+    PUSH             shift, and go to state 9
+    END_STATEMENT    shift, and go to state 10
 
-    statement      gehe zu Zustand 39 über
-    assignto       gehe zu Zustand 14 über
-    assigntolocal  gehe zu Zustand 15 über
-    getvariable    gehe zu Zustand 16 über
-    callunary      gehe zu Zustand 17 über
-    callnular      gehe zu Zustand 18 über
-    callbinary     gehe zu Zustand 19 über
-    push           gehe zu Zustand 20 über
-    endstatement   gehe zu Zustand 21 über
+    statement      go to state 39
+    assignto       go to state 14
+    assigntolocal  go to state 15
+    getvariable    go to state 16
+    callunary      go to state 17
+    callnular      go to state 18
+    callbinary     go to state 19
+    push           go to state 20
+    endstatement   go to state 21
 
 
-Zustand 42
+State 42
 
    34 array: "[" "]" .
 
-    $default  reduziere mit Regel 34 (array)
+    $default  reduce using rule 34 (array)
 
 
-Zustand 43
+State 43
 
    29 exp_list: value .
 
-    $default  reduziere mit Regel 29 (exp_list)
+    $default  reduce using rule 29 (exp_list)
 
 
-Zustand 44
+State 44
 
    30 exp_list: exp_list . "," value
    33 array: "[" exp_list . "]"
 
-    "]"  schiebe und gehe zu Zustand 46 über
-    ","  schiebe und gehe zu Zustand 47 über
+    "]"  shift, and go to state 46
+    ","  shift, and go to state 47
 
 
-Zustand 45
+State 45
 
    31 code: "{" statements "}" .
 
-    $default  reduziere mit Regel 31 (code)
+    $default  reduce using rule 31 (code)
 
 
-Zustand 46
+State 46
 
    33 array: "[" exp_list "]" .
 
-    $default  reduziere mit Regel 33 (array)
+    $default  reduce using rule 33 (array)
 
 
-Zustand 47
+State 47
 
    30 exp_list: exp_list "," . value
 
-    "false"    schiebe und gehe zu Zustand 28 über
-    "true"     schiebe und gehe zu Zustand 29 über
-    "{"        schiebe und gehe zu Zustand 30 über
-    "["        schiebe und gehe zu Zustand 31 über
-    NUMBER     schiebe und gehe zu Zustand 32 über
-    HEXNUMBER  schiebe und gehe zu Zustand 33 über
-    STRING     schiebe und gehe zu Zustand 34 über
+    "false"    shift, and go to state 28
+    "true"     shift, and go to state 29
+    "{"        shift, and go to state 30
+    "["        shift, and go to state 31
+    NUMBER     shift, and go to state 32
+    HEXNUMBER  shift, and go to state 33
+    STRING     shift, and go to state 34
 
-    value  gehe zu Zustand 48 über
-    code   gehe zu Zustand 36 über
-    array  gehe zu Zustand 37 über
+    value  go to state 48
+    code   go to state 36
+    array  go to state 37
 
 
-Zustand 48
+State 48
 
    30 exp_list: exp_list "," value .
 
-    $default  reduziere mit Regel 30 (exp_list)
+    $default  reduce using rule 30 (exp_list)

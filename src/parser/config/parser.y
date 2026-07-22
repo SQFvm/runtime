@@ -113,6 +113,7 @@
 %parse-param { ::sqf::parser::config::parser& actual }
 %locations
 %define parse.error verbose
+%expect 3
 
 %define api.token.prefix {}
 
@@ -272,16 +273,16 @@ namespace sqf::parser::config::bison
 {
     void parser::error(const location_type& loc, const std::string& msg)
     {
-        actual.__log(logmessage::config::ParseError({ *loc.begin.filename, loc.begin.line, loc.begin.column }, msg));
+        actual.__log(logmessage::config::ParseError({ *loc.begin.filename, static_cast<size_t>(loc.begin.line), static_cast<size_t>(loc.begin.column) }, msg));
     }
     inline parser::symbol_type yylex(::sqf::parser::config::tokenizer& tokenizer)
     {
          auto token = tokenizer.next();
          parser::location_type loc;
-         loc.begin.line = token.line;
-         loc.begin.column = token.column;
-         loc.end.line = token.line;
-         loc.end.column = token.column + token.contents.length();
+         loc.begin.line = static_cast<parser::location_type::counter_type>(token.line);
+         loc.begin.column = static_cast<parser::location_type::counter_type>(token.column);
+         loc.end.line = static_cast<parser::location_type::counter_type>(token.line);
+         loc.end.column = static_cast<parser::location_type::counter_type>(token.column + token.contents.length());
          loc.begin.filename = loc.end.filename = token.path;
 
          switch (token.type)
