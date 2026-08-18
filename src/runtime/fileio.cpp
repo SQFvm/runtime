@@ -162,28 +162,39 @@ void sqf::runtime::fileio::add_mapping_auto(std::string_view phys) {
     const std::filesystem::path ignoreSvn(".svn");
     const std::filesystem::path ignoreVisualStudioCode(".vscode");
 
-    // Recursively search for pboprefix
-    for (
-            auto i = std::filesystem::recursive_directory_iterator(
-                    phys, std::filesystem::directory_options::follow_directory_symlink);
-            i != std::filesystem::recursive_directory_iterator();
-            ++i
-            ) {
-        if (i->is_directory() && (i->path().filename() == ignoreGit || i->path().filename() == ignoreSvn ||
-                                  i->path().filename() == ignoreVisualStudioCode)) {
+    // Recursively search for pboprefix without following directory symlinks:
+    // workspaces can contain cycles, broken links, or unreadable subtrees.
+    std::error_code error;
+    auto i = std::filesystem::recursive_directory_iterator(
+            std::filesystem::path(phys),
+            std::filesystem::directory_options::skip_permission_denied,
+            error);
+    const auto end = std::filesystem::recursive_directory_iterator();
+    while (!error && i != end) {
+        const auto entry = *i;
+        error.clear();
+        const auto is_directory = entry.is_directory(error);
+        if (error) {
+            error.clear();
+            i.increment(error);
+            error.clear();
+            continue;
+        }
+        if (is_directory && (entry.path().filename() == ignoreGit || entry.path().filename() == ignoreSvn ||
+                             entry.path().filename() == ignoreVisualStudioCode)) {
             i.disable_recursion_pending(); // Don't recurse into that directory
-            continue;
-        }
-        if (!i->is_regular_file()) {
-            continue;
-        }
-
-        if (i->path().filename() == "$PBOPREFIX$") {
-            std::ifstream prefixFile(i->path());
+        } else if (entry.is_regular_file(error) && !error && entry.path().filename() == "$PBOPREFIX$") {
+            std::ifstream prefixFile(entry.path());
             std::string prefix;
-            std::getline(prefixFile, prefix);
-            prefixFile.close();
-            add_mapping(prefix, i->path().parent_path().string());
+            if (prefixFile && std::getline(prefixFile, prefix) && !prefix.empty()) {
+                // add_mapping takes (physical, virtual).
+                add_mapping(entry.path().parent_path().string(), prefix);
+            }
         }
+        error.clear();
+        i.increment(error);
+        // skip_permission_denied handles inaccessible subtrees; tolerate any
+        // other per-entry error and continue from the iterator's next position.
+        error.clear();
     }
 }

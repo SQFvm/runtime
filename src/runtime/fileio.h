@@ -42,9 +42,11 @@ namespace sqf {
                 pathinfo(std::string p, std::string a, std::string v) : physical(p), additional(a), virtual_(v) {}
 
 
-                bool operator==(const pathinfo &b) const { return physical == physical; }
+                bool operator==(const pathinfo &b) const {
+                    return physical == b.physical && additional == b.additional && virtual_ == b.virtual_;
+                }
 
-                bool operator!=(const pathinfo &b) const { return physical != physical; }
+                bool operator!=(const pathinfo &b) const { return !(*this == b); }
             };
 
         public:

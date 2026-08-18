@@ -90,14 +90,18 @@ namespace sqf::runtime {
 #pragma region Runtime state handling
 
     private:
-        bool m_is_halt_requested;
-        bool m_is_exit_requested;
-        state m_state;
+        std::atomic<bool> m_is_halt_requested;
+        std::atomic<bool> m_is_exit_requested;
+        std::atomic<state> m_state;
         int m_exit_code;
         std::atomic<bool> m_run_atomic;
 
     public:
-        bool is_exit_requested() const { return m_is_exit_requested; }
+        bool is_exit_requested() const { return m_is_exit_requested.load(std::memory_order_acquire); }
+
+        bool is_halt_requested() const { return m_is_halt_requested.load(std::memory_order_acquire); }
+
+        void request_halt() { m_is_halt_requested.store(true, std::memory_order_release); }
 
         void exit(int exit_code) {
             m_exit_code = exit_code;
@@ -106,7 +110,7 @@ namespace sqf::runtime {
 
         std::optional<int> exit_code() const { return m_is_exit_requested ? m_exit_code : std::optional<int>(); }
 
-        state runtime_state() const { return m_state; }
+        state runtime_state() const { return m_state.load(std::memory_order_acquire); }
 
 #pragma endregion
 #pragma region Runtime Diagnostics
@@ -133,7 +137,11 @@ namespace sqf::runtime {
 
         void breakpoint_hit(sqf::runtime::diagnostics::breakpoint breakpoint) {
             m_last_breakpoint_hit = breakpoint;
-            m_is_halt_requested = true;
+            request_halt();
+        }
+
+        const sqf::runtime::diagnostics::breakpoint &last_breakpoint_hit() const {
+            return m_last_breakpoint_hit;
         }
 
 #pragma endregion
