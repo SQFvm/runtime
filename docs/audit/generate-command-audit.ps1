@@ -66,6 +66,16 @@ Get-ChildItem -LiteralPath $operatorRoot -Filter 'ops_*.cpp' | ForEach-Object {
 # Assignment is part of the parser rather than the operator registry.
 [void]$real.Add('=')
 
+# Legacy single-handler commands are registered from a table in ops_events.cpp.
+# Keep them visible to this source-level audit even though their names are not
+# literal arguments of each register_sqfop call.
+@(
+    'onPlayerDisconnected', 'onHCGroupSelectionChanged', 'onPreloadStarted',
+    'onGroupIconOverEnter', 'onCommandModeChanged', 'onMapSingleClick',
+    'onEachFrame', 'onPreloadFinished', 'onGroupIconOverLeave',
+    'onPlayerConnected', 'onGroupIconClick', 'onTeamSwitch'
+) | ForEach-Object { [void]$real.Add($_) }
+
 # These commands were checked against every syntax shown on their current
 # BIKI page. Their generated t_any dummy is only a fallback for invalid types,
 # not evidence of a missing documented overload.
@@ -75,7 +85,25 @@ $verifiedComplete = [System.Collections.Generic.HashSet[string]]::new([StringCom
     'finite', 'flatten', 'forEachReversed', 'formatText', 'getOrDefault',
     'isEqualRef', 'isNotEqualRef', 'linearConversion', 'log', 'merge',
     'systemTime', 'systemTimeUTC', 'toArray', 'toLowerANSI', 'toUpperANSI',
-    'trim', 'values', 'vectorFromTo', 'vectorLinearConversion'
+    'trim', 'values', 'vectorFromTo', 'vectorLinearConversion',
+    'add3DENEventHandler', 'addEventHandler', 'addMissionEventHandler',
+    'addMPEventHandler', 'addMusicEventHandler', 'addPublicVariableEventHandler',
+    'addUserActionEventHandler', 'ctrlAddEventHandler', 'ctrlRemoveAllEventHandlers',
+    'ctrlRemoveEventHandler', 'ctrlSetEventHandler', 'diag_allMissionEventHandlers',
+    'displayAddEventHandler', 'displayRemoveAllEventHandlers',
+    'displayRemoveEventHandler', 'displaySetEventHandler', 'editorSetEventHandler',
+    'getEventHandlerInfo', 'inGameUISetEventHandler', 'onCommandModeChanged',
+    'onDoubleClick', 'onEachFrame', 'onGroupIconClick', 'onGroupIconOverEnter',
+    'onGroupIconOverLeave', 'onHCGroupSelectionChanged', 'onMapSingleClick',
+    'onPlayerConnected', 'onPlayerDisconnected', 'onPreloadFinished',
+    'onPreloadStarted', 'onShowNewObject', 'onTeamSwitch',
+    'remove3DENEventHandler', 'removeAll3DENEventHandlers',
+    'removeAllEventHandlers', 'removeAllMissionEventHandlers',
+    'removeAllMPEventHandlers', 'removeAllMusicEventHandlers',
+    'removeAllUserActionEventHandlers', 'removeEventHandler',
+    'removeMissionEventHandler', 'removeMPEventHandler',
+    'removeMusicEventHandler', 'removeUserActionEventHandler',
+    'setMusicEventHandler'
 ) | ForEach-Object { [void]$verifiedComplete.Add($_) }
 
 # Syntax extraction is optional because the official API may present a browser

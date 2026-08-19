@@ -1,6 +1,6 @@
 ﻿# Arma 3 SQF command audit methodology
 
-Generated: 2026-08-19T06:32:17+02:00
+Generated: 2026-08-19T12:30:40+02:00
 
 ## Command source
 
@@ -12,13 +12,13 @@ The generator scans every ops_*.cpp registration under runtime/src/operators and
 
 ## Counts
 
-- dummy: 2260
-- implemented: 276
+- dummy: 2214
+- implemented: 322
 - missing: 107
 - partial: 11
 - syntax sections extracted: 0
 - total official command pages: 2654
-- commands requiring implementation or overload verification: 2378
+- commands requiring implementation or overload verification: 2332
 
 Run docs/audit/generate-command-audit.ps1 from PowerShell to refresh the comparison from the captured official index. Remove arma3-wiki-command-index.json to force a fresh API download.
 
