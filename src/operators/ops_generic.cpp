@@ -751,45 +751,45 @@ namespace
             }
         }
 
-        std::sort(arr->begin(), arr->end(), [sort_flag](sqf::runtime::value::cref a, sqf::runtime::value::cref b) -> bool {
-
-            if (a.is<t_array>())
+        const auto compare = [](sqf::runtime::value::cref a, sqf::runtime::value::cref b) -> int
+        {
+            if (a.is<t_string>())
             {
-                auto a_arr = a.data<d_array>()->value();
-                auto b_arr = b.data<d_array>()->value();
-
-                for (size_t idx = 0; idx < a_arr.size(); ++idx)
-                {
-                    const auto& a_elem = a_arr[idx];
-                    const auto& b_elem = b_arr[idx];
-
-                    if (a.is<t_string>())
-                    {
-                        if (a_elem.data<d_string, std::string>() < b_elem.data<d_string, std::string>()) return sort_flag;
-                        if (a_elem.data<d_string, std::string>() > b_elem.data<d_string, std::string>()) return !sort_flag;
-                    }
-                    else if (a.is<t_scalar>())
-                    {
-                        if (a_elem.data<d_scalar, float>() < b_elem.data<d_scalar, float>()) return sort_flag;
-                        if (a_elem.data<d_scalar, float>() > b_elem.data<d_scalar, float>()) return !sort_flag;
-                    }
-                }
-                return !sort_flag;
-            }
-            else if (a.is<t_string>())
-            {
-                if (a.data<d_string, std::string>() < b.data<d_string, std::string>()) return sort_flag;
-                if (a.data<d_string, std::string>() > b.data<d_string, std::string>()) return !sort_flag;
-                return false;
+                const auto a_string = a.data<d_string, std::string>();
+                const auto b_string = b.data<d_string, std::string>();
+                if (a_string < b_string) return -1;
+                if (a_string > b_string) return 1;
             }
             else if (a.is<t_scalar>())
             {
-                if (a.data<d_scalar, float>() < b.data<d_scalar, float>()) return sort_flag;
-                if (a.data<d_scalar, float>() > b.data<d_scalar, float>()) return !sort_flag;
-                return false;
+                const auto a_scalar = a.data<d_scalar, float>();
+                const auto b_scalar = b.data<d_scalar, float>();
+                if (a_scalar < b_scalar) return -1;
+                if (a_scalar > b_scalar) return 1;
             }
-            return !sort_flag;
-            });
+            return 0;
+        };
+
+        std::sort(arr->begin(), arr->end(), [sort_flag, compare](sqf::runtime::value::cref a, sqf::runtime::value::cref b) -> bool
+        {
+            auto comparison = 0;
+            if (a.is<t_array>())
+            {
+                const auto a_array = a.data<d_array>();
+                const auto b_array = b.data<d_array>();
+                for (size_t idx = 0; idx < a_array->size() && comparison == 0; ++idx)
+                {
+                    comparison = compare(a_array->at(idx), b_array->at(idx));
+                }
+            }
+            else
+            {
+                comparison = compare(a, b);
+            }
+
+            // Equivalent elements must compare false in both directions.
+            return sort_flag ? comparison < 0 : comparison > 0;
+        });
 
         return {};
     }
