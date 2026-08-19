@@ -64,9 +64,13 @@ namespace
 	{
 		return deg(right.data<d_scalar, float>());
 	}
-    value log_scalar(runtime& runtime, value::cref right)
+	value log_scalar(runtime& runtime, value::cref right)
 	{
 		return std::log10(right.data<d_scalar, float>());
+	}
+	value finite_scalar(runtime& runtime, value::cref right)
+	{
+		return std::isfinite(right.data<d_scalar, float>());
 	}
 	value pi_(runtime& runtime)
 	{
@@ -279,6 +283,100 @@ namespace
 	{
 		return std::sqrt(vectorDistanceSqr(left, right));
 	}
+	bool linearconversion_arguments(runtime& runtime, const std::shared_ptr<d_array>& args)
+	{
+		return args->check_type(runtime, std::array<type, 6> { t_scalar(), t_scalar(), t_scalar(), t_scalar(), t_scalar(), t_boolean() }, 5);
+	}
+	float linearconversion_factor(const std::shared_ptr<d_array>& args)
+	{
+		auto range_from = args->at(0).data<d_scalar, float>();
+		auto range_to = args->at(1).data<d_scalar, float>();
+		auto range_value = args->at(2).data<d_scalar, float>();
+		if (args->size() == 6 && args->at(5).data<d_boolean, bool>())
+		{
+			range_value = std::fmax(std::fmin(range_value, std::fmax(range_from, range_to)), std::fmin(range_from, range_to));
+		}
+		return (range_value - range_from) / (range_to - range_from);
+	}
+	value linearconversion_array(runtime& runtime, value::cref right)
+	{
+		auto args = right.data<d_array>();
+		if (!linearconversion_arguments(runtime, args)) { return {}; }
+		auto factor = linearconversion_factor(args);
+		return args->at(3).data<d_scalar, float>() + factor * (args->at(4).data<d_scalar, float>() - args->at(3).data<d_scalar, float>());
+	}
+	value vectorlinearconversion_array(runtime& runtime, value::cref right)
+	{
+		auto args = right.data<d_array>();
+		if (!args->check_type(runtime, std::array<type, 6> { t_scalar(), t_scalar(), t_scalar(), t_array(), t_array(), t_boolean() }, 5)) { return {}; }
+		auto from = args->at(3).data<d_array>();
+		auto to = args->at(4).data<d_array>();
+		if (!from->check_type(runtime, t_scalar(), 3) || !to->check_type(runtime, t_scalar(), 3)) { return {}; }
+		auto factor = linearconversion_factor(args);
+		auto result = std::make_shared<d_array>();
+		for (size_t i = 0; i < 3; ++i)
+		{
+			result->push_back(from->at(i).data<d_scalar, float>() + factor * (to->at(i).data<d_scalar, float>() - from->at(i).data<d_scalar, float>()));
+		}
+		return result;
+	}
+	value vectorfromto_array_array(runtime& runtime, value::cref left, value::cref right)
+	{
+		auto from = left.data<d_array>();
+		auto to = right.data<d_array>();
+		if (!from->check_type(runtime, t_scalar(), 2, 3) || !to->check_type(runtime, t_scalar(), 2, 3)) { return {}; }
+		vec3 difference {
+			to->at(0).data<d_scalar, float>() - from->at(0).data<d_scalar, float>(),
+			to->at(1).data<d_scalar, float>() - from->at(1).data<d_scalar, float>(),
+			(to->size() == 3 ? to->at(2).data<d_scalar, float>() : 0.0f) - (from->size() == 3 ? from->at(2).data<d_scalar, float>() : 0.0f)
+		};
+		auto magnitude = vectorMagnitude(difference);
+		auto result = std::make_shared<d_array>();
+		if (magnitude == 0.0f) { result->push_back(0); result->push_back(0); result->push_back(0); }
+		else { result->push_back(difference.x / magnitude); result->push_back(difference.y / magnitude); result->push_back(difference.z / magnitude); }
+		return result;
+	}
+	value bezierinterpolation_scalar_array(runtime& runtime, value::cref left, value::cref right)
+	{
+		auto positions = right.data<d_array>();
+		if (!positions->check_type(runtime, t_array(), 1, std::numeric_limits<size_t>::max())) return {};
+		std::vector<vec3> points;
+		points.reserve(positions->size());
+		for (const auto& position : *positions)
+		{
+			auto vector = position.data<d_array>();
+			if (!vector->check_type(runtime, t_scalar(), 3)) return {};
+			points.push_back({ vector->at(0).data<d_scalar, float>(), vector->at(1).data<d_scalar, float>(), vector->at(2).data<d_scalar, float>() });
+		}
+		const auto progress = left.data<d_scalar, float>();
+		for (size_t remaining = points.size() - 1; remaining > 0; --remaining)
+			for (size_t i = 0; i < remaining; ++i)
+				points[i] = {
+					points[i].x * (1.0f - progress) + points[i + 1].x * progress,
+					points[i].y * (1.0f - progress) + points[i + 1].y * progress,
+					points[i].z * (1.0f - progress) + points[i + 1].z * progress
+				};
+		return std::vector<value>{ points[0].x, points[0].y, points[0].z };
+	}
+	value decaygraphvalues_array(runtime& runtime, value::cref right)
+	{
+		auto args = right.data<d_array>();
+		if (!args->check_type(runtime, std::array<type, 3>{ t_array(), t_array(), t_scalar() }, 3)) return {};
+		auto lower = args->at(0).data<d_array>();
+		auto graph = args->at(1).data<d_array>();
+		if (!lower->check_type(runtime, t_scalar(), lower->size()) || !graph->check_type(runtime, t_scalar(), graph->size())) return {};
+		if (lower->size() != graph->size())
+		{
+			runtime.__logmsg(err::ExpectedArraySizeMissmatch(runtime.context_active().current_frame().diag_info_from_position(), lower->size(), lower->size(), graph->size()));
+			return {};
+		}
+		const auto coefficient = args->at(2).data<d_scalar, float>();
+		std::vector<value> result;
+		result.reserve(graph->size());
+		for (size_t i = 0; i < graph->size(); ++i)
+			result.emplace_back(std::fmax(lower->at(i).data<d_scalar, float>(), graph->at(i).data<d_scalar, float>() * coefficient));
+		return result;
+	}
 	value vectoradd_array_array(runtime& runtime, value::cref left, value::cref right)
 	{
 		auto l = left.data<d_array>();
@@ -458,6 +556,7 @@ void sqf::operators::ops_math(sqf::runtime::runtime& runtime)
 	runtime.register_sqfop(binary(7, "atan2", t_scalar(), t_scalar(), "ArcTangent of x/y. Used to determine the angle of a vector [x,y]. Result in Degrees between -180 and 180. Note that this command can handle y being 0, unlike when using atan, and will return 90", atan2_scalar_scalar));
 	runtime.register_sqfop(unary("deg", t_scalar(), "Convert a number from Radians to Degrees.", deg_scalar));
 	runtime.register_sqfop(unary("log", t_scalar(), "Base-10 logarithm of x.", log_scalar));
+	runtime.register_sqfop(unary("finite", t_scalar(), "Returns true if the provided number is finite.", finite_scalar));
 	runtime.register_sqfop(nular("pi", "The value of PI.", pi_));
 	runtime.register_sqfop(unary("sin", t_scalar(), "Sine of x, argument in Degrees.", sin_scalar));
 	runtime.register_sqfop(unary("acos", t_scalar(), "ArcCosine of a number, result in Degrees.", acos_scalar));
@@ -502,6 +601,11 @@ void sqf::operators::ops_math(sqf::runtime::runtime& runtime)
 	runtime.register_sqfop(unary("vectorMagnitudeSqr", t_array(), "Squared magnitude of a 3D vector.", vectormagnitudesqr_array));
 	runtime.register_sqfop(binary(4, "vectorMultiply", t_array(), t_scalar(), "Multiplies 3D vector by a t_scalar().", vectormultiply_array_scalar));
 	runtime.register_sqfop(unary("vectorNormalized", t_array(), "Returns normalized vector (unit vector, vectorMagnitude = 1) of given vector. If given vector is 0 result is a 0 vector as well.", vectornormalized_array));
+	runtime.register_sqfop(binary(4, "vectorFromTo", t_array(), t_array(), "Returns the normalized direction vector from the left position to the right position.", vectorfromto_array_array));
+	runtime.register_sqfop(binary(4, "bezierInterpolation", t_scalar(), t_array(), "Interpolates a position along a Bezier curve defined by 3D control points.", bezierinterpolation_scalar_array));
+	runtime.register_sqfop(unary("decayGraphValues", t_array(), "Multiplies graph values by a coefficient while applying corresponding lower bounds.", decaygraphvalues_array));
+	runtime.register_sqfop(unary("linearConversion", t_array(), "Linearly converts a value from one range into another.", linearconversion_array));
+	runtime.register_sqfop(unary("vectorLinearConversion", t_array(), "Linearly interpolates between two vectors.", vectorlinearconversion_array));
 	runtime.register_sqfop(binary(4, "toFixed", t_scalar(), t_scalar(), "Converts a number into a string, keeping the specified number of decimals. Range from 0 to 20.", tofixed_scalar_scalar));
 	runtime.register_sqfop(unary("toFixed", t_scalar(), "Sets how many decimals should be displayed during to string conversion. -1 resets to default. Range from 0 to 20.", tofixed_scalar));
 }

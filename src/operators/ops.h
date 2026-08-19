@@ -40,10 +40,10 @@ namespace sqf
             sqf::operators::ops_sqfvm(runtime);
             sqf::operators::ops_string(runtime);
             sqf::operators::ops_text(runtime);
+            sqf::operators::ops_osspecific(runtime);
             sqf::operators::ops_dummy_nular(runtime);
             sqf::operators::ops_dummy_unary(runtime);
             sqf::operators::ops_dummy_binary(runtime);
-            sqf::operators::ops_osspecific(runtime);
             sqf::operators::ops_hashmap(runtime);
         }
     }

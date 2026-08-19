@@ -7,6 +7,8 @@
 #include "../runtime/d_array.h"
 #include "d_text.h"
 
+#include <cctype>
+
 namespace err = logmessage::runtime;
 using namespace sqf::runtime;
 using namespace sqf::types;
@@ -36,6 +38,32 @@ namespace
     {
         return std::make_shared<d_text>(right.data<d_string, std::string>());
     }
+    value formattext_array(runtime& runtime, value::cref right)
+    {
+        auto args = right.data<d_array>();
+        if (args->empty() || !args->at(0).is<t_string>()) return std::make_shared<d_text>(""s);
+        const auto format = args->at(0).data<d_string, std::string>();
+        std::stringstream output;
+        for (size_t i = 0; i < format.size();)
+        {
+            if (format[i] != '%' || i + 1 >= format.size() || !std::isdigit(static_cast<unsigned char>(format[i + 1])))
+            {
+                output << format[i++];
+                continue;
+            }
+            size_t end = i + 1;
+            while (end < format.size() && std::isdigit(static_cast<unsigned char>(format[end]))) ++end;
+            const auto index = static_cast<size_t>(std::stoul(format.substr(i + 1, end - i - 1)));
+            if (index < args->size())
+            {
+                const auto& argument = args->at(index);
+                if (argument.is<t_string>()) output << argument.data<d_string, std::string>();
+                else if (!argument.empty()) output << argument.data()->to_string();
+            }
+            i = end;
+        }
+        return std::make_shared<d_text>(output.str());
+    }
 }
 void sqf::operators::ops_text(sqf::runtime::runtime& runtime)
 {
@@ -45,4 +73,5 @@ void sqf::operators::ops_text(sqf::runtime::runtime& runtime)
     runtime.register_sqfop(nular("lineBreak", "Creates a structured text containing a line break.", linebreak_));
     runtime.register_sqfop(unary("parseText", t_string(), "Creates a structured text by parsing the given XML description.", parsetext_string));
     runtime.register_sqfop(unary("text", t_string(), "Creates a structured text containing the given plain text if argument is String.", text_string));
+    runtime.register_sqfop(unary("formatText", t_array(), "Creates structured text using numbered format placeholders.", formattext_array));
 }

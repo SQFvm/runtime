@@ -5,5 +5,7 @@
     ["assertEqual",      { str parseText "hello world" }, "hello world"],
     ["assertEqual",      { typeName parseText "hello world" }, "TEXT"],
     ["assertEqual",      { str text "hello world" }, "hello world"],
-    ["assertEqual",      { typeName text "hello world" }, "TEXT"]
+    ["assertEqual",      { typeName text "hello world" }, "TEXT"],
+    ["assertEqual",      { str formatText ["%1 %2", "hello", text "world"] }, "hello world"],
+    ["assertEqual",      { typeName formatText ["%1", 42] }, "TEXT"]
 ]
