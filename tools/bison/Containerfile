@@ -7,7 +7,8 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 COPY regenerate-parsers.sh /usr/local/bin/regenerate-parsers
-RUN chmod 0755 /usr/local/bin/regenerate-parsers
+RUN sed -i 's/\r$//' /usr/local/bin/regenerate-parsers \
+    && chmod 0755 /usr/local/bin/regenerate-parsers
 
 WORKDIR /workspace
 ENTRYPOINT ["/usr/local/bin/regenerate-parsers"]

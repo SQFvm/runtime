@@ -84,7 +84,7 @@ void cli::handle_files()
             else if (key == "config")
             {
                 if (verbose()) { std::cout << "Preprocessing file '" << path << "'" << std::endl; }
-                auto ppedStr = m_runtime.parser_preprocessor().preprocess(m_runtime, contents, { path.string(), {} });
+                auto ppedStr = m_runtime.parser_preprocessor().preprocess(m_runtime, contents, { path.string(), {} }, { sqf::runtime::parser::preprocessor_dialect::config });
                 if (ppedStr.has_value())
                 {
                     if (verbose()) { std::cout << "Parsing file '" << path << "'" << std::endl; }

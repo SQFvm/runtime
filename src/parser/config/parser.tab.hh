@@ -76,6 +76,8 @@
             CLASS,
             CLASS_EXT,
             DELETE_CLASS,
+            ENUM,
+            ENUM_VALUE,
             FIELD,
             FIELD_ARRAY,
             FIELD_ARRAY_APPEND,
@@ -112,7 +114,7 @@
         };
      }
 
-#line 116 "parser.tab.hh"
+#line 118 "parser.tab.hh"
 
 
 # include <cstdlib> // std::abort
@@ -248,7 +250,7 @@
 
 #line 9 "parser.y"
 namespace sqf { namespace parser { namespace config { namespace bison  {
-#line 252 "parser.tab.hh"
+#line 254 "parser.tab.hh"
 
 
 
@@ -452,7 +454,11 @@ namespace sqf { namespace parser { namespace config { namespace bison  {
       // deleteclass
       // classbody
       // field
+      // enumdef
+      // enumvalues
+      // enumvalue
       // ident
+      // classname
       // string
       // number
       // array
@@ -467,6 +473,7 @@ namespace sqf { namespace parser { namespace config { namespace bison  {
 
       // "delete"
       // "class"
+      // "enum"
       // "{"
       // "}"
       // "("
@@ -536,22 +543,23 @@ namespace sqf { namespace parser { namespace config { namespace bison  {
     INVALID = 258,                 // INVALID
     DELETE = 259,                  // "delete"
     CLASS = 260,                   // "class"
-    CURLYO = 261,                  // "{"
-    CURLYC = 262,                  // "}"
-    ROUNDO = 263,                  // "("
-    ROUNDC = 264,                  // ")"
-    SQUAREO = 265,                 // "["
-    SQUAREC = 266,                 // "]"
-    COLON = 267,                   // ":"
-    SEMICOLON = 268,               // ";"
-    COMMA = 269,                   // ","
-    PLUSEQUAL = 270,               // "+="
-    EQUAL = 271,                   // "="
-    IDENT = 272,                   // IDENT
-    NUMBER = 273,                  // NUMBER
-    HEXNUMBER = 274,               // HEXNUMBER
-    STRING = 275,                  // STRING
-    ANY = 276                      // ANY
+    ENUM = 261,                    // "enum"
+    CURLYO = 262,                  // "{"
+    CURLYC = 263,                  // "}"
+    ROUNDO = 264,                  // "("
+    ROUNDC = 265,                  // ")"
+    SQUAREO = 266,                 // "["
+    SQUAREC = 267,                 // "]"
+    COLON = 268,                   // ":"
+    SEMICOLON = 269,               // ";"
+    COMMA = 270,                   // ","
+    PLUSEQUAL = 271,               // "+="
+    EQUAL = 272,                   // "="
+    IDENT = 273,                   // IDENT
+    NUMBER = 274,                  // NUMBER
+    HEXNUMBER = 275,               // HEXNUMBER
+    STRING = 276,                  // STRING
+    ANY = 277                      // ANY
       };
       /// Backward compatibility alias (Bison 3.6).
       typedef token_kind_type yytokentype;
@@ -568,7 +576,7 @@ namespace sqf { namespace parser { namespace config { namespace bison  {
     {
       enum symbol_kind_type
       {
-        YYNTOKENS = 22, ///< Number of tokens.
+        YYNTOKENS = 23, ///< Number of tokens.
         S_YYEMPTY = -2,
         S_YYEOF = 0,                             // END_OF_FILE
         S_YYerror = 1,                           // error
@@ -576,44 +584,49 @@ namespace sqf { namespace parser { namespace config { namespace bison  {
         S_INVALID = 3,                           // INVALID
         S_DELETE = 4,                            // "delete"
         S_CLASS = 5,                             // "class"
-        S_CURLYO = 6,                            // "{"
-        S_CURLYC = 7,                            // "}"
-        S_ROUNDO = 8,                            // "("
-        S_ROUNDC = 9,                            // ")"
-        S_SQUAREO = 10,                          // "["
-        S_SQUAREC = 11,                          // "]"
-        S_COLON = 12,                            // ":"
-        S_SEMICOLON = 13,                        // ";"
-        S_COMMA = 14,                            // ","
-        S_PLUSEQUAL = 15,                        // "+="
-        S_EQUAL = 16,                            // "="
-        S_IDENT = 17,                            // IDENT
-        S_NUMBER = 18,                           // NUMBER
-        S_HEXNUMBER = 19,                        // HEXNUMBER
-        S_STRING = 20,                           // STRING
-        S_ANY = 21,                              // ANY
-        S_YYACCEPT = 22,                         // $accept
-        S_start = 23,                            // start
-        S_separators = 24,                       // separators
-        S_topstatements = 25,                    // topstatements
-        S_topstatement = 26,                     // topstatement
-        S_statements = 27,                       // statements
-        S_statement = 28,                        // statement
-        S_classdef = 29,                         // classdef
-        S_deleteclass = 30,                      // deleteclass
-        S_classbody = 31,                        // classbody
-        S_field = 32,                            // field
-        S_ident = 33,                            // ident
-        S_string = 34,                           // string
-        S_number = 35,                           // number
-        S_array = 36,                            // array
-        S_arrayvalue = 37,                       // arrayvalue
-        S_arrayvaluelist = 38,                   // arrayvaluelist
-        S_anyval = 39,                           // anyval
-        S_anyarr = 40,                           // anyarr
-        S_anyp = 41,                             // anyp
-        S_anyarray = 42,                         // anyarray
-        S_anyvalue = 43                          // anyvalue
+        S_ENUM = 6,                              // "enum"
+        S_CURLYO = 7,                            // "{"
+        S_CURLYC = 8,                            // "}"
+        S_ROUNDO = 9,                            // "("
+        S_ROUNDC = 10,                           // ")"
+        S_SQUAREO = 11,                          // "["
+        S_SQUAREC = 12,                          // "]"
+        S_COLON = 13,                            // ":"
+        S_SEMICOLON = 14,                        // ";"
+        S_COMMA = 15,                            // ","
+        S_PLUSEQUAL = 16,                        // "+="
+        S_EQUAL = 17,                            // "="
+        S_IDENT = 18,                            // IDENT
+        S_NUMBER = 19,                           // NUMBER
+        S_HEXNUMBER = 20,                        // HEXNUMBER
+        S_STRING = 21,                           // STRING
+        S_ANY = 22,                              // ANY
+        S_YYACCEPT = 23,                         // $accept
+        S_start = 24,                            // start
+        S_separators = 25,                       // separators
+        S_topstatements = 26,                    // topstatements
+        S_topstatement = 27,                     // topstatement
+        S_statements = 28,                       // statements
+        S_statement = 29,                        // statement
+        S_classdef = 30,                         // classdef
+        S_deleteclass = 31,                      // deleteclass
+        S_classbody = 32,                        // classbody
+        S_field = 33,                            // field
+        S_enumdef = 34,                          // enumdef
+        S_enumvalues = 35,                       // enumvalues
+        S_enumvalue = 36,                        // enumvalue
+        S_ident = 37,                            // ident
+        S_classname = 38,                        // classname
+        S_string = 39,                           // string
+        S_number = 40,                           // number
+        S_array = 41,                            // array
+        S_arrayvalue = 42,                       // arrayvalue
+        S_arrayvaluelist = 43,                   // arrayvaluelist
+        S_anyval = 44,                           // anyval
+        S_anyarr = 45,                           // anyarr
+        S_anyp = 46,                             // anyp
+        S_anyarray = 47,                         // anyarray
+        S_anyvalue = 48                          // anyvalue
       };
     };
 
@@ -658,7 +671,11 @@ namespace sqf { namespace parser { namespace config { namespace bison  {
       case symbol_kind::S_deleteclass: // deleteclass
       case symbol_kind::S_classbody: // classbody
       case symbol_kind::S_field: // field
+      case symbol_kind::S_enumdef: // enumdef
+      case symbol_kind::S_enumvalues: // enumvalues
+      case symbol_kind::S_enumvalue: // enumvalue
       case symbol_kind::S_ident: // ident
+      case symbol_kind::S_classname: // classname
       case symbol_kind::S_string: // string
       case symbol_kind::S_number: // number
       case symbol_kind::S_array: // array
@@ -674,6 +691,7 @@ namespace sqf { namespace parser { namespace config { namespace bison  {
 
       case symbol_kind::S_DELETE: // "delete"
       case symbol_kind::S_CLASS: // "class"
+      case symbol_kind::S_ENUM: // "enum"
       case symbol_kind::S_CURLYO: // "{"
       case symbol_kind::S_CURLYC: // "}"
       case symbol_kind::S_ROUNDO: // "("
@@ -776,7 +794,11 @@ switch (yykind)
       case symbol_kind::S_deleteclass: // deleteclass
       case symbol_kind::S_classbody: // classbody
       case symbol_kind::S_field: // field
+      case symbol_kind::S_enumdef: // enumdef
+      case symbol_kind::S_enumvalues: // enumvalues
+      case symbol_kind::S_enumvalue: // enumvalue
       case symbol_kind::S_ident: // ident
+      case symbol_kind::S_classname: // classname
       case symbol_kind::S_string: // string
       case symbol_kind::S_number: // number
       case symbol_kind::S_array: // array
@@ -792,6 +814,7 @@ switch (yykind)
 
       case symbol_kind::S_DELETE: // "delete"
       case symbol_kind::S_CLASS: // "class"
+      case symbol_kind::S_ENUM: // "enum"
       case symbol_kind::S_CURLYO: // "{"
       case symbol_kind::S_CURLYC: // "}"
       case symbol_kind::S_ROUNDO: // "("
@@ -1051,6 +1074,21 @@ switch (yykind)
       make_CLASS (const tokenizer::token& v, const location_type& l)
       {
         return symbol_type (token::CLASS, v, l);
+      }
+#endif
+#if 201103L <= YY_CPLUSPLUS
+      static
+      symbol_type
+      make_ENUM (tokenizer::token v, location_type l)
+      {
+        return symbol_type (token::ENUM, std::move (v), std::move (l));
+      }
+#else
+      static
+      symbol_type
+      make_ENUM (const tokenizer::token& v, const location_type& l)
+      {
+        return symbol_type (token::ENUM, v, l);
       }
 #endif
 #if 201103L <= YY_CPLUSPLUS
@@ -1623,9 +1661,9 @@ switch (yykind)
     /// Constants.
     enum
     {
-      yylast_ = 103,     ///< Last index in yytable_.
-      yynnts_ = 22,  ///< Number of nonterminal symbols.
-      yyfinal_ = 14 ///< Termination state number.
+      yylast_ = 133,     ///< Last index in yytable_.
+      yynnts_ = 26,  ///< Number of nonterminal symbols.
+      yyfinal_ = 21 ///< Termination state number.
     };
 
 
@@ -1673,10 +1711,10 @@ switch (yykind)
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     1,     2,     3,     4,
        5,     6,     7,     8,     9,    10,    11,    12,    13,    14,
-      15,    16,    17,    18,    19,    20,    21
+      15,    16,    17,    18,    19,    20,    21,    22
     };
     // Last valid token kind.
-    const int code_max = 276;
+    const int code_max = 277;
 
     if (t <= 0)
       return symbol_kind::S_YYEOF;
@@ -1703,7 +1741,11 @@ switch (yykind)
       case symbol_kind::S_deleteclass: // deleteclass
       case symbol_kind::S_classbody: // classbody
       case symbol_kind::S_field: // field
+      case symbol_kind::S_enumdef: // enumdef
+      case symbol_kind::S_enumvalues: // enumvalues
+      case symbol_kind::S_enumvalue: // enumvalue
       case symbol_kind::S_ident: // ident
+      case symbol_kind::S_classname: // classname
       case symbol_kind::S_string: // string
       case symbol_kind::S_number: // number
       case symbol_kind::S_array: // array
@@ -1719,6 +1761,7 @@ switch (yykind)
 
       case symbol_kind::S_DELETE: // "delete"
       case symbol_kind::S_CLASS: // "class"
+      case symbol_kind::S_ENUM: // "enum"
       case symbol_kind::S_CURLYO: // "{"
       case symbol_kind::S_CURLYC: // "}"
       case symbol_kind::S_ROUNDO: // "("
@@ -1777,7 +1820,11 @@ switch (yykind)
       case symbol_kind::S_deleteclass: // deleteclass
       case symbol_kind::S_classbody: // classbody
       case symbol_kind::S_field: // field
+      case symbol_kind::S_enumdef: // enumdef
+      case symbol_kind::S_enumvalues: // enumvalues
+      case symbol_kind::S_enumvalue: // enumvalue
       case symbol_kind::S_ident: // ident
+      case symbol_kind::S_classname: // classname
       case symbol_kind::S_string: // string
       case symbol_kind::S_number: // number
       case symbol_kind::S_array: // array
@@ -1793,6 +1840,7 @@ switch (yykind)
 
       case symbol_kind::S_DELETE: // "delete"
       case symbol_kind::S_CLASS: // "class"
+      case symbol_kind::S_ENUM: // "enum"
       case symbol_kind::S_CURLYO: // "{"
       case symbol_kind::S_CURLYC: // "}"
       case symbol_kind::S_ROUNDO: // "("
@@ -1879,7 +1927,7 @@ switch (yykind)
 
 #line 9 "parser.y"
 } } } } //  ::sqf::parser::config::bison 
-#line 1883 "parser.tab.hh"
+#line 1931 "parser.tab.hh"
 
 
 // "%code provides" blocks.
@@ -1892,7 +1940,7 @@ switch (yykind)
         #pragma warning(pop)
     #endif
 
-#line 1896 "parser.tab.hh"
+#line 1944 "parser.tab.hh"
 
 
 #endif // !YY_YY_PARSER_TAB_HH_INCLUDED

@@ -58,7 +58,7 @@
 
 
 // Unqualified %code blocks.
-#line 100 "parser.y"
+#line 102 "parser.y"
 
     
     #include "../../runtime/runtime.h"
@@ -239,7 +239,11 @@ namespace sqf { namespace parser { namespace config { namespace bison  {
       case symbol_kind::S_deleteclass: // deleteclass
       case symbol_kind::S_classbody: // classbody
       case symbol_kind::S_field: // field
+      case symbol_kind::S_enumdef: // enumdef
+      case symbol_kind::S_enumvalues: // enumvalues
+      case symbol_kind::S_enumvalue: // enumvalue
       case symbol_kind::S_ident: // ident
+      case symbol_kind::S_classname: // classname
       case symbol_kind::S_string: // string
       case symbol_kind::S_number: // number
       case symbol_kind::S_array: // array
@@ -255,6 +259,7 @@ namespace sqf { namespace parser { namespace config { namespace bison  {
 
       case symbol_kind::S_DELETE: // "delete"
       case symbol_kind::S_CLASS: // "class"
+      case symbol_kind::S_ENUM: // "enum"
       case symbol_kind::S_CURLYO: // "{"
       case symbol_kind::S_CURLYC: // "}"
       case symbol_kind::S_ROUNDO: // "("
@@ -297,7 +302,11 @@ namespace sqf { namespace parser { namespace config { namespace bison  {
       case symbol_kind::S_deleteclass: // deleteclass
       case symbol_kind::S_classbody: // classbody
       case symbol_kind::S_field: // field
+      case symbol_kind::S_enumdef: // enumdef
+      case symbol_kind::S_enumvalues: // enumvalues
+      case symbol_kind::S_enumvalue: // enumvalue
       case symbol_kind::S_ident: // ident
+      case symbol_kind::S_classname: // classname
       case symbol_kind::S_string: // string
       case symbol_kind::S_number: // number
       case symbol_kind::S_array: // array
@@ -313,6 +322,7 @@ namespace sqf { namespace parser { namespace config { namespace bison  {
 
       case symbol_kind::S_DELETE: // "delete"
       case symbol_kind::S_CLASS: // "class"
+      case symbol_kind::S_ENUM: // "enum"
       case symbol_kind::S_CURLYO: // "{"
       case symbol_kind::S_CURLYC: // "}"
       case symbol_kind::S_ROUNDO: // "("
@@ -355,7 +365,11 @@ namespace sqf { namespace parser { namespace config { namespace bison  {
       case symbol_kind::S_deleteclass: // deleteclass
       case symbol_kind::S_classbody: // classbody
       case symbol_kind::S_field: // field
+      case symbol_kind::S_enumdef: // enumdef
+      case symbol_kind::S_enumvalues: // enumvalues
+      case symbol_kind::S_enumvalue: // enumvalue
       case symbol_kind::S_ident: // ident
+      case symbol_kind::S_classname: // classname
       case symbol_kind::S_string: // string
       case symbol_kind::S_number: // number
       case symbol_kind::S_array: // array
@@ -371,6 +385,7 @@ namespace sqf { namespace parser { namespace config { namespace bison  {
 
       case symbol_kind::S_DELETE: // "delete"
       case symbol_kind::S_CLASS: // "class"
+      case symbol_kind::S_ENUM: // "enum"
       case symbol_kind::S_CURLYO: // "{"
       case symbol_kind::S_CURLYC: // "}"
       case symbol_kind::S_ROUNDO: // "("
@@ -412,7 +427,11 @@ namespace sqf { namespace parser { namespace config { namespace bison  {
       case symbol_kind::S_deleteclass: // deleteclass
       case symbol_kind::S_classbody: // classbody
       case symbol_kind::S_field: // field
+      case symbol_kind::S_enumdef: // enumdef
+      case symbol_kind::S_enumvalues: // enumvalues
+      case symbol_kind::S_enumvalue: // enumvalue
       case symbol_kind::S_ident: // ident
+      case symbol_kind::S_classname: // classname
       case symbol_kind::S_string: // string
       case symbol_kind::S_number: // number
       case symbol_kind::S_array: // array
@@ -428,6 +447,7 @@ namespace sqf { namespace parser { namespace config { namespace bison  {
 
       case symbol_kind::S_DELETE: // "delete"
       case symbol_kind::S_CLASS: // "class"
+      case symbol_kind::S_ENUM: // "enum"
       case symbol_kind::S_CURLYO: // "{"
       case symbol_kind::S_CURLYC: // "}"
       case symbol_kind::S_ROUNDO: // "("
@@ -714,7 +734,11 @@ namespace sqf { namespace parser { namespace config { namespace bison  {
       case symbol_kind::S_deleteclass: // deleteclass
       case symbol_kind::S_classbody: // classbody
       case symbol_kind::S_field: // field
+      case symbol_kind::S_enumdef: // enumdef
+      case symbol_kind::S_enumvalues: // enumvalues
+      case symbol_kind::S_enumvalue: // enumvalue
       case symbol_kind::S_ident: // ident
+      case symbol_kind::S_classname: // classname
       case symbol_kind::S_string: // string
       case symbol_kind::S_number: // number
       case symbol_kind::S_array: // array
@@ -730,6 +754,7 @@ namespace sqf { namespace parser { namespace config { namespace bison  {
 
       case symbol_kind::S_DELETE: // "delete"
       case symbol_kind::S_CLASS: // "class"
+      case symbol_kind::S_ENUM: // "enum"
       case symbol_kind::S_CURLYO: // "{"
       case symbol_kind::S_CURLYC: // "}"
       case symbol_kind::S_ROUNDO: // "("
@@ -770,139 +795,157 @@ namespace sqf { namespace parser { namespace config { namespace bison  {
           switch (yyn)
             {
   case 2: // start: END_OF_FILE
-#line 158 "parser.y"
+#line 161 "parser.y"
                                                         { result = ::sqf::parser::config::bison::astnode{}; }
-#line 776 "parser.tab.cc"
+#line 801 "parser.tab.cc"
     break;
 
   case 3: // start: topstatements
-#line 159 "parser.y"
+#line 162 "parser.y"
                                                         { result = ::sqf::parser::config::bison::astnode{}; result.append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
-#line 782 "parser.tab.cc"
+#line 807 "parser.tab.cc"
     break;
 
   case 4: // start: separators
-#line 160 "parser.y"
+#line 163 "parser.y"
                                                         { result = ::sqf::parser::config::bison::astnode{}; }
-#line 788 "parser.tab.cc"
+#line 813 "parser.tab.cc"
     break;
 
   case 5: // start: separators topstatements
-#line 161 "parser.y"
+#line 164 "parser.y"
                                                         { result = ::sqf::parser::config::bison::astnode{}; result.append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
-#line 794 "parser.tab.cc"
+#line 819 "parser.tab.cc"
     break;
 
   case 8: // topstatements: topstatement
-#line 166 "parser.y"
+#line 169 "parser.y"
                                                         { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::STATEMENTS }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
-#line 800 "parser.tab.cc"
+#line 825 "parser.tab.cc"
     break;
 
-  case 9: // topstatements: topstatements separators
-#line 167 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[1].value.as < ::sqf::parser::config::bison::astnode > (); }
-#line 806 "parser.tab.cc"
+  case 9: // topstatements: topstatement separators
+#line 170 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::STATEMENTS }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[1].value.as < ::sqf::parser::config::bison::astnode > ()); }
+#line 831 "parser.tab.cc"
     break;
 
-  case 10: // topstatements: topstatements separators topstatement
-#line 168 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[2].value.as < ::sqf::parser::config::bison::astnode > (); yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
-#line 812 "parser.tab.cc"
+  case 10: // topstatements: topstatement separators topstatements
+#line 171 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::STATEMENTS }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[2].value.as < ::sqf::parser::config::bison::astnode > ()); yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append_children(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
+#line 837 "parser.tab.cc"
     break;
 
   case 11: // topstatement: classdef
-#line 170 "parser.y"
+#line 173 "parser.y"
                                                         { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::config::bison::astnode > (); }
-#line 818 "parser.tab.cc"
+#line 843 "parser.tab.cc"
     break;
 
   case 12: // topstatement: deleteclass
-#line 171 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::config::bison::astnode > (); }
-#line 824 "parser.tab.cc"
-    break;
-
-  case 13: // statements: statement
-#line 173 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::STATEMENTS }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
-#line 830 "parser.tab.cc"
-    break;
-
-  case 14: // statements: statements separators
 #line 174 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[1].value.as < ::sqf::parser::config::bison::astnode > (); }
-#line 836 "parser.tab.cc"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::config::bison::astnode > (); }
+#line 849 "parser.tab.cc"
     break;
 
-  case 15: // statements: statements separators statement
+  case 13: // topstatement: field
 #line 175 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[2].value.as < ::sqf::parser::config::bison::astnode > (); yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
-#line 842 "parser.tab.cc"
-    break;
-
-  case 16: // statement: classdef
-#line 177 "parser.y"
                                                         { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::config::bison::astnode > (); }
-#line 848 "parser.tab.cc"
+#line 855 "parser.tab.cc"
     break;
 
-  case 17: // statement: field
+  case 14: // topstatement: enumdef
+#line 176 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::config::bison::astnode > (); }
+#line 861 "parser.tab.cc"
+    break;
+
+  case 15: // statements: statement
 #line 178 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::config::bison::astnode > (); }
-#line 854 "parser.tab.cc"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::STATEMENTS }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
+#line 867 "parser.tab.cc"
     break;
 
-  case 18: // statement: deleteclass
+  case 16: // statements: statement separators
 #line 179 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::config::bison::astnode > (); }
-#line 860 "parser.tab.cc"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::STATEMENTS }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[1].value.as < ::sqf::parser::config::bison::astnode > ()); }
+#line 873 "parser.tab.cc"
     break;
 
-  case 19: // classdef: "class" ident
+  case 17: // statements: statement separators statements
+#line 180 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::STATEMENTS }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[2].value.as < ::sqf::parser::config::bison::astnode > ()); yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append_children(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
+#line 879 "parser.tab.cc"
+    break;
+
+  case 18: // statement: classdef
 #line 182 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::CLASS_DEF, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
-#line 866 "parser.tab.cc"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::config::bison::astnode > (); }
+#line 885 "parser.tab.cc"
     break;
 
-  case 20: // classdef: "class" ident ":" ident
+  case 19: // statement: field
 #line 183 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::CLASS_DEF_EXT, yystack_[3].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[2].value.as < ::sqf::parser::config::bison::astnode > ()); yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
-#line 872 "parser.tab.cc"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::config::bison::astnode > (); }
+#line 891 "parser.tab.cc"
     break;
 
-  case 21: // classdef: "class" ident classbody
+  case 20: // statement: deleteclass
 #line 184 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::CLASS, yystack_[2].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[1].value.as < ::sqf::parser::config::bison::astnode > ()); yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
-#line 878 "parser.tab.cc"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::config::bison::astnode > (); }
+#line 897 "parser.tab.cc"
     break;
 
-  case 22: // classdef: "class" ident ":" ident classbody
+  case 21: // statement: enumdef
 #line 185 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::CLASS_EXT, yystack_[4].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[3].value.as < ::sqf::parser::config::bison::astnode > ()); yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[1].value.as < ::sqf::parser::config::bison::astnode > ()); yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
-#line 884 "parser.tab.cc"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::config::bison::astnode > (); }
+#line 903 "parser.tab.cc"
     break;
 
-  case 23: // deleteclass: "delete" ident
-#line 187 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::DELETE_CLASS, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
-#line 890 "parser.tab.cc"
+  case 22: // classdef: "class" classname
+#line 188 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::CLASS_DEF, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
+#line 909 "parser.tab.cc"
     break;
 
-  case 24: // classbody: "{" "}"
+  case 23: // classdef: "class" classname ":" classname
+#line 189 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::CLASS_DEF_EXT, yystack_[3].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[2].value.as < ::sqf::parser::config::bison::astnode > ()); yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
+#line 915 "parser.tab.cc"
+    break;
+
+  case 24: // classdef: "class" classname classbody
 #line 190 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::STATEMENTS }; }
-#line 896 "parser.tab.cc"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::CLASS, yystack_[2].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[1].value.as < ::sqf::parser::config::bison::astnode > ()); yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
+#line 921 "parser.tab.cc"
     break;
 
-  case 25: // classbody: "{" statements "}"
+  case 25: // classdef: "class" classname ":" classname classbody
 #line 191 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[1].value.as < ::sqf::parser::config::bison::astnode > (); }
-#line 902 "parser.tab.cc"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::CLASS_EXT, yystack_[4].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[3].value.as < ::sqf::parser::config::bison::astnode > ()); yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[1].value.as < ::sqf::parser::config::bison::astnode > ()); yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
+#line 927 "parser.tab.cc"
     break;
 
-  case 26: // field: ident "=" anyvalue
-#line 195 "parser.y"
+  case 26: // deleteclass: "delete" classname
+#line 193 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::DELETE_CLASS, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
+#line 933 "parser.tab.cc"
+    break;
+
+  case 27: // classbody: "{" "}"
+#line 196 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::STATEMENTS }; }
+#line 939 "parser.tab.cc"
+    break;
+
+  case 28: // classbody: "{" statements "}"
+#line 197 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[1].value.as < ::sqf::parser::config::bison::astnode > (); }
+#line 945 "parser.tab.cc"
+    break;
+
+  case 29: // field: ident "=" anyvalue
+#line 201 "parser.y"
      {
          yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::FIELD, yystack_[1].value.as < tokenizer::token > () };
          yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[2].value.as < ::sqf::parser::config::bison::astnode > ());
@@ -915,65 +958,125 @@ namespace sqf { namespace parser { namespace config { namespace bison  {
             yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ());
          }
      }
-#line 919 "parser.tab.cc"
+#line 962 "parser.tab.cc"
     break;
 
-  case 27: // field: ident "[" "]" "=" array
-#line 207 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::FIELD_ARRAY, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[4].value.as < ::sqf::parser::config::bison::astnode > ()); yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
-#line 925 "parser.tab.cc"
-    break;
-
-  case 28: // field: ident "[" "]" "+=" array
-#line 208 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::FIELD_ARRAY_APPEND, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[4].value.as < ::sqf::parser::config::bison::astnode > ()); yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
-#line 931 "parser.tab.cc"
-    break;
-
-  case 29: // ident: IDENT
-#line 211 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::IDENT, yystack_[0].value.as < tokenizer::token > () }; }
-#line 937 "parser.tab.cc"
-    break;
-
-  case 30: // string: STRING
+  case 30: // field: ident "[" "]" "=" array
 #line 213 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::STRING, yystack_[0].value.as < tokenizer::token > () }; }
-#line 943 "parser.tab.cc"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::FIELD_ARRAY, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[4].value.as < ::sqf::parser::config::bison::astnode > ()); yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
+#line 968 "parser.tab.cc"
     break;
 
-  case 31: // number: NUMBER
+  case 31: // field: ident "[" "]" "+=" array
+#line 214 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::FIELD_ARRAY_APPEND, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[4].value.as < ::sqf::parser::config::bison::astnode > ()); yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
+#line 974 "parser.tab.cc"
+    break;
+
+  case 32: // field: ident "+=" array
 #line 215 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::NUMBER_DECIMAL, yystack_[0].value.as < tokenizer::token > () }; }
-#line 949 "parser.tab.cc"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::FIELD_ARRAY_APPEND, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[2].value.as < ::sqf::parser::config::bison::astnode > ()); yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
+#line 980 "parser.tab.cc"
     break;
 
-  case 32: // number: HEXNUMBER
-#line 216 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::NUMBER_HEXADECIMAL, yystack_[0].value.as < tokenizer::token > () }; }
-#line 955 "parser.tab.cc"
-    break;
-
-  case 33: // array: "{" "}"
+  case 33: // enumdef: "enum" "{" "}"
 #line 218 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ARRAY }; }
-#line 961 "parser.tab.cc"
+                                                       { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ENUM, yystack_[2].value.as < tokenizer::token > () }; }
+#line 986 "parser.tab.cc"
     break;
 
-  case 34: // array: "{" arrayvaluelist "}"
+  case 34: // enumdef: "enum" "{" enumvalues "}"
 #line 219 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[1].value.as < ::sqf::parser::config::bison::astnode > (); }
-#line 967 "parser.tab.cc"
+                                                       { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[1].value.as < ::sqf::parser::config::bison::astnode > (); yylhs.value.as < ::sqf::parser::config::bison::astnode > ().token = yystack_[3].value.as < tokenizer::token > (); }
+#line 992 "parser.tab.cc"
     break;
 
-  case 35: // arrayvalue: array
+  case 35: // enumvalues: enumvalue
 #line 221 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::config::bison::astnode > (); }
-#line 973 "parser.tab.cc"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ENUM }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
+#line 998 "parser.tab.cc"
     break;
 
-  case 36: // arrayvalue: anyarray
+  case 36: // enumvalues: enumvalues "," enumvalue
+#line 222 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[2].value.as < ::sqf::parser::config::bison::astnode > (); yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
+#line 1004 "parser.tab.cc"
+    break;
+
+  case 37: // enumvalues: enumvalues ","
 #line 223 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[1].value.as < ::sqf::parser::config::bison::astnode > (); }
+#line 1010 "parser.tab.cc"
+    break;
+
+  case 38: // enumvalue: ident
+#line 225 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ENUM_VALUE, yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ().token }; }
+#line 1016 "parser.tab.cc"
+    break;
+
+  case 39: // enumvalue: ident "=" number
+#line 226 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ENUM_VALUE, yystack_[2].value.as < ::sqf::parser::config::bison::astnode > ().token }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
+#line 1022 "parser.tab.cc"
+    break;
+
+  case 40: // ident: IDENT
+#line 229 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::IDENT, yystack_[0].value.as < tokenizer::token > () }; }
+#line 1028 "parser.tab.cc"
+    break;
+
+  case 41: // classname: IDENT
+#line 231 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::IDENT, yystack_[0].value.as < tokenizer::token > () }; }
+#line 1034 "parser.tab.cc"
+    break;
+
+  case 42: // classname: NUMBER
+#line 232 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::IDENT, yystack_[0].value.as < tokenizer::token > () }; }
+#line 1040 "parser.tab.cc"
+    break;
+
+  case 43: // string: STRING
+#line 234 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::STRING, yystack_[0].value.as < tokenizer::token > () }; }
+#line 1046 "parser.tab.cc"
+    break;
+
+  case 44: // number: NUMBER
+#line 236 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::NUMBER_DECIMAL, yystack_[0].value.as < tokenizer::token > () }; }
+#line 1052 "parser.tab.cc"
+    break;
+
+  case 45: // number: HEXNUMBER
+#line 237 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::NUMBER_HEXADECIMAL, yystack_[0].value.as < tokenizer::token > () }; }
+#line 1058 "parser.tab.cc"
+    break;
+
+  case 46: // array: "{" "}"
+#line 239 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ARRAY }; }
+#line 1064 "parser.tab.cc"
+    break;
+
+  case 47: // array: "{" arrayvaluelist "}"
+#line 240 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[1].value.as < ::sqf::parser::config::bison::astnode > (); }
+#line 1070 "parser.tab.cc"
+    break;
+
+  case 48: // arrayvalue: array
+#line 242 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::config::bison::astnode > (); }
+#line 1076 "parser.tab.cc"
+    break;
+
+  case 49: // arrayvalue: anyarray
+#line 244 "parser.y"
           {
               if (yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ().children.size() == 1 && yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ().children[0].kind != astkind::ANY)
               {
@@ -984,137 +1087,137 @@ namespace sqf { namespace parser { namespace config { namespace bison  {
                  yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ();
               }
           }
-#line 988 "parser.tab.cc"
+#line 1091 "parser.tab.cc"
     break;
 
-  case 37: // arrayvaluelist: arrayvalue
-#line 234 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ARRAY }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
-#line 994 "parser.tab.cc"
-    break;
-
-  case 38: // arrayvaluelist: arrayvaluelist "," arrayvalue
-#line 235 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[2].value.as < ::sqf::parser::config::bison::astnode > (); yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
-#line 1000 "parser.tab.cc"
-    break;
-
-  case 39: // anyval: anyp
-#line 237 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::config::bison::astnode > (); }
-#line 1006 "parser.tab.cc"
-    break;
-
-  case 40: // anyval: "{"
-#line 238 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ANY, yystack_[0].value.as < tokenizer::token > () }; }
-#line 1012 "parser.tab.cc"
-    break;
-
-  case 41: // anyval: "}"
-#line 239 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ANY, yystack_[0].value.as < tokenizer::token > () }; }
-#line 1018 "parser.tab.cc"
-    break;
-
-  case 42: // anyval: ","
-#line 240 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ANY, yystack_[0].value.as < tokenizer::token > () }; }
-#line 1024 "parser.tab.cc"
-    break;
-
-  case 43: // anyarr: anyp
-#line 242 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::config::bison::astnode > (); }
-#line 1030 "parser.tab.cc"
-    break;
-
-  case 44: // anyp: "class"
-#line 244 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ANY, yystack_[0].value.as < tokenizer::token > () }; }
-#line 1036 "parser.tab.cc"
-    break;
-
-  case 45: // anyp: "delete"
-#line 245 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ANY, yystack_[0].value.as < tokenizer::token > () }; }
-#line 1042 "parser.tab.cc"
-    break;
-
-  case 46: // anyp: number
-#line 246 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::config::bison::astnode > (); }
-#line 1048 "parser.tab.cc"
-    break;
-
-  case 47: // anyp: string
-#line 247 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::config::bison::astnode > (); }
-#line 1054 "parser.tab.cc"
-    break;
-
-  case 48: // anyp: ident
-#line 248 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::config::bison::astnode > (); }
-#line 1060 "parser.tab.cc"
-    break;
-
-  case 49: // anyp: "["
-#line 249 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ANY, yystack_[0].value.as < tokenizer::token > () }; }
-#line 1066 "parser.tab.cc"
-    break;
-
-  case 50: // anyp: "]"
-#line 250 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ANY, yystack_[0].value.as < tokenizer::token > () }; }
-#line 1072 "parser.tab.cc"
-    break;
-
-  case 51: // anyp: ":"
-#line 251 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ANY, yystack_[0].value.as < tokenizer::token > () }; }
-#line 1078 "parser.tab.cc"
-    break;
-
-  case 52: // anyp: "="
-#line 252 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ANY, yystack_[0].value.as < tokenizer::token > () }; }
-#line 1084 "parser.tab.cc"
-    break;
-
-  case 53: // anyp: ANY
-#line 253 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ANY, yystack_[0].value.as < tokenizer::token > () }; }
-#line 1090 "parser.tab.cc"
-    break;
-
-  case 54: // anyarray: anyarr
+  case 50: // arrayvaluelist: arrayvalue
 #line 255 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ANYSTRING }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
-#line 1096 "parser.tab.cc"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ARRAY }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
+#line 1097 "parser.tab.cc"
     break;
 
-  case 55: // anyarray: anyarray anyarr
+  case 51: // arrayvaluelist: arrayvaluelist "," arrayvalue
 #line 256 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[1].value.as < ::sqf::parser::config::bison::astnode > (); yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
-#line 1102 "parser.tab.cc"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[2].value.as < ::sqf::parser::config::bison::astnode > (); yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
+#line 1103 "parser.tab.cc"
     break;
 
-  case 56: // anyvalue: anyval
-#line 258 "parser.y"
-                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ANYSTRING }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
-#line 1108 "parser.tab.cc"
+  case 52: // arrayvaluelist: arrayvaluelist ","
+#line 257 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[1].value.as < ::sqf::parser::config::bison::astnode > (); }
+#line 1109 "parser.tab.cc"
     break;
 
-  case 57: // anyvalue: anyvalue anyval
+  case 53: // anyval: anyp
 #line 259 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::config::bison::astnode > (); }
+#line 1115 "parser.tab.cc"
+    break;
+
+  case 54: // anyval: ","
+#line 260 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ANY, yystack_[0].value.as < tokenizer::token > () }; }
+#line 1121 "parser.tab.cc"
+    break;
+
+  case 55: // anyarr: anyp
+#line 262 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::config::bison::astnode > (); }
+#line 1127 "parser.tab.cc"
+    break;
+
+  case 56: // anyp: "class"
+#line 264 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ANY, yystack_[0].value.as < tokenizer::token > () }; }
+#line 1133 "parser.tab.cc"
+    break;
+
+  case 57: // anyp: "delete"
+#line 265 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ANY, yystack_[0].value.as < tokenizer::token > () }; }
+#line 1139 "parser.tab.cc"
+    break;
+
+  case 58: // anyp: "enum"
+#line 266 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ANY, yystack_[0].value.as < tokenizer::token > () }; }
+#line 1145 "parser.tab.cc"
+    break;
+
+  case 59: // anyp: number
+#line 267 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::config::bison::astnode > (); }
+#line 1151 "parser.tab.cc"
+    break;
+
+  case 60: // anyp: string
+#line 268 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::config::bison::astnode > (); }
+#line 1157 "parser.tab.cc"
+    break;
+
+  case 61: // anyp: ident
+#line 269 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::config::bison::astnode > (); }
+#line 1163 "parser.tab.cc"
+    break;
+
+  case 62: // anyp: "["
+#line 270 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ANY, yystack_[0].value.as < tokenizer::token > () }; }
+#line 1169 "parser.tab.cc"
+    break;
+
+  case 63: // anyp: "]"
+#line 271 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ANY, yystack_[0].value.as < tokenizer::token > () }; }
+#line 1175 "parser.tab.cc"
+    break;
+
+  case 64: // anyp: ":"
+#line 272 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ANY, yystack_[0].value.as < tokenizer::token > () }; }
+#line 1181 "parser.tab.cc"
+    break;
+
+  case 65: // anyp: "="
+#line 273 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ANY, yystack_[0].value.as < tokenizer::token > () }; }
+#line 1187 "parser.tab.cc"
+    break;
+
+  case 66: // anyp: ANY
+#line 274 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ANY, yystack_[0].value.as < tokenizer::token > () }; }
+#line 1193 "parser.tab.cc"
+    break;
+
+  case 67: // anyarray: anyarr
+#line 276 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ANYSTRING }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
+#line 1199 "parser.tab.cc"
+    break;
+
+  case 68: // anyarray: anyarray anyarr
+#line 277 "parser.y"
                                                         { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[1].value.as < ::sqf::parser::config::bison::astnode > (); yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
-#line 1114 "parser.tab.cc"
+#line 1205 "parser.tab.cc"
+    break;
+
+  case 69: // anyvalue: anyval
+#line 279 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = ::sqf::parser::config::bison::astnode{ astkind::ANYSTRING }; yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
+#line 1211 "parser.tab.cc"
+    break;
+
+  case 70: // anyvalue: anyvalue anyval
+#line 280 "parser.y"
+                                                        { yylhs.value.as < ::sqf::parser::config::bison::astnode > () = yystack_[1].value.as < ::sqf::parser::config::bison::astnode > (); yylhs.value.as < ::sqf::parser::config::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::config::bison::astnode > ()); }
+#line 1217 "parser.tab.cc"
     break;
 
 
-#line 1118 "parser.tab.cc"
+#line 1221 "parser.tab.cc"
 
             default:
               break;
@@ -1466,117 +1569,130 @@ namespace sqf { namespace parser { namespace config { namespace bison  {
   }
 
 
-  const signed char parser::yypact_ninf_ = -30;
+  const signed char parser::yypact_ninf_ = -28;
 
   const signed char parser::yytable_ninf_ = -1;
 
   const signed char
   parser::yypact_[] =
   {
-      71,   -30,   -14,   -14,   -30,    11,    64,    22,   -30,   -30,
-     -30,   -30,   -30,     0,   -30,   -30,    22,    64,    81,   -14,
-     -30,   -30,   -30,    45,   -30,   -30,   -30,   -30,    41,    33,
-     -30,    86,    42,    26,   -30,   -30,    77,   -30,   -30,   -30,
-     -30,   -30,   -30,   -30,   -30,   -30,   -30,   -30,   -30,   -30,
-     -30,   -30,   -30,   -30,   -30,    26,    53,    53,   -30,     3,
-     -30,   -30,   -30,   -30,   -30,    20,   -30,   -30,    62,   -30,
-      44,   -30,   -30
+      45,   -28,    12,    12,    51,   -28,   -28,    10,   104,   -28,
+      50,   -28,   -28,   -28,   -28,    73,   -28,   -28,   -28,     9,
+      15,   -28,   -28,   -28,   104,    53,    63,    56,   115,    12,
+     -28,   -28,    26,   -28,    55,   -28,    23,     7,   -28,   -28,
+     -28,   -28,   -28,   -28,   -28,   -28,   -28,   -28,   -28,   -28,
+     -28,   -28,   -28,   -28,   -28,   -28,    56,   -28,    77,    50,
+     -28,   -28,   -28,   -28,    76,   -28,    83,    24,    63,    63,
+     -28,   -28,   -28,    27,   -28,   -28,    94,   -28,   -28,   104,
+     -28,   -28,   -28,   -28,   -28,   -28,    75,   -28,   -28,   -28
   };
 
   const signed char
   parser::yydefact_[] =
   {
-       0,     2,     0,     0,     6,     0,     4,     3,     8,    11,
-      12,    29,    23,    19,     1,     7,     5,     9,     0,     0,
-      21,    10,    24,     0,    13,    16,    18,    17,     0,    20,
-      25,    14,     0,     0,    22,    15,     0,    45,    44,    40,
-      41,    49,    50,    51,    42,    52,    31,    32,    30,    53,
-      48,    47,    46,    56,    39,    26,     0,     0,    57,     0,
-      28,    27,    33,    35,    37,     0,    54,    43,    36,    34,
-       0,    55,    38
+       0,     2,     0,     0,     0,     6,    40,     0,     4,     3,
+       8,    11,    12,    13,    14,     0,    41,    42,    26,    22,
+       0,     1,     7,     5,     9,     0,     0,     0,     0,     0,
+      24,    33,     0,    35,    38,    10,     0,     0,    32,    57,
+      56,    58,    62,    63,    64,    54,    65,    44,    45,    43,
+      66,    61,    60,    59,    69,    53,    29,    27,     0,    15,
+      18,    20,    19,    21,    23,    34,    37,     0,     0,     0,
+      46,    48,    50,     0,    67,    55,    49,    70,    28,    16,
+      25,    36,    39,    31,    30,    47,    52,    68,    17,    51
   };
 
   const signed char
   parser::yypgoto_[] =
   {
-     -30,   -30,     2,    83,    70,   -30,    39,   -13,    10,    67,
-     -30,    -2,   -30,   -30,    38,    27,   -30,    46,    32,   -29,
-     -30,   -30
+     -28,   -28,    -2,    13,   -28,    25,   -28,   -27,   -26,    38,
+     -25,   -24,   -28,    37,   -20,     3,   -28,    57,   -21,     5,
+     -28,    61,    49,   -18,   -28,   -28
   };
 
   const signed char
   parser::yydefgoto_[] =
   {
-       0,     5,    17,     7,     8,    23,    24,     9,    10,    20,
-      27,    50,    51,    52,    63,    64,    65,    53,    66,    67,
-      68,    55
+       0,     7,     8,     9,    10,    58,    59,    11,    12,    30,
+      13,    14,    32,    33,    15,    18,    52,    53,    71,    72,
+      73,    54,    74,    75,    76,    56
   };
 
   const signed char
   parser::yytable_[] =
   {
-      12,    13,     6,    11,    54,    25,    18,    37,    38,    59,
-      62,    14,    19,    41,    42,    43,    28,    29,    25,    45,
-      11,    46,    47,    48,    49,    31,    54,    69,    26,    28,
-      37,    38,    39,    40,    70,     4,    41,    42,    43,    18,
-      44,    26,    45,    11,    46,    47,    48,    49,    37,    38,
-      59,    32,    30,    36,    41,    42,    43,    33,     4,    59,
-      45,    11,    46,    47,    48,    49,    37,    38,     2,     3,
-      35,     1,    41,    42,    43,     2,     3,    15,    45,    11,
-      46,    47,    48,    49,     4,     2,     3,    21,    22,    16,
-       2,     3,    56,    57,    60,    61,    34,    72,    11,    15,
-      71,    58,     0,    11
+      34,    60,    61,    62,    63,    38,    19,    51,    24,    55,
+      21,    39,    40,    41,    37,    70,    28,    51,    42,    43,
+      44,    23,    29,    31,    46,     6,    47,    48,    49,    50,
+      16,    17,    64,     6,    65,    85,    51,    35,    55,    68,
+      69,    66,    86,    47,    48,     1,    34,    83,    84,     2,
+       3,     4,    60,    61,    62,    63,    51,    79,    20,     5,
+      39,    40,    41,     6,     5,    36,    51,    42,    43,    44,
+      37,    45,    67,    46,     6,    47,    48,    49,    50,    39,
+      40,    41,    37,    28,    25,    78,    42,    43,    44,    26,
+      27,    89,    46,     6,    47,    48,    49,    50,    39,    40,
+      41,     6,    80,    81,    88,    42,    43,    44,     2,     3,
+       4,    46,     6,    47,    48,    49,    50,    77,    22,     2,
+       3,     4,     6,    57,    82,    87,     0,     0,     0,     0,
+       0,     0,     0,     6
   };
 
   const signed char
   parser::yycheck_[] =
   {
-       2,     3,     0,    17,    33,    18,     6,     4,     5,     6,
-       7,     0,    12,    10,    11,    12,    18,    19,    31,    16,
-      17,    18,    19,    20,    21,    23,    55,     7,    18,    31,
-       4,     5,     6,     7,    14,    13,    10,    11,    12,     6,
-      14,    31,    16,    17,    18,    19,    20,    21,     4,     5,
-       6,    10,     7,    11,    10,    11,    12,    16,    13,     6,
-      16,    17,    18,    19,    20,    21,     4,     5,     4,     5,
-      31,     0,    10,    11,    12,     4,     5,    13,    16,    17,
-      18,    19,    20,    21,    13,     4,     5,    17,     7,     6,
-       4,     5,    15,    16,    56,    57,    29,    70,    17,    13,
-      68,    55,    -1,    17
+      20,    28,    28,    28,    28,    26,     3,    27,    10,    27,
+       0,     4,     5,     6,     7,     8,     7,    37,    11,    12,
+      13,     8,    13,     8,    17,    18,    19,    20,    21,    22,
+      18,    19,    29,    18,     8,     8,    56,    24,    56,    16,
+      17,    15,    15,    19,    20,     0,    66,    68,    69,     4,
+       5,     6,    79,    79,    79,    79,    76,    59,     7,    14,
+       4,     5,     6,    18,    14,    12,    86,    11,    12,    13,
+       7,    15,    17,    17,    18,    19,    20,    21,    22,     4,
+       5,     6,     7,     7,    11,     8,    11,    12,    13,    16,
+      17,    86,    17,    18,    19,    20,    21,    22,     4,     5,
+       6,    18,    64,    66,    79,    11,    12,    13,     4,     5,
+       6,    17,    18,    19,    20,    21,    22,    56,    14,     4,
+       5,     6,    18,     8,    67,    76,    -1,    -1,    -1,    -1,
+      -1,    -1,    -1,    18
   };
 
   const signed char
   parser::yystos_[] =
   {
-       0,     0,     4,     5,    13,    23,    24,    25,    26,    29,
-      30,    17,    33,    33,     0,    13,    25,    24,     6,    12,
-      31,    26,     7,    27,    28,    29,    30,    32,    33,    33,
-       7,    24,    10,    16,    31,    28,    11,     4,     5,     6,
-       7,    10,    11,    12,    14,    16,    18,    19,    20,    21,
-      33,    34,    35,    39,    41,    43,    15,    16,    39,     6,
-      36,    36,     7,    36,    37,    38,    40,    41,    42,     7,
-      14,    40,    37
+       0,     0,     4,     5,     6,    14,    18,    24,    25,    26,
+      27,    30,    31,    33,    34,    37,    18,    19,    38,    38,
+       7,     0,    14,    26,    25,    11,    16,    17,     7,    13,
+      32,     8,    35,    36,    37,    26,    12,     7,    41,     4,
+       5,     6,    11,    12,    13,    15,    17,    19,    20,    21,
+      22,    37,    39,    40,    44,    46,    48,     8,    28,    29,
+      30,    31,    33,    34,    38,     8,    15,    17,    16,    17,
+       8,    41,    42,    43,    45,    46,    47,    44,     8,    25,
+      32,    36,    40,    41,    41,     8,    15,    45,    28,    42
   };
 
   const signed char
   parser::yyr1_[] =
   {
-       0,    22,    23,    23,    23,    23,    24,    24,    25,    25,
-      25,    26,    26,    27,    27,    27,    28,    28,    28,    29,
-      29,    29,    29,    30,    31,    31,    32,    32,    32,    33,
-      34,    35,    35,    36,    36,    37,    37,    38,    38,    39,
-      39,    39,    39,    40,    41,    41,    41,    41,    41,    41,
-      41,    41,    41,    41,    42,    42,    43,    43
+       0,    23,    24,    24,    24,    24,    25,    25,    26,    26,
+      26,    27,    27,    27,    27,    28,    28,    28,    29,    29,
+      29,    29,    30,    30,    30,    30,    31,    32,    32,    33,
+      33,    33,    33,    34,    34,    35,    35,    35,    36,    36,
+      37,    38,    38,    39,    40,    40,    41,    41,    42,    42,
+      43,    43,    43,    44,    44,    45,    46,    46,    46,    46,
+      46,    46,    46,    46,    46,    46,    46,    47,    47,    48,
+      48
   };
 
   const signed char
   parser::yyr2_[] =
   {
        0,     2,     1,     1,     1,     2,     1,     2,     1,     2,
-       3,     1,     1,     1,     2,     3,     1,     1,     1,     2,
-       4,     3,     5,     2,     2,     3,     3,     5,     5,     1,
-       1,     1,     1,     2,     3,     1,     1,     1,     3,     1,
-       1,     1,     1,     1,     1,     1,     1,     1,     1,     1,
-       1,     1,     1,     1,     1,     2,     1,     2
+       3,     1,     1,     1,     1,     1,     2,     3,     1,     1,
+       1,     1,     2,     4,     3,     5,     2,     2,     3,     3,
+       5,     5,     3,     3,     4,     1,     3,     2,     1,     3,
+       1,     1,     1,     1,     1,     1,     2,     3,     1,     1,
+       1,     3,     2,     1,     1,     1,     1,     1,     1,     1,
+       1,     1,     1,     1,     1,     1,     1,     1,     2,     1,
+       2
   };
 
 
@@ -1587,13 +1703,14 @@ namespace sqf { namespace parser { namespace config { namespace bison  {
   const parser::yytname_[] =
   {
   "END_OF_FILE", "error", "\"invalid token\"", "INVALID", "\"delete\"",
-  "\"class\"", "\"{\"", "\"}\"", "\"(\"", "\")\"", "\"[\"", "\"]\"",
-  "\":\"", "\";\"", "\",\"", "\"+=\"", "\"=\"", "IDENT", "NUMBER",
+  "\"class\"", "\"enum\"", "\"{\"", "\"}\"", "\"(\"", "\")\"", "\"[\"",
+  "\"]\"", "\":\"", "\";\"", "\",\"", "\"+=\"", "\"=\"", "IDENT", "NUMBER",
   "HEXNUMBER", "STRING", "ANY", "$accept", "start", "separators",
   "topstatements", "topstatement", "statements", "statement", "classdef",
-  "deleteclass", "classbody", "field", "ident", "string", "number",
-  "array", "arrayvalue", "arrayvaluelist", "anyval", "anyarr", "anyp",
-  "anyarray", "anyvalue", YY_NULLPTR
+  "deleteclass", "classbody", "field", "enumdef", "enumvalues",
+  "enumvalue", "ident", "classname", "string", "number", "array",
+  "arrayvalue", "arrayvaluelist", "anyval", "anyarr", "anyp", "anyarray",
+  "anyvalue", YY_NULLPTR
   };
 #endif
 
@@ -1602,12 +1719,14 @@ namespace sqf { namespace parser { namespace config { namespace bison  {
   const short
   parser::yyrline_[] =
   {
-       0,   158,   158,   159,   160,   161,   163,   164,   166,   167,
-     168,   170,   171,   173,   174,   175,   177,   178,   179,   182,
-     183,   184,   185,   187,   190,   191,   194,   207,   208,   211,
-     213,   215,   216,   218,   219,   221,   222,   234,   235,   237,
-     238,   239,   240,   242,   244,   245,   246,   247,   248,   249,
-     250,   251,   252,   253,   255,   256,   258,   259
+       0,   161,   161,   162,   163,   164,   166,   167,   169,   170,
+     171,   173,   174,   175,   176,   178,   179,   180,   182,   183,
+     184,   185,   188,   189,   190,   191,   193,   196,   197,   200,
+     213,   214,   215,   218,   219,   221,   222,   223,   225,   226,
+     229,   231,   232,   234,   236,   237,   239,   240,   242,   243,
+     255,   256,   257,   259,   260,   262,   264,   265,   266,   267,
+     268,   269,   270,   271,   272,   273,   274,   276,   277,   279,
+     280
   };
 
   void
@@ -1640,9 +1759,9 @@ namespace sqf { namespace parser { namespace config { namespace bison  {
 
 #line 9 "parser.y"
 } } } } //  ::sqf::parser::config::bison 
-#line 1644 "parser.tab.cc"
+#line 1763 "parser.tab.cc"
 
-#line 263 "parser.y"
+#line 284 "parser.y"
 
 #ifdef __GNUG__
     #pragma GCC diagnostic pop
@@ -1679,6 +1798,7 @@ namespace sqf::parser::config::bison
          
          case tokenizer::etoken::t_class: return parser::make_CLASS(token, loc);
          case tokenizer::etoken::t_delete: return parser::make_DELETE(token, loc);
+         case tokenizer::etoken::t_enum: return parser::make_ENUM(token, loc);
 
          case tokenizer::etoken::s_curlyo: return parser::make_CURLYO(token, loc);
          case tokenizer::etoken::s_curlyc: return parser::make_CURLYC(token, loc);

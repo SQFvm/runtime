@@ -18,6 +18,69 @@
 
 namespace err = logmessage::config;
 
+sqf::runtime::value sqf::parser::config::parser::materialize_value(const ::sqf::parser::config::bison::astnode& node) const
+{
+    using astkind = ::sqf::parser::config::bison::astkind;
+    using namespace std::string_literals;
+
+    switch (node.kind)
+    {
+    case astkind::NUMBER_DECIMAL:
+        try
+        {
+            return sqf::runtime::value(std::make_shared<sqf::types::d_scalar>(std::stod(std::string(node.token.contents))));
+        }
+        catch (const std::out_of_range&)
+        {
+            return sqf::runtime::value(std::make_shared<sqf::types::d_scalar>(std::nanf("")));
+        }
+    case astkind::NUMBER_HEXADECIMAL:
+        try
+        {
+            auto str = std::string(node.token.contents);
+            if (!str.empty() && str[0] == '$') { str = "0x"s.append(str.substr(1)); }
+            return sqf::runtime::value(std::make_shared<sqf::types::d_scalar>(static_cast<int64_t>(std::stoll(str, nullptr, 16))));
+        }
+        catch (const std::out_of_range&)
+        {
+            return sqf::runtime::value(std::make_shared<sqf::types::d_scalar>(std::nanf("")));
+        }
+    case astkind::STRING:
+        return sqf::runtime::value(std::make_shared<sqf::types::d_string>(sqf::types::d_string::from_sqf(node.token.contents)));
+    case astkind::ARRAY:
+    {
+        std::vector<sqf::runtime::value> values;
+        values.reserve(node.children.size());
+        for (const auto& child : node.children) { values.emplace_back(materialize_value(child)); }
+        return sqf::runtime::value(std::make_shared<sqf::types::d_array>(std::move(values)));
+    }
+    case astkind::IDENT:
+    {
+        auto name = std::string(node.token.contents);
+        auto found = m_enum_values.find(name);
+        if (found != m_enum_values.end())
+        {
+            return sqf::runtime::value(std::make_shared<sqf::types::d_scalar>(found->second));
+        }
+        return sqf::runtime::value(std::make_shared<sqf::types::d_string>(std::move(name)));
+    }
+    case astkind::ANYSTRING:
+    {
+        std::string text;
+        for (const auto& child : node.children)
+        {
+            if (!text.empty()) { text.push_back(' '); }
+            text.append(child.token.contents.data(), child.token.contents.size());
+        }
+        return sqf::runtime::value(std::make_shared<sqf::types::d_string>(std::move(text)));
+    }
+    case astkind::ANY:
+        return sqf::runtime::value(std::make_shared<sqf::types::d_string>(std::string(node.token.contents)));
+    default:
+        return {};
+    }
+}
+
 bool sqf::parser::config::parser::apply_to_confighost(::sqf::parser::config::bison::astnode& node, ::sqf::runtime::confighost& confighost, ::sqf::runtime::confignav parent)
 {
     using namespace std::string_literals;
@@ -38,7 +101,8 @@ bool sqf::parser::config::parser::apply_to_confighost(::sqf::parser::config::bis
            } break;
            case ::sqf::parser::config::bison::astkind::CLASS: {
                auto nav = parent.append_or_replace(node.children[0].token.contents);
-               for (auto subnode : node.children[1].children)
+               nav.clear_inherited_parent();
+               for (auto& subnode : node.children[1].children)
                {
                    apply_to_confighost(subnode, confighost, nav);
                }
@@ -49,7 +113,7 @@ bool sqf::parser::config::parser::apply_to_confighost(::sqf::parser::config::bis
                {
                    __log(err::InheritedParentNotFound({ *node.token.path, node.token.line, node.token.column }, node.children[0].token.contents, node.children[1].token.contents));
                }
-               for (auto subnode : node.children[2].children)
+               for (auto& subnode : node.children[2].children)
                {
                    apply_to_confighost(subnode, confighost, nav);
                }
@@ -59,15 +123,15 @@ bool sqf::parser::config::parser::apply_to_confighost(::sqf::parser::config::bis
            } break;
            case ::sqf::parser::config::bison::astkind::FIELD: {
                auto nav = parent.append_or_replace(node.children[0].token.contents);
-               apply_to_confighost(node.children[1], confighost, nav);
+               nav.value(materialize_value(node.children[1]));
            } break;
            case ::sqf::parser::config::bison::astkind::FIELD_ARRAY: {
                auto nav = parent.append_or_replace(node.children[0].token.contents);
-               apply_to_confighost(node.children[1], confighost, nav);
+               nav.value(materialize_value(node.children[1]));
            } break;
            case ::sqf::parser::config::bison::astkind::FIELD_ARRAY_APPEND: {
                auto nav = parent.append_or_replace(node.children[0].token.contents);
-               apply_to_confighost(node.children[1], confighost, nav);
+               nav.value(materialize_value(node.children[1]));
 
                auto parent_inherited = nav.parent_logical().parent_inherited();
                auto inherited_value_field = parent_inherited / std::string(node.children[0].token.contents.data(), node.children[0].token.contents.length());
@@ -81,61 +145,29 @@ bool sqf::parser::config::parser::apply_to_confighost(::sqf::parser::config::bis
                    }
                }
            } break;
-           case ::sqf::parser::config::bison::astkind::NUMBER_DECIMAL: {
-               try
+           case ::sqf::parser::config::bison::astkind::ENUM: {
+               int64_t next = 0;
+               for (const auto& item : node.children)
                {
-                   auto d = (double)std::stod(std::string(node.token.contents));
-                   parent.value(sqf::runtime::value(std::make_shared<sqf::types::d_scalar>(d)));
+                   if (!item.children.empty())
+                   {
+                       auto explicit_value = materialize_value(item.children.front()).data_try<sqf::types::d_scalar>();
+                       if (explicit_value) { next = static_cast<int64_t>(explicit_value->value()); }
+                   }
+                   m_enum_values[std::string(item.token.contents)] = next++;
                }
-               catch (std::out_of_range&)
-               {
-                   parent.value(sqf::runtime::value(std::make_shared<sqf::types::d_scalar>(std::nanf(""))));
-               }
-           } break;
-           case ::sqf::parser::config::bison::astkind::NUMBER_HEXADECIMAL: {
-               try
-               {
-                   auto str = std::string(node.token.contents);
-                   if (str[0] == '$') { str = "0x"s.append(str.substr(1)); }
-                   auto hexnum = (int64_t)std::stol(str, nullptr, 16);
-                   parent.value(sqf::runtime::value(std::make_shared<sqf::types::d_scalar>(hexnum)));
-               }
-               catch (std::out_of_range&)
-               {
-                   parent.value(sqf::runtime::value(std::make_shared<sqf::types::d_scalar>(std::nanf(""))));
-               }
-           } break;
-           case ::sqf::parser::config::bison::astkind::STRING: {
-               auto transformed = sqf::types::d_string::from_sqf(node.token.contents);
-               parent.value(sqf::runtime::value(std::make_shared<sqf::types::d_string>(transformed)));
-           } break;
-           case ::sqf::parser::config::bison::astkind::ARRAY: {
-               std::vector<sqf::runtime::value> values;
-               for (auto& subnode : node.children)
-               {
-                   // Abuse parents value for setting a local value that is not the actual value
-                   apply_to_confighost(subnode, confighost, parent);
-                   values.push_back(parent->value);
-               }
-               // Set parents value to the actual value
-               parent.value(sqf::runtime::value(std::make_shared<sqf::types::d_array>(values)));
-           } break;
-           case ::sqf::parser::config::bison::astkind::ANYSTRING: {
-               auto start = node.children.front().token.contents.data();
-               auto end = node.children.back().token.contents.data() + node.children.back().token.contents.length();
-               std::string str = { start, end };
-               parent.value(sqf::runtime::value(std::make_shared<sqf::types::d_string>(str)));
            } break;
 
-
-
+           case ::sqf::parser::config::bison::astkind::NUMBER_DECIMAL:
+           case ::sqf::parser::config::bison::astkind::NUMBER_HEXADECIMAL:
+           case ::sqf::parser::config::bison::astkind::STRING:
+           case ::sqf::parser::config::bison::astkind::ARRAY:
+           case ::sqf::parser::config::bison::astkind::ANYSTRING:
            case ::sqf::parser::config::bison::astkind::IDENT:
-           case ::sqf::parser::config::bison::astkind::ANY: {
-               auto start = node.token.contents.data();
-               auto end = node.token.contents.data() + node.token.contents.length();
-               std::string str = { start, end };
-               parent.value(sqf::runtime::value(std::make_shared<sqf::types::d_string>(str)));
-           } break;
+           case ::sqf::parser::config::bison::astkind::ANY:
+           case ::sqf::parser::config::bison::astkind::ENUM_VALUE:
+               parent.value(materialize_value(node));
+               break;
            case ::sqf::parser::config::bison::astkind::STATEMENTS:
            case ::sqf::parser::config::bison::astkind::ENDOFFILE:
            case ::sqf::parser::config::bison::astkind::INVALID:
@@ -163,6 +195,7 @@ bool sqf::parser::config::parser::check_syntax(std::string contents, ::sqf::runt
 
 bool sqf::parser::config::parser::parse(::sqf::runtime::confighost& target, std::string contents, ::sqf::runtime::fileio::pathinfo pathinfo)
 {
+    m_enum_values.clear();
     tokenizer t(contents.begin(), contents.end(), pathinfo.physical);
     ::sqf::parser::config::bison::astnode res;
     ::sqf::parser::config::bison::parser p(t, res, *this);

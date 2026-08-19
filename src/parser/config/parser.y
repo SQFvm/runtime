@@ -60,6 +60,8 @@
             CLASS,
             CLASS_EXT,
             DELETE_CLASS,
+            ENUM,
+            ENUM_VALUE,
             FIELD,
             FIELD_ARRAY,
             FIELD_ARRAY_APPEND,
@@ -113,7 +115,6 @@
 %parse-param { ::sqf::parser::config::parser& actual }
 %locations
 %define parse.error verbose
-%expect 3
 
 %define api.token.prefix {}
 
@@ -126,6 +127,7 @@
 %token INVALID
 %token <tokenizer::token> DELETE                    "delete"
 %token <tokenizer::token> CLASS                     "class"
+%token <tokenizer::token> ENUM                      "enum"
 %token <tokenizer::token> CURLYO                    "{"
 %token <tokenizer::token> CURLYC                    "}"
 %token <tokenizer::token> ROUNDO                    "("
@@ -144,9 +146,10 @@
 %token <tokenizer::token> STRING
 %token <tokenizer::token> ANY
 
-%type <::sqf::parser::config::bison::astnode> topstatements topstatement statements statement arrayvalue
+%type <::sqf::parser::config::bison::astnode> topstatements topstatement statements statement arrayvalue enumdef enumvalues enumvalue
 %type <::sqf::parser::config::bison::astnode> classdef deleteclass classbody field string number array
 %type <::sqf::parser::config::bison::astnode> arrayvaluelist anyval anyarr anyp anyarray anyvalue ident
+%type <::sqf::parser::config::bison::astnode> classname
 
 %start start
 
@@ -164,27 +167,30 @@ separators: ";"
           | separators ";"
           ;
 topstatements: topstatement                             { $$ = ::sqf::parser::config::bison::astnode{ astkind::STATEMENTS }; $$.append($1); }
-             | topstatements separators                 { $$ = $1; }
-             | topstatements separators topstatement    { $$ = $1; $$.append($3); }
+             | topstatement separators                  { $$ = ::sqf::parser::config::bison::astnode{ astkind::STATEMENTS }; $$.append($1); }
+             | topstatement separators topstatements    { $$ = ::sqf::parser::config::bison::astnode{ astkind::STATEMENTS }; $$.append($1); $$.append_children($3); }
              ;
 topstatement: classdef                                  { $$ = $1; }
             | deleteclass                               { $$ = $1; }
+            | field                                     { $$ = $1; }
+            | enumdef                                   { $$ = $1; }
             ;
 statements: statement                                   { $$ = ::sqf::parser::config::bison::astnode{ astkind::STATEMENTS }; $$.append($1); }
-          | statements separators                       { $$ = $1; }
-          | statements separators statement             { $$ = $1; $$.append($3); }
+          | statement separators                        { $$ = ::sqf::parser::config::bison::astnode{ astkind::STATEMENTS }; $$.append($1); }
+          | statement separators statements             { $$ = ::sqf::parser::config::bison::astnode{ astkind::STATEMENTS }; $$.append($1); $$.append_children($3); }
           ;
 statement: classdef                                     { $$ = $1; }
          | field                                        { $$ = $1; }
          | deleteclass                                  { $$ = $1; }
+         | enumdef                                      { $$ = $1; }
          ;
 
-classdef: "class" ident                                 { $$ = ::sqf::parser::config::bison::astnode{ astkind::CLASS_DEF, $1 }; $$.append($2); }
-        | "class" ident ":" ident                       { $$ = ::sqf::parser::config::bison::astnode{ astkind::CLASS_DEF_EXT, $1 }; $$.append($2); $$.append($4); }
-        | "class" ident classbody                       { $$ = ::sqf::parser::config::bison::astnode{ astkind::CLASS, $1 }; $$.append($2); $$.append($3); }
-        | "class" ident ":" ident classbody             { $$ = ::sqf::parser::config::bison::astnode{ astkind::CLASS_EXT, $1 }; $$.append($2); $$.append($4); $$.append($5); }
+classdef: "class" classname                             { $$ = ::sqf::parser::config::bison::astnode{ astkind::CLASS_DEF, $1 }; $$.append($2); }
+        | "class" classname ":" classname               { $$ = ::sqf::parser::config::bison::astnode{ astkind::CLASS_DEF_EXT, $1 }; $$.append($2); $$.append($4); }
+        | "class" classname classbody                   { $$ = ::sqf::parser::config::bison::astnode{ astkind::CLASS, $1 }; $$.append($2); $$.append($3); }
+        | "class" classname ":" classname classbody     { $$ = ::sqf::parser::config::bison::astnode{ astkind::CLASS_EXT, $1 }; $$.append($2); $$.append($4); $$.append($5); }
         ;
-deleteclass: "delete" ident                             { $$ = ::sqf::parser::config::bison::astnode{ astkind::DELETE_CLASS, $1 }; $$.append($2); }
+deleteclass: "delete" classname                         { $$ = ::sqf::parser::config::bison::astnode{ astkind::DELETE_CLASS, $1 }; $$.append($2); }
            ;
 
 classbody: "{" "}"                                      { $$ = ::sqf::parser::config::bison::astnode{ astkind::STATEMENTS }; }
@@ -206,10 +212,25 @@ field: ident "=" anyvalue
      }
      | ident "[" "]" "=" array                          { $$ = ::sqf::parser::config::bison::astnode{ astkind::FIELD_ARRAY, $4 }; $$.append($1); $$.append($5); }
      | ident "[" "]" "+=" array                         { $$ = ::sqf::parser::config::bison::astnode{ astkind::FIELD_ARRAY_APPEND, $4 }; $$.append($1); $$.append($5); }
+     | ident "+=" array                                 { $$ = ::sqf::parser::config::bison::astnode{ astkind::FIELD_ARRAY_APPEND, $2 }; $$.append($1); $$.append($3); }
      ;
+
+enumdef: "enum" "{" "}"                                { $$ = ::sqf::parser::config::bison::astnode{ astkind::ENUM, $1 }; }
+       | "enum" "{" enumvalues "}"                     { $$ = $3; $$.token = $1; }
+       ;
+enumvalues: enumvalue                                   { $$ = ::sqf::parser::config::bison::astnode{ astkind::ENUM }; $$.append($1); }
+          | enumvalues "," enumvalue                    { $$ = $1; $$.append($3); }
+          | enumvalues ","                              { $$ = $1; }
+          ;
+enumvalue: ident                                        { $$ = ::sqf::parser::config::bison::astnode{ astkind::ENUM_VALUE, $1.token }; }
+         | ident "=" number                             { $$ = ::sqf::parser::config::bison::astnode{ astkind::ENUM_VALUE, $1.token }; $$.append($3); }
+         ;
 
 ident: IDENT                                            { $$ = ::sqf::parser::config::bison::astnode{ astkind::IDENT, $1 }; }
      ;
+classname: IDENT                                        { $$ = ::sqf::parser::config::bison::astnode{ astkind::IDENT, $1 }; }
+         | NUMBER                                       { $$ = ::sqf::parser::config::bison::astnode{ astkind::IDENT, $1 }; }
+         ;
 string: STRING                                          { $$ = ::sqf::parser::config::bison::astnode{ astkind::STRING, $1 }; }
       ;
 number: NUMBER                                          { $$ = ::sqf::parser::config::bison::astnode{ astkind::NUMBER_DECIMAL, $1 }; }
@@ -233,16 +254,16 @@ arrayvalue: array                                       { $$ = $1; }
           ;
 arrayvaluelist: arrayvalue                              { $$ = ::sqf::parser::config::bison::astnode{ astkind::ARRAY }; $$.append($1); }
               | arrayvaluelist "," arrayvalue           { $$ = $1; $$.append($3); }
+              | arrayvaluelist ","                      { $$ = $1; }
               ;
 anyval: anyp                                            { $$ = $1; }
-      | "{"                                             { $$ = ::sqf::parser::config::bison::astnode{ astkind::ANY, $1 }; }
-      | "}"                                             { $$ = ::sqf::parser::config::bison::astnode{ astkind::ANY, $1 }; }
       | ","                                             { $$ = ::sqf::parser::config::bison::astnode{ astkind::ANY, $1 }; }
       ;
 anyarr: anyp                                            { $$ = $1; }
       ;
 anyp: "class"                                           { $$ = ::sqf::parser::config::bison::astnode{ astkind::ANY, $1 }; }
     | "delete"                                          { $$ = ::sqf::parser::config::bison::astnode{ astkind::ANY, $1 }; }
+    | "enum"                                            { $$ = ::sqf::parser::config::bison::astnode{ astkind::ANY, $1 }; }
     | number                                            { $$ = $1; }
     | string                                            { $$ = $1; }
     | ident                                             { $$ = $1; }
@@ -296,6 +317,7 @@ namespace sqf::parser::config::bison
          
          case tokenizer::etoken::t_class: return parser::make_CLASS(token, loc);
          case tokenizer::etoken::t_delete: return parser::make_DELETE(token, loc);
+         case tokenizer::etoken::t_enum: return parser::make_ENUM(token, loc);
 
          case tokenizer::etoken::s_curlyo: return parser::make_CURLYO(token, loc);
          case tokenizer::etoken::s_curlyc: return parser::make_CURLYC(token, loc);

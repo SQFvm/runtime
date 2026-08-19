@@ -1,3 +1,26 @@
+__EXEC(parserSeed = 40;)
+evaluatedRoot = __EVAL(parserSeed + 2);
+rootNumber = 42;
+rootString = 'root';
+rootArray[] = { .5, 1., -1.25e2, $10, 0X20, { 1, 2, }, };
+enum { ENUM_ZERO, ENUM_EXPLICIT = 4, ENUM_NEXT, };
+rootEnum = ENUM_NEXT;
+
+class arma_compat_base
+{
+    inheritedOnly = 7;
+    values[] = { 1 };
+};
+class arma_compat_child: arma_compat_base
+{
+    values += { 2, { 3, }, };
+};
+class arma_compat_clear: arma_compat_base
+{
+    localOnly = 8;
+};
+class arma_compat_clear {};
+
 class nested_tests
 {
     node = "0";

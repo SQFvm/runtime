@@ -7,6 +7,20 @@ on:
   workflow_dispatch:
 
 jobs:
+  parser-regeneration:
+    name: Generated parsers are current
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Regenerate with pinned Bison
+        run: |
+          docker build --tag sqfvm-bison:3.8.2 --file tools/bison/Containerfile tools/bison
+          docker run --rm --volume "$PWD:/workspace" sqfvm-bison:3.8.2
+
+      - name: Verify clean generated output
+        run: git diff --exit-code -- src/parser/assembly src/parser/config src/parser/sqf src/sqc
+
   linux:
     name: Linux x64 (${{ matrix.compiler.name }})
     runs-on: ubuntu-latest
@@ -103,7 +117,7 @@ jobs:
   release:
     name: Publish Release
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-    needs: [linux, macos, windows]
+    needs: [parser-regeneration, linux, macos, windows]
     runs-on: ubuntu-latest
     permissions:
       contents: write          # required to create releases & tags

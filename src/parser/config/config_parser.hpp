@@ -10,6 +10,7 @@
 #include <string>
 #include <string_view>
 #include <vector>
+#include <unordered_map>
 #include <runtime/confighost.h>
 
 
@@ -24,6 +25,8 @@ namespace sqf::parser::config
     {
     private:
         bool apply_to_confighost(::sqf::parser::config::bison::astnode& node, ::sqf::runtime::confighost& confighost, ::sqf::runtime::confignav parent);
+        ::sqf::runtime::value materialize_value(const ::sqf::parser::config::bison::astnode& node) const;
+        std::unordered_map<std::string, int64_t> m_enum_values;
     public:
         parser(Logger& logger) : CanLog(logger)
         {

@@ -18,6 +18,7 @@ do
     (
         cd "/workspace/${parser_dir}"
         bison \
+            --warnings=all,error \
             --defines=parser.tab.hh \
             --output=parser.tab.cc \
             --verbose \
