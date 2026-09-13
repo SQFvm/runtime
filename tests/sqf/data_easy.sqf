@@ -6,6 +6,8 @@
     ["assertTrue", { [1] isNotEqualRef [1] }],
     ["assertEqual", { private _h = createHashMapFromArray [["a", 1]]; _h getOrDefault ["a", 2] }, 1],
     ["assertEqual", { private _h = ["a", "b"] createHashMapFromArray [1]; [_h get "a", isNil { _h get "b" }] }, [1, true]],
+    ["assertEqual", { private _key = [1]; private _h = createHashMapFromArray [[_key, "value"]]; _key set [0, 2]; _h getOrDefault [[1], "missing"] }, "value"],
+    ["assertEqual", { private _key = [1]; private _h = [_key] createHashMapFromArray ["value"]; _key set [0, 2]; _h getOrDefault [[1], "missing"] }, "value"],
     ["assertEqual", { private _h = createHashMap; _h getOrDefault ["missing", 2] }, 2],
     ["assertEqual", { private _h = createHashMap; _h getOrDefault ["missing", 2, true]; _h get "missing" }, 2],
     ["assertException", { createHashMap getOrDefault ["missing", 2, 1] }],

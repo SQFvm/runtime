@@ -20,6 +20,15 @@ using namespace sqf::types;
 
 namespace
 {
+    value copy_hashmap_key(value::cref key)
+    {
+        if (key.is<t_array>())
+        {
+            return key.data<d_array>()->copy_deep();
+        }
+        return key;
+    }
+
     value createhashmap_(runtime& runtime)
     {
         return std::make_shared<d_hashmap>();
@@ -39,7 +48,7 @@ namespace
                     auto& key = subArr->at(0);
                     auto& value = subArr->at(1);
                     // ToDo: Check key-type matches
-                    hashmap[key] = value;
+                    hashmap[copy_hashmap_key(key)] = value;
                 }
                 else
                 {
@@ -67,7 +76,7 @@ namespace
         auto keys = left.data<d_array>();
         auto values = right.data<d_array>();
         for (size_t i = 0; i < keys->size(); ++i)
-            hashmap[keys->at(i)] = i < values->size() ? values->at(i) : value{};
+            hashmap[copy_hashmap_key(keys->at(i))] = i < values->size() ? values->at(i) : value{};
         return std::make_shared<d_hashmap>(hashmap);
     }
     value set_hashmap_array(runtime& runtime, value::cref left, value::cref right)
