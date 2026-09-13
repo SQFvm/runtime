@@ -51,6 +51,7 @@ namespace sqf
                 std::string m_content;
                 std::vector<std::string> m_args;
                 bool m_is_callable;
+                std::string m_variadic_arg;
                 std::function<callback> m_callback {};
 
                 ::sqf::runtime::diagnostics::diag_info m_diag_info;
@@ -68,6 +69,11 @@ namespace sqf
                 macro(diagnostics::diag_info diag_info, std::string name, std::string content) : macro(diag_info, name, {}, false, content, {}) {}
                 macro(diagnostics::diag_info diag_info, std::string name, std::vector<std::string> args) : macro(diag_info, name, args, true, {}, {}) {}
                 macro(diagnostics::diag_info diag_info, std::string name, std::vector<std::string> args, std::string content) : macro(diag_info, name, args, true, content, {}) {}
+                macro(diagnostics::diag_info diag_info, std::string name, std::vector<std::string> args, std::string content, std::string variadic_arg) :
+                    macro(diag_info, std::move(name), std::move(args), true, std::move(content), {})
+                {
+                    m_variadic_arg = std::move(variadic_arg);
+                }
                 macro(std::string name) : macro({}, name, {}, false, {}, nullptr) {}
                 macro(std::string name, std::string content) : macro({}, name, {}, false, content, {}) {}
                 macro(std::string name, std::function<callback> callback) : macro({}, name, {}, false, {}, callback) {}
@@ -80,6 +86,7 @@ namespace sqf
                 const ::sqf::runtime::diagnostics::diag_info diag_info() const { return m_diag_info; }
                 bool has_callback() const { return static_cast<bool>(m_callback); }
                 bool is_callable() const { return m_is_callable; }
+                bool is_variadic() const { return !m_variadic_arg.empty() && !m_args.empty() && m_args.back() == m_variadic_arg; }
                 
                 std::string operator()(
                     const ::sqf::runtime::diagnostics::diag_info dinf,

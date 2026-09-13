@@ -828,7 +828,7 @@ std::string sqf::parser::preprocessor::impl_default::instance::handle_macro(::sq
             }
         }
     }
-    if (!m.args().empty() && m.args().back() == "__VA_ARGS__")
+    if (m.is_variadic())
     {
         const auto variadic_index = m.args().size() - 1;
         if (params.size() == variadic_index) { params.emplace_back(); }
@@ -1093,6 +1093,7 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_ppinstructi
                 auto argumentsString = line.substr(bracketsIndex + 1, bracketsEndIndex);
                 std::string content;
                 std::vector<std::string> args;
+                std::string variadic_arg;
 
                 if (bracketsIndex + 1 != bracketsEndIndex)
                 { // Non-Empty args list
@@ -1110,8 +1111,16 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_ppinstructi
                         std::string arg{ trim(line.substr(arg_start_index, arg_index - arg_start_index)) };
                         if (!arg.empty())
                         {
-                            if (arg == "...") { arg = "__VA_ARGS__"; }
-                            else if (arg.size() > 3 && arg.compare(arg.size() - 3, 3, "...") == 0) { arg.erase(arg.size() - 3); }
+                            if (arg == "...")
+                            {
+                                arg = "__VA_ARGS__";
+                                variadic_arg = arg;
+                            }
+                            else if (arg.size() > 3 && arg.compare(arg.size() - 3, 3, "...") == 0)
+                            {
+                                arg.erase(arg.size() - 3);
+                                variadic_arg = arg;
+                            }
                             args.emplace_back(std::move(arg));
                             arg_start_index = arg_index + 1;
                         }
@@ -1125,7 +1134,7 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_ppinstructi
                     content = (trim(line.substr(line[bracketsEndIndex + 1] == ' ' ? bracketsEndIndex + 2 : bracketsEndIndex + 1)));
                 }
 
-                m_macros[name_tmp] = { fileinfo, name_tmp, args, content };
+                m_macros[name_tmp] = { fileinfo, name_tmp, args, content, variadic_arg };
 #ifdef DF__SQF_PREPROC__TRACE_MACRO_PARSE
                 std::cout << "\x1B[33m[PP-DEFINE-PARSE]\033[0m" <<
                     "        " <<
