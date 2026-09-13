@@ -1,5 +1,13 @@
 [
     ["assertEqual", {
+        private _before = diag_allMissionEventHandlers;
+        private _id = addMissionEventHandler ["ended", {}];
+        private _after = diag_allMissionEventHandlers;
+        removeMissionEventHandler ["ended", _id];
+        [_before select 0, _before select 1, count _before, _before find "ExtensionCallback", count _after, _after select ((_after find "Ended") + 1)]
+    }, ["Ended", 0, 58, 56, 58, 1]],
+
+    ["assertEqual", {
         removeAllMissionEventHandlers "SQFVM_Mission";
         missionNamespace setVariable ["sqfvm_event_result", []];
         private _first = addMissionEventHandler ["SQFVM_Mission", {

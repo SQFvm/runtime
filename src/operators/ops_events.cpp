@@ -11,6 +11,7 @@
 #include "../runtime/sqfop.h"
 
 #include <algorithm>
+#include <array>
 #include <cctype>
 #include <cstdint>
 #include <sstream>
@@ -397,12 +398,32 @@ namespace
 
     value diag_all_mission_event_handlers(runtime& runtime)
     {
+        static constexpr std::array<const char*, 29> supported_events{
+            "Ended", "SelectedActionPerformed", "SelectedRotorLibActionPerformed", "SelectedActionChanged",
+            "SelectedRotorLibActionChanged", "ControlsShifted", "Draw3D", "Loaded", "HandleDisconnect",
+            "EntityRespawned", "EntityKilled", "MapSingleClick", "HCGroupSelectionChanged", "CommandModeChanged",
+            "PlayerConnected", "PlayerDisconnected", "TeamSwitch", "GroupIconClick", "GroupIconOverEnter",
+            "GroupIconOverLeave", "EachFrame", "PreloadStarted", "PreloadFinished", "Map", "PlayerViewChanged",
+            "BuildingChanged", "MPEnded", "HandleAccTime", "ExtensionCallback"
+        };
+
+        auto& storage = runtime.storage<event_storage>();
         std::vector<value> result;
-        for (const auto& known : runtime.storage<event_storage>().known_events())
+        for (const auto* event : supported_events)
+        {
+            result.emplace_back(event);
+            result.emplace_back(static_cast<float>(storage.matching(global_key("mission"), event).size()));
+        }
+        for (const auto& known : storage.known_events())
         {
             if (known.first != global_key("mission")) continue;
+            const auto duplicate = std::find_if(supported_events.begin(), supported_events.end(), [&](const char* event)
+            {
+                return lower(event) == lower(known.second);
+            });
+            if (duplicate != supported_events.end()) continue;
             result.emplace_back(known.second);
-            result.emplace_back(static_cast<float>(runtime.storage<event_storage>().matching(known.first, known.second).size()));
+            result.emplace_back(static_cast<float>(storage.matching(known.first, known.second).size()));
         }
         return result;
     }
