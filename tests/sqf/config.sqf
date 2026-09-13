@@ -14,6 +14,7 @@
     ["assertEqual",     { getArray (configFile / "type_tests" / "type_anytext_array") }, ["any", "fancy", "text", "should", "be", "accepted"]],
     ["assertEqual",     { getText (configFile / "type_tests" / "type_string") }, "test"],
     ["assertEqual",     { getText (configFile / "type_tests" / "type_anytext") }, "any fancy text should be accepted"],
+    ["assertEqual",     { getText (configFile / "type_tests" / "type_anypath") }, "a\b.paa"],
     ["assertEqual",     { getNumber (configFile / "type_tests" / "type_scalar") }, 1],
     ["assertTrue",      { isArray (configFile / "type_tests" / "type_array") }],
     ["assertTrue",      { isArray (configFile / "type_tests" / "type_anytext_array") }],

@@ -66,12 +66,9 @@ sqf::runtime::value sqf::parser::config::parser::materialize_value(const ::sqf::
     }
     case astkind::ANYSTRING:
     {
-        std::string text;
-        for (const auto& child : node.children)
-        {
-            if (!text.empty()) { text.push_back(' '); }
-            text.append(child.token.contents.data(), child.token.contents.size());
-        }
+        const auto* start = node.children.front().token.contents.data();
+        const auto* end = node.children.back().token.contents.data() + node.children.back().token.contents.size();
+        std::string text(start, end);
         return sqf::runtime::value(std::make_shared<sqf::types::d_string>(std::move(text)));
     }
     case astkind::ANY:
