@@ -22,6 +22,28 @@ using namespace std::string_literals;
 
 namespace
 {
+    constexpr unsigned char latin1_to_upper(unsigned char character)
+    {
+        if ((character >= 'a' && character <= 'z')
+            || (character >= 0xE0 && character <= 0xF6)
+            || (character >= 0xF8 && character <= 0xFE))
+        {
+            return static_cast<unsigned char>(character - 0x20);
+        }
+        return character;
+    }
+
+    constexpr unsigned char latin1_to_lower(unsigned char character)
+    {
+        if ((character >= 'A' && character <= 'Z')
+            || (character >= 0xC0 && character <= 0xD6)
+            || (character >= 0xD8 && character <= 0xDE))
+        {
+            return static_cast<unsigned char>(character + 0x20);
+        }
+        return character;
+    }
+
     value count_string(runtime& runtime, value::cref right)
     {
         auto r = right.data<d_string, std::string>();
@@ -36,13 +58,13 @@ namespace
     value toupperansi_string(runtime& runtime, value::cref right)
     {
         auto r = right.data<d_string, std::string>();
-        std::transform(r.begin(), r.end(), r.begin(), [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
+        std::transform(r.begin(), r.end(), r.begin(), [](unsigned char c) { return static_cast<char>(latin1_to_upper(c)); });
         return r;
     }
     value toloweransi_string(runtime& runtime, value::cref right)
     {
         auto r = right.data<d_string, std::string>();
-        std::transform(r.begin(), r.end(), r.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+        std::transform(r.begin(), r.end(), r.begin(), [](unsigned char c) { return static_cast<char>(latin1_to_lower(c)); });
         return r;
     }
     value tolower_string(runtime& runtime, value::cref right)
