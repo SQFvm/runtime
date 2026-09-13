@@ -7,5 +7,6 @@
     ["assertEqual",      { str text "hello world" }, "hello world"],
     ["assertEqual",      { typeName text "hello world" }, "TEXT"],
     ["assertEqual",      { str formatText ["%1 %2", "hello", text "world"] }, "hello world"],
+    ["assertEqual",      { str formatText ["before%999999999999999999999999999999after", "unused"] }, "beforeafter"],
     ["assertEqual",      { typeName formatText ["%1", 42] }, "TEXT"]
 ]

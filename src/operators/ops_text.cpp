@@ -8,6 +8,7 @@
 #include "d_text.h"
 
 #include <cctype>
+#include <limits>
 
 namespace err = logmessage::runtime;
 using namespace sqf::runtime;
@@ -53,8 +54,19 @@ namespace
             }
             size_t end = i + 1;
             while (end < format.size() && std::isdigit(static_cast<unsigned char>(format[end]))) ++end;
-            const auto index = static_cast<size_t>(std::stoul(format.substr(i + 1, end - i - 1)));
-            if (index < args->size())
+            size_t index = 0;
+            bool index_in_range = true;
+            for (size_t digit_pos = i + 1; digit_pos < end; ++digit_pos)
+            {
+                const auto digit = static_cast<size_t>(format[digit_pos] - '0');
+                if (index > (std::numeric_limits<size_t>::max() - digit) / 10)
+                {
+                    index_in_range = false;
+                    break;
+                }
+                index = index * 10 + digit;
+            }
+            if (index_in_range && index < args->size())
             {
                 const auto& argument = args->at(index);
                 if (argument.is<t_string>()) output << argument.data<d_string, std::string>();
