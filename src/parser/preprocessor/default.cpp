@@ -31,6 +31,154 @@ namespace err = logmessage::preprocessor;
 using namespace std::string_literals;
 using namespace sqf::runtime::util;
 
+namespace
+{
+    class conditional_expression
+    {
+        struct value
+        {
+            std::string text;
+            double number{};
+            bool numeric{};
+            bool quoted{};
+
+            bool truthy() const { return numeric ? number != 0.0 : quoted && !text.empty(); }
+        };
+
+        std::string_view m_source;
+        size_t m_position{};
+        bool m_valid{ true };
+
+        void skip_space()
+        {
+            while (m_position < m_source.size() && std::isspace(static_cast<unsigned char>(m_source[m_position]))) { ++m_position; }
+        }
+
+        bool consume(std::string_view token)
+        {
+            skip_space();
+            if (m_source.substr(m_position, token.size()) != token) { return false; }
+            m_position += token.size();
+            return true;
+        }
+
+        value parse_primary()
+        {
+            skip_space();
+            if (consume("("))
+            {
+                const bool result = parse_or();
+                if (!consume(")")) { m_valid = false; }
+                return { result ? "1" : "0", result ? 1.0 : 0.0, true, false };
+            }
+            if (m_position >= m_source.size())
+            {
+                m_valid = false;
+                return {};
+            }
+
+            const size_t start = m_position;
+            bool quoted = false;
+            if (m_source[m_position] == '"' || m_source[m_position] == '\'')
+            {
+                quoted = true;
+                const char quote = m_source[m_position++];
+                while (m_position < m_source.size() && m_source[m_position] != quote) { ++m_position; }
+                if (m_position == m_source.size())
+                {
+                    m_valid = false;
+                    return {};
+                }
+                ++m_position;
+            }
+            else
+            {
+                while (m_position < m_source.size())
+                {
+                    const char current = m_source[m_position];
+                    if (std::isspace(static_cast<unsigned char>(current)) || current == '(' || current == ')' ||
+                        current == '!' || current == '<' || current == '>' || current == '=' || current == '&' || current == '|') { break; }
+                    ++m_position;
+                }
+            }
+            if (start == m_position)
+            {
+                m_valid = false;
+                return {};
+            }
+
+            std::string text(m_source.substr(start, m_position - start));
+            if (quoted) { text = text.substr(1, text.size() - 2); }
+            char* end = nullptr;
+            const double number = std::strtod(text.c_str(), &end);
+            const bool numeric = !text.empty() && end == text.c_str() + text.size();
+            return { std::move(text), number, numeric, quoted };
+        }
+
+        value parse_unary()
+        {
+            if (consume("!"))
+            {
+                const bool result = !parse_unary().truthy();
+                return { result ? "1" : "0", result ? 1.0 : 0.0, true, false };
+            }
+            return parse_primary();
+        }
+
+        bool parse_comparison()
+        {
+            const value left = parse_unary();
+            static const std::array<std::string_view, 6> operators{ "<=", ">=", "==", "!=", "<", ">" };
+            std::string_view selected;
+            for (const auto candidate : operators)
+            {
+                if (consume(candidate)) { selected = candidate; break; }
+            }
+            if (selected.empty()) { return left.truthy(); }
+
+            const value right = parse_unary();
+            if (selected == "==") return left.numeric && right.numeric ? left.number == right.number : left.text == right.text;
+            if (selected == "!=") return left.numeric && right.numeric ? left.number != right.number : left.text != right.text;
+            if (selected == "<") return left.numeric && right.numeric ? left.number < right.number : left.text < right.text;
+            if (selected == ">") return left.numeric && right.numeric ? left.number > right.number : left.text > right.text;
+            if (selected == "<=") return left.numeric && right.numeric ? left.number <= right.number : left.text <= right.text;
+            return left.numeric && right.numeric ? left.number >= right.number : left.text >= right.text;
+        }
+
+        bool parse_and()
+        {
+            bool result = parse_comparison();
+            while (consume("&&"))
+            {
+                const bool right = parse_comparison();
+                result = result && right;
+            }
+            return result;
+        }
+
+        bool parse_or()
+        {
+            bool result = parse_and();
+            while (consume("||"))
+            {
+                const bool right = parse_and();
+                result = result || right;
+            }
+            return result;
+        }
+
+    public:
+        explicit conditional_expression(std::string_view source) : m_source(source) {}
+
+        bool evaluate()
+        {
+            const bool result = parse_or();
+            skip_space();
+            return m_valid && m_position == m_source.size() && result;
+        }
+    };
+}
+
 void sqf::parser::preprocessor::impl_default::instance::replace_stringify(
     ::sqf::runtime::runtime& runtime,
     preprocessorfileinfo& local_fileinfo,
@@ -1008,14 +1156,6 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_ppinstructi
         {
             log(err::UnexpectedIfdef(fileinfo.to_diag_info()));
         }
-        static const std::array<std::string, 6> operators{ "<=", ">=", "==", "!=", "<", ">" };
-        std::string selected;
-        size_t operator_index = std::string::npos;
-        for (const auto& candidate : operators)
-        {
-            operator_index = line.find(candidate);
-            if (operator_index != std::string::npos) { selected = candidate; break; }
-        }
         auto resolve = [this, &runtime, &fileinfo](std::string operand)
         {
             operand = std::string(trim(operand));
@@ -1024,28 +1164,52 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_ppinstructi
             std::unordered_map<std::string, std::string> no_parameters;
             return std::string(trim(handle_arg(runtime, expression_info, fileinfo, expression_info.content.size(), no_parameters)));
         };
-        bool condition = false;
-        if (operator_index == std::string::npos)
+        auto replace_defined = [this](std::string expression) -> std::optional<std::string>
         {
-            auto value = resolve(line);
-            condition = !value.empty() && value != "0";
-        }
-        else
-        {
-            const auto left = resolve(line.substr(0, operator_index));
-            const auto right = resolve(line.substr(operator_index + selected.size()));
-            char* left_end = nullptr;
-            char* right_end = nullptr;
-            const double left_number = std::strtod(left.c_str(), &left_end);
-            const double right_number = std::strtod(right.c_str(), &right_end);
-            const bool numeric = left_end == left.c_str() + left.size() && right_end == right.c_str() + right.size();
-            if (selected == "==") condition = numeric ? left_number == right_number : left == right;
-            else if (selected == "!=") condition = numeric ? left_number != right_number : left != right;
-            else if (selected == "<") condition = numeric ? left_number < right_number : left < right;
-            else if (selected == ">") condition = numeric ? left_number > right_number : left > right;
-            else if (selected == "<=") condition = numeric ? left_number <= right_number : left <= right;
-            else if (selected == ">=") condition = numeric ? left_number >= right_number : left >= right;
-        }
+            std::string result;
+            for (size_t position = 0; position < expression.size();)
+            {
+                const auto identifier = [](char value)
+                {
+                    return std::isalnum(static_cast<unsigned char>(value)) || value == '_';
+                };
+                if (expression.compare(position, 7, "defined") != 0 ||
+                    (position > 0 && identifier(expression[position - 1])) ||
+                    (position + 7 < expression.size() && identifier(expression[position + 7])))
+                {
+                    result.push_back(expression[position++]);
+                    continue;
+                }
+
+                size_t cursor = position + 7;
+                while (cursor < expression.size() && std::isspace(static_cast<unsigned char>(expression[cursor]))) { ++cursor; }
+                const bool parenthesized = cursor < expression.size() && expression[cursor] == '(';
+                if (parenthesized)
+                {
+                    ++cursor;
+                    while (cursor < expression.size() && std::isspace(static_cast<unsigned char>(expression[cursor]))) { ++cursor; }
+                }
+                const size_t name_start = cursor;
+                while (cursor < expression.size() && identifier(expression[cursor])) { ++cursor; }
+                if (name_start == cursor) { return std::nullopt; }
+                const std::string name = expression.substr(name_start, cursor - name_start);
+                while (cursor < expression.size() && std::isspace(static_cast<unsigned char>(expression[cursor]))) { ++cursor; }
+                if (parenthesized)
+                {
+                    if (cursor >= expression.size() || expression[cursor] != ')') { return std::nullopt; }
+                    ++cursor;
+                }
+                while (cursor < expression.size() && std::isspace(static_cast<unsigned char>(expression[cursor]))) { ++cursor; }
+                if (cursor < expression.size() && expression[cursor] != '!' && expression[cursor] != '<' &&
+                    expression[cursor] != '>' && expression[cursor] != '=' && expression[cursor] != '&' &&
+                    expression[cursor] != '|' && expression[cursor] != ')') { return std::nullopt; }
+                result.append(m_macros.find(name) == m_macros.end() ? "0" : "1");
+                position = cursor;
+            }
+            return result;
+        };
+        const auto with_defined = replace_defined(line);
+        const bool condition = with_defined && conditional_expression(resolve(*with_defined)).evaluate();
         current_file_scope().conditions.push_back({ condition, fileinfo, fileinfo });
         return "\n";
     }
