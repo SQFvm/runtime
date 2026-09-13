@@ -13,4 +13,3 @@ undefined-after-undef
 
 
 uppercase-if
-
