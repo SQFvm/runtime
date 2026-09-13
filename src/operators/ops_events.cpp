@@ -47,6 +47,8 @@ namespace
         return lower(family) + ":" + std::string(target.type().to_string()) + ":" + pointer_key(identity);
     }
 
+    std::string control_target_key(value::cref target) { return target_key("control", target); }
+
     std::string global_key(const std::string& family) { return lower(family); }
 
     struct event_handler
@@ -352,7 +354,7 @@ namespace
         {
             if (array->size() != 4 || !array->at(2).is<t_string>()) return 0;
             const auto registry_family = family == "object" || family == "group" ? "basic" : family;
-            target = target_key(registry_family, array->at(1));
+            target = family == "control" ? control_target_key(array->at(1)) : target_key(registry_family, array->at(1));
             event = array->at(2).data<d_string, std::string>();
             arguments = array->at(3);
             reverse_order = family == "control" || family == "display";
@@ -463,10 +465,10 @@ void sqf::operators::ops_events(::sqf::runtime::runtime& runtime)
     runtime.register_sqfop(binary(4, "addPublicVariableEventHandler", t_string(), t_code(), add_description, add_public_variable));
     runtime.register_sqfop(binary(4, "addPublicVariableEventHandler", t_string(), t_array(), add_description, add_public_variable));
 
-    runtime.register_sqfop(binary(4, "ctrlAddEventHandler", t_control(), t_array(), add_description, [](::sqf::runtime::runtime& r, value::cref l, value::cref v) { return add_standard(r, target_key("control", l), v); }));
-    runtime.register_sqfop(binary(4, "ctrlSetEventHandler", t_control(), t_array(), "Replaces a control event handler.", [](::sqf::runtime::runtime& r, value::cref l, value::cref v) { return set_standard(r, target_key("control", l), v); }));
-    runtime.register_sqfop(binary(4, "ctrlRemoveEventHandler", t_control(), t_array(), "Removes a control event handler.", [](::sqf::runtime::runtime& r, value::cref l, value::cref v) { return remove_standard(r, target_key("control", l), v); }));
-    runtime.register_sqfop(binary(4, "ctrlRemoveAllEventHandlers", t_control(), t_string(), "Removes all control handlers of an event type.", [](::sqf::runtime::runtime& r, value::cref l, value::cref v) { r.storage<event_storage>().remove_all(target_key("control", l), v.data<d_string, std::string>()); return value{}; }));
+    runtime.register_sqfop(binary(4, "ctrlAddEventHandler", t_control(), t_array(), add_description, [](::sqf::runtime::runtime& r, value::cref l, value::cref v) { return add_standard(r, control_target_key(l), v); }));
+    runtime.register_sqfop(binary(4, "ctrlSetEventHandler", t_control(), t_array(), "Replaces a control event handler.", [](::sqf::runtime::runtime& r, value::cref l, value::cref v) { return set_standard(r, control_target_key(l), v); }));
+    runtime.register_sqfop(binary(4, "ctrlRemoveEventHandler", t_control(), t_array(), "Removes a control event handler.", [](::sqf::runtime::runtime& r, value::cref l, value::cref v) { return remove_standard(r, control_target_key(l), v); }));
+    runtime.register_sqfop(binary(4, "ctrlRemoveAllEventHandlers", t_control(), t_string(), "Removes all control handlers of an event type.", [](::sqf::runtime::runtime& r, value::cref l, value::cref v) { r.storage<event_storage>().remove_all(control_target_key(l), v.data<d_string, std::string>()); return value{}; }));
     runtime.register_sqfop(binary(4, "displayAddEventHandler", t_display(), t_array(), add_description, [](::sqf::runtime::runtime& r, value::cref l, value::cref v) { return add_standard(r, target_key("display", l), v); }));
     runtime.register_sqfop(binary(4, "displaySetEventHandler", t_display(), t_array(), "Replaces a display event handler.", [](::sqf::runtime::runtime& r, value::cref l, value::cref v) { return set_standard(r, target_key("display", l), v); }));
     runtime.register_sqfop(binary(4, "displayRemoveEventHandler", t_display(), t_array(), "Removes a display event handler.", [](::sqf::runtime::runtime& r, value::cref l, value::cref v) { return remove_standard(r, target_key("display", l), v); }));
@@ -490,8 +492,8 @@ void sqf::operators::ops_events(::sqf::runtime::runtime& runtime)
     }
     runtime.register_sqfop(binary(4, "onMapSingleClick", t_any(), t_string(), "Sets onMapSingleClick with _this parameters.", [](::sqf::runtime::runtime& r, value::cref l, value::cref v) { return set_direct(r, global_key("legacy"), "onMapSingleClick", v, l, true); }));
     runtime.register_sqfop(binary(4, "onMapSingleClick", t_any(), t_code(), "Sets onMapSingleClick with _this parameters.", [](::sqf::runtime::runtime& r, value::cref l, value::cref v) { return set_direct(r, global_key("legacy"), "onMapSingleClick", v, l, true); }));
-    runtime.register_sqfop(binary(4, "onDoubleClick", t_control(), t_string(), "Sets a map control double-click handler.", [](::sqf::runtime::runtime& r, value::cref l, value::cref v) { return set_direct(r, target_key("legacy-control", l), "onDoubleClick", v); }));
-    runtime.register_sqfop(binary(4, "onShowNewObject", t_control(), t_string(), "Sets an editor map control handler.", [](::sqf::runtime::runtime& r, value::cref l, value::cref v) { return set_direct(r, target_key("legacy-control", l), "onShowNewObject", v); }));
+    runtime.register_sqfop(binary(4, "onDoubleClick", t_control(), t_string(), "Sets a map control double-click handler.", [](::sqf::runtime::runtime& r, value::cref l, value::cref v) { return set_direct(r, control_target_key(l), "onDoubleClick", v); }));
+    runtime.register_sqfop(binary(4, "onShowNewObject", t_control(), t_string(), "Sets an editor map control handler.", [](::sqf::runtime::runtime& r, value::cref l, value::cref v) { return set_direct(r, control_target_key(l), "onShowNewObject", v); }));
 
     runtime.register_sqfop(binary(4, "getEventHandlerInfo", t_object(), t_array(), "Returns [exists,isLast,total] for an event handler.", get_target_info));
     runtime.register_sqfop(binary(4, "getEventHandlerInfo", t_group(), t_array(), "Returns [exists,isLast,total] for an event handler.", get_target_info));

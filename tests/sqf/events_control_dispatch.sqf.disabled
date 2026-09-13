@@ -1,0 +1,13 @@
+// Regression fixture for legacy control setters. Rename to .sqf and replace
+// CONTROL_FIXTURE with a constructible CONTROL once the runtime implements one.
+[
+    ["assertEqual", {
+        private _control = CONTROL_FIXTURE;
+        missionNamespace setVariable ["sqfvm_legacy_control_events", []];
+        _control onDoubleClick "(missionNamespace getVariable 'sqfvm_legacy_control_events') pushBack [_thisEvent, _this]";
+        _control onShowNewObject "(missionNamespace getVariable 'sqfvm_legacy_control_events') pushBack [_thisEvent, _this]";
+        triggerEvent__ ["control", _control, "onDoubleClick", [1]];
+        triggerEvent__ ["control", _control, "onShowNewObject", [2]];
+        missionNamespace getVariable "sqfvm_legacy_control_events"
+    }, [["onDoubleClick", [1]], ["onShowNewObject", [2]]]]
+]
