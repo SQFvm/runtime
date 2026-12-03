@@ -244,6 +244,7 @@ namespace sqf::runtime
             }
         }
         std::shared_ptr<sqf::runtime::value_scope> default_value_scope() { return get_value_scope(m_default_scope_key); }
+        const std::string& default_value_scope_key() const { return m_default_scope_key; }
         void default_value_scope(std::string key) { m_default_scope_key = key; }
 
 #pragma endregion

@@ -20,8 +20,10 @@ namespace sqf::parser::preprocessor
         {
         private:
             size_t last_col;
-            bool is_in_string;
+            char string_quote;
+            bool doubled_quote_pending;
             bool is_in_block_comment;
+            bool malformed_input;
             // Handles correct progression of line, col and off
             char _next()
             {
@@ -49,15 +51,19 @@ namespace sqf::parser::preprocessor
                 : pathinf(pinf)
             {
                 last_col = 0;
-                is_in_string = false;
+                string_quote = '\0';
+                doubled_quote_pending = false;
                 is_in_block_comment = false;
+                malformed_input = false;
             }
             preprocessorfileinfo(::sqf::runtime::diagnostics::diag_info dinf)
                 : pathinf(dinf.path)
             {
                 last_col = 0;
-                is_in_string = false;
+                string_quote = '\0';
+                doubled_quote_pending = false;
                 is_in_block_comment = false;
+                malformed_input = false;
             }
             std::string content;
             size_t off = 0;
@@ -79,7 +85,7 @@ namespace sqf::parser::preprocessor
             char next()
             {
                 char c = _next();
-                if (!is_in_string && (c == '/' || is_in_block_comment))
+                if (string_quote == '\0' && (c == '/' || is_in_block_comment))
                 {
                     if (c == '\n')
                     {
@@ -114,6 +120,7 @@ namespace sqf::parser::preprocessor
                                 break;
                             }
                         }
+                        if (c == '\0' && is_in_block_comment) { malformed_input = true; }
                     }
                     else if (pc == '/')
                     {
@@ -130,9 +137,18 @@ namespace sqf::parser::preprocessor
                         return next();
                     }
                 }
-                if (c == '"')
+                if ((c == '"' || c == '\'') && doubled_quote_pending)
                 {
-                    is_in_string = !is_in_string;
+                    doubled_quote_pending = false;
+                }
+                else if ((c == '"' || c == '\'') && string_quote == '\0')
+                {
+                    string_quote = c;
+                }
+                else if (c == string_quote)
+                {
+                    if (peek() == c) { doubled_quote_pending = true; }
+                    else { string_quote = '\0'; }
                 }
                 return c;
             }
@@ -228,6 +244,7 @@ namespace sqf::parser::preprocessor
             ::sqf::runtime::fileio::pathinfo to_pathinfo() const { return pathinf; }
             operator ::sqf::runtime::diagnostics::diag_info() const { return to_diag_info(); }
             operator ::sqf::runtime::fileio::pathinfo() const { return pathinf; }
+            bool malformed() const { return malformed_input; }
         };
     private:
         std::unordered_map<std::string, ::sqf::runtime::parser::macro> m_macros;
@@ -246,12 +263,20 @@ namespace sqf::parser::preprocessor
         class instance : public CanLog
         {
         public:
-            instance(impl_default* owner, Logger& logger, std::unordered_map<std::string, ::sqf::runtime::parser::macro> macros) : CanLog(logger), m_owner(owner), m_macros(macros) {};
+            instance(impl_default* owner, Logger& logger, std::unordered_map<std::string, ::sqf::runtime::parser::macro> macros, ::sqf::runtime::parser::preprocessor_options options) : CanLog(logger), m_owner(owner), m_macros(std::move(macros)), m_options(options)
+            {
+                if (m_options.dialect != ::sqf::runtime::parser::preprocessor_dialect::config)
+                {
+                    m_macros.erase("__EXEC");
+                    m_macros.erase("__EVAL");
+                }
+            };
             std::vector<file_scope> m_file_scopes;
             std::unordered_set<std::string> m_visited;
             bool m_errflag = false;
             impl_default* m_owner;
             std::unordered_map<std::string, ::sqf::runtime::parser::macro> m_macros;
+            ::sqf::runtime::parser::preprocessor_options m_options;
 
             void replace_stringify(
                 ::sqf::runtime::runtime& runtime,
@@ -323,13 +348,14 @@ namespace sqf::parser::preprocessor
             std::string_view view,
             ::sqf::runtime::fileio::pathinfo pathinfo,
             std::vector<std::string>* out_included,
-            std::vector<::sqf::runtime::parser::macro>* out_macros);
+            std::vector<::sqf::runtime::parser::macro>* out_macros,
+            ::sqf::runtime::parser::preprocessor_options options = {});
 
         virtual void push_back(::sqf::runtime::parser::macro m) override { m_macros[std::string(m.name())] = m; };
         virtual void push_back(::sqf::runtime::parser::pragma p) override { m_pragmas[std::string(p.name())] = p; };
         virtual ~impl_default() override { }
-        virtual std::optional<std::string> preprocess(::sqf::runtime::runtime& runtime, std::string_view view, ::sqf::runtime::fileio::pathinfo pathinfo) override
-        { return preprocess(runtime, view, pathinfo, nullptr, nullptr); }
+        virtual std::optional<std::string> preprocess(::sqf::runtime::runtime& runtime, std::string_view view, ::sqf::runtime::fileio::pathinfo pathinfo, ::sqf::runtime::parser::preprocessor_options options = {}) override
+        { return preprocess(runtime, view, pathinfo, nullptr, nullptr, options); }
 
         std::optional<::sqf::runtime::parser::macro> try_get_macro(const std::string macro_name) const
         {

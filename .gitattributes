@@ -3,6 +3,25 @@
 ###############################################################################
 * text=auto
 
+# Parser generation happens in a Linux container. Keep both its inputs and all
+# checked-in outputs byte-for-byte stable when the repository is used on
+# Windows.
+tools/bison/*.sh text eol=lf
+src/parser/**/parser.y text eol=lf
+src/sqc/parser.y text eol=lf
+src/parser/**/parser.tab.cc text eol=lf
+src/parser/**/parser.tab.hh text eol=lf
+src/parser/**/parser.output text eol=lf
+src/parser/**/location.hh text eol=lf
+src/parser/**/position.hh text eol=lf
+src/parser/**/stack.hh text eol=lf
+src/sqc/parser.tab.cc text eol=lf
+src/sqc/parser.tab.hh text eol=lf
+src/sqc/parser.output text eol=lf
+src/sqc/location.hh text eol=lf
+src/sqc/position.hh text eol=lf
+src/sqc/stack.hh text eol=lf
+
 ###############################################################################
 # Set default behavior for command prompt diff.
 #

@@ -22,6 +22,7 @@ namespace sqf::parser::config
 
             t_class,
             t_delete,
+            t_enum,
 
             s_curlyo,
             s_curlyc,
@@ -98,7 +99,7 @@ namespace sqf::parser::config
             auto len = ::sqf::runtime::util::strlen(against);
             for (size_t i = 0; i < len && it < m_end; i++, ++it)
             {
-                if ((char)std::tolower(*it) != against[i]) { return 0; }
+                if (*it != against[i]) { return 0; }
             }
             return it - start;
         }
@@ -108,9 +109,9 @@ namespace sqf::parser::config
             auto len = ::sqf::runtime::util::strlen(against);
             for (size_t i = 0; i < len && it < m_end; i++, ++it)
             {
-                if ((char)std::tolower(*it) != against[i]) { return 0; }
+                if (*it != against[i]) { return 0; }
             }
-            if (it < m_end && ((char)std::tolower(*it) >= 'a' && (char)std::tolower(*it) <= 'z'))
+            if (it < m_end && (std::isalnum(static_cast<unsigned char>(*it)) || *it == '_'))
             {
                 return 0;
             }
@@ -129,31 +130,31 @@ namespace sqf::parser::config
                 default: return { etoken::invalid, m_line, m_column, (size_t)(m_current - m_start), {} };
 
                 case etoken::m_line: /* ToDo: Properly handle #line instruction */ {
-                    // Check if line comment start
                     if (len_ident_match(iter, "#line"))
                     {
-                        iter += 6;
-
-                        // Read in line num
-                        auto start = iter;
-                        for (; iter != m_end && *iter != '\n' && *iter != ' '; iter++);
-                        std::string str_tmp(start, iter);
-                        m_line = static_cast<size_t>(std::stoul(str_tmp));
-
-                        // Try skip to file
+                        iter += 5;
                         iter += len_match<' ', '\t'>(iter);
-                        start = iter;
-                        for (; iter != m_end && *iter != '\n'; iter++);
-                        if (iter != m_end && iter - start >= 2)
+                        auto number_start = iter;
+                        iter += len_match<'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'>(iter);
+                        if (number_start == iter) { return create_token(etoken::invalid); }
+                        size_t parsed_line = 0;
+                        for (auto digit = number_start; digit != iter; ++digit)
                         {
-                            // Read-in file
-                            m_strings.push_back(new std::string(start + 1, iter - 1));
+                            parsed_line = parsed_line * 10 + static_cast<size_t>(*digit - '0');
                         }
-
-                        // update column
+                        iter += len_match<' ', '\t'>(iter);
+                        if (iter < m_end && *iter == '"')
+                        {
+                            auto file_start = ++iter;
+                            while (iter < m_end && *iter != '"' && *iter != '\r' && *iter != '\n') { ++iter; }
+                            if (iter == m_end || *iter != '"') { return create_token(etoken::invalid); }
+                            m_strings.push_back(new std::string(file_start, iter));
+                            ++iter;
+                            iter += len_match<' ', '\t'>(iter);
+                        }
+                        if (iter < m_end && *iter != '\r' && *iter != '\n') { return create_token(etoken::invalid); }
+                        m_line = parsed_line > 0 ? parsed_line - 1 : 0;
                         m_column = 0;
-
-                        // set length
                         len = iter - m_current;
                     }
                 } break;
@@ -162,11 +163,15 @@ namespace sqf::parser::config
                     if (is_match_repeated<2, '/'>(iter))
                     {
                         // find line comment end
-                        while (!is_match<'\n'>(++iter));
+                        iter += 2;
+                        while (iter < m_end && !is_match<'\n'>(iter)) { ++iter; }
 
                         // update position info
-                        m_line++;
-                        m_column = 0;
+                        if (iter < m_end)
+                        {
+                            m_line++;
+                            m_column = 0;
+                        }
 
                         // set length
                         len = iter - m_current;
@@ -179,7 +184,7 @@ namespace sqf::parser::config
                         ++iter;
                         ++iter;
                         // find block comment end
-                        while (!(is_match<'*'>(iter) && is_match<'/'>(iter + 1)))
+                        while (iter < m_end && !(is_match<'*'>(iter) && is_match<'/'>(iter + 1)))
                         {
                             // update position info
                             if (!is_match<'\n'>(iter))
@@ -194,8 +199,10 @@ namespace sqf::parser::config
                             ++iter;
                         }
 
+                        if (iter == m_end) { return create_token(etoken::invalid); }
+
                         // EOF check
-                        if (is_match<'/'>(iter) && is_match<'/'>(iter + 1))
+                        if (is_match<'*'>(iter) && is_match<'/'>(iter + 1))
                         {
                             ++iter;
                             ++iter;
@@ -225,6 +232,7 @@ namespace sqf::parser::config
 
                 case etoken::t_class:            len = len_ident_match(iter, "class"); break;
                 case etoken::t_delete:           len = len_ident_match(iter, "delete"); break;
+                case etoken::t_enum:             len = len_ident_match(iter, "enum"); break;
 
                 case etoken::s_curlyo:           len = is_match<'{'>(iter); break;
                 case etoken::s_curlyc:           len = is_match<'}'>(iter); break;
@@ -243,6 +251,10 @@ namespace sqf::parser::config
                     // find string end
                     while (true)
                     {
+                        if (iter == m_end)
+                        {
+                            return create_token(etoken::invalid);
+                        }
                         if (is_match<'\''>(iter) && is_match<'\''>(iter + 1))
                         {
                             ++iter;
@@ -274,6 +286,10 @@ namespace sqf::parser::config
                     // find string end
                     while (true)
                     {
+                        if (iter == m_end)
+                        {
+                            return create_token(etoken::invalid);
+                        }
                         if (is_match<'"'>(iter) && is_match<'"'>(iter + 1))
                         {
                             ++iter;
@@ -294,14 +310,7 @@ namespace sqf::parser::config
                             m_line++;
                             m_column = 0;
                         }
-                        if (iter == m_end)
-                        {
-                            break;
-                        }
-                        else
-                        {
-                            iter++;
-                        }
+                        iter++;
                     }
                     // set length
                     len = iter - m_current;
@@ -311,6 +320,12 @@ namespace sqf::parser::config
                         'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
                         'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
                         '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '_'>(iter);
+                    if (len > 0 && std::isdigit(static_cast<unsigned char>(*m_current)) &&
+                        (m_current[len - 1] == 'e' || m_current[len - 1] == 'E') &&
+                        m_current + len < m_end && is_match<'+', '-'>(m_current + len))
+                    {
+                        len = 0;
+                    }
                 } break;
                 case etoken::t_hexadecimal: {
                     if (*iter == '$')
@@ -327,7 +342,7 @@ namespace sqf::parser::config
                     {
                         ++iter;
                         size_t res = 0;
-                        res = is_match<'x'>(iter);
+                        res = is_match<'x', 'X'>(iter);
                         if (res == 0) { len = 0; break; }
                         ++iter;
 
@@ -339,36 +354,32 @@ namespace sqf::parser::config
                     }
                 } break;
                 case etoken::t_number: {
-                    bool is_good = false;
+                    bool has_digits = false;
                     if (is_match<'+', '-'>(iter)) { ++iter; }
                     if (!is_match<'.'>(iter))
                     {
-                        is_good = true;
-                        // match first part of number
                         auto res = len_match<'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'>(iter);
                         if (res == 0) { len = 0; break; }
-                        else { iter += res; }
+                        has_digits = true;
+                        iter += res;
                     }
                     if (is_match<'.'>(iter))
                     {
-                        is_good = true;
                         ++iter;
-                        // match second part of number
                         auto res = len_match<'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'>(iter);
-                        if (res == 0) { --iter; }
-                        else { iter += res; }
+                        if (res == 0 && !has_digits) { len = 0; break; }
+                        has_digits = has_digits || res != 0;
+                        iter += res;
                     }
                     if (is_match<'e', 'E'>(iter))
                     {
-                        is_good = true;
                         ++iter;
                         if (is_match<'+', '-'>(iter)) { ++iter; }
-                        // match second part of number
                         auto res = len_match<'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'>(iter);
-                        if (res == 0) { --iter; }
-                        else { iter += res; }
+                        if (res == 0) { len = 0; break; }
+                        iter += res;
                     }
-                    if (is_good && !is_match< 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
+                    if (has_digits && !is_match< 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
                         'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', '_'>(iter))
                     {
                         len = iter - m_current;
@@ -429,7 +440,8 @@ namespace sqf::parser::config
             case 'b': case 'B': return try_match({ etoken::t_ident });
             case 'c': case 'C': return try_match({ etoken::t_class, etoken::t_ident });
             case 'd': case 'D': return try_match({ etoken::t_delete, etoken::t_ident });
-            case 'e': case 'E': return try_match({ etoken::t_ident });
+            case 'e':           return try_match({ etoken::t_enum, etoken::t_ident });
+            case 'E':           return try_match({ etoken::t_ident });
             case 'f': case 'F': return try_match({ etoken::t_ident });
             case 'g': case 'G': return try_match({ etoken::t_ident });
             case 'h': case 'H': return try_match({ etoken::t_ident });
@@ -453,14 +465,14 @@ namespace sqf::parser::config
             case 'z': case 'Z': return try_match({ etoken::t_ident });
             case '_':           return try_match({ etoken::t_ident });
             case '0':           return try_match({ etoken::t_hexadecimal, etoken::t_number, etoken::t_ident });
-            case '1':           return try_match({ etoken::t_number, etoken::t_ident });
-            case '2':           return try_match({ etoken::t_number, etoken::t_ident });
-            case '3':           return try_match({ etoken::t_number, etoken::t_ident });
-            case '4':           return try_match({ etoken::t_number, etoken::t_ident });
-            case '5':           return try_match({ etoken::t_number, etoken::t_ident });
-            case '6':           return try_match({ etoken::t_number, etoken::t_ident });
-            case '7':           return try_match({ etoken::t_number, etoken::t_ident });
-            case '8':           return try_match({ etoken::t_number, etoken::t_ident });
+            case '1':
+            case '2':
+            case '3':
+            case '4':
+            case '5':
+            case '6':
+            case '7':
+            case '8':
             case '9':           return try_match({ etoken::t_number, etoken::t_ident });
             case '+':           return try_match({ etoken::t_plus_equal, etoken::t_number, etoken::any });
             case '-':           return try_match({ etoken::t_number, etoken::any });
@@ -523,6 +535,7 @@ namespace sqf::parser::config
 
             case etoken::t_delete:           return "delete"sv;
             case etoken::t_class:            return "class"sv;
+            case etoken::t_enum:             return "enum"sv;
 
             case etoken::s_curlyo:           return "{"sv;
             case etoken::s_curlyc:           return "}"sv;

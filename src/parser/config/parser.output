@@ -1,16 +1,11 @@
-Terminale, die in Grammatik unbenutzt sind
+Terminals unused in grammar
 
-   INVALID
-   "("
-   ")"
-
-
-Zustand 17 Konflikte: 1 Schiebe/Reduziere
-Zustand 31 Konflikte: 1 Schiebe/Reduziere
-Zustand 55 Konflikte: 1 Schiebe/Reduziere
+    INVALID
+    "("
+    ")"
 
 
-Grammatik
+Grammar
 
     0 $accept: start END_OF_FILE
 
@@ -23,871 +18,1085 @@ Grammatik
     6           | separators ";"
 
     7 topstatements: topstatement
-    8              | topstatements separators
-    9              | topstatements separators topstatement
+    8              | topstatement separators
+    9              | topstatement separators topstatements
 
    10 topstatement: classdef
    11             | deleteclass
+   12             | field
+   13             | enumdef
 
-   12 statements: statement
-   13           | statements separators
-   14           | statements separators statement
+   14 statements: statement
+   15           | statement separators
+   16           | statement separators statements
 
-   15 statement: classdef
-   16          | field
-   17          | deleteclass
+   17 statement: classdef
+   18          | field
+   19          | deleteclass
+   20          | enumdef
 
-   18 classdef: "class" ident
-   19         | "class" ident ":" ident
-   20         | "class" ident classbody
-   21         | "class" ident ":" ident classbody
+   21 classdef: "class" classname
+   22         | "class" classname ":" classname
+   23         | "class" classname classbody
+   24         | "class" classname ":" classname classbody
 
-   22 deleteclass: "delete" ident
+   25 deleteclass: "delete" classname
 
-   23 classbody: "{" "}"
-   24          | "{" statements "}"
+   26 classbody: "{" "}"
+   27          | "{" statements "}"
 
-   25 field: ident "=" anyvalue
-   26      | ident "[" "]" "=" array
-   27      | ident "[" "]" "+=" array
+   28 field: ident "=" anyvalue
+   29      | ident "[" "]" "=" array
+   30      | ident "[" "]" "+=" array
+   31      | ident "+=" array
 
-   28 ident: IDENT
+   32 enumdef: "enum" "{" "}"
+   33        | "enum" "{" enumvalues "}"
 
-   29 string: STRING
+   34 enumvalues: enumvalue
+   35           | enumvalues "," enumvalue
+   36           | enumvalues ","
 
-   30 number: NUMBER
-   31       | HEXNUMBER
+   37 enumvalue: ident
+   38          | ident "=" number
 
-   32 array: "{" "}"
-   33      | "{" arrayvaluelist "}"
+   39 ident: IDENT
 
-   34 arrayvalue: array
-   35           | anyarray
+   40 classname: IDENT
+   41          | NUMBER
 
-   36 arrayvaluelist: arrayvalue
-   37               | arrayvaluelist "," arrayvalue
+   42 string: STRING
 
-   38 anyval: anyp
-   39       | "{"
-   40       | "}"
-   41       | ","
+   43 number: NUMBER
+   44       | HEXNUMBER
 
-   42 anyarr: anyp
+   45 array: "{" "}"
+   46      | "{" arrayvaluelist "}"
 
-   43 anyp: "class"
-   44     | "delete"
-   45     | number
-   46     | string
-   47     | ident
-   48     | "["
-   49     | "]"
-   50     | ":"
-   51     | "="
-   52     | ANY
+   47 arrayvalue: array
+   48           | anyarray
 
-   53 anyarray: anyarr
-   54         | anyarray anyarr
+   49 arrayvaluelist: arrayvalue
+   50               | arrayvaluelist "," arrayvalue
+   51               | arrayvaluelist ","
 
-   55 anyvalue: anyval
-   56         | anyvalue anyval
+   52 anyval: anyp
+   53       | ","
 
+   54 anyarr: anyp
 
-Terminale und die Regeln, in denen sie verwendet werden
+   55 anyp: "class"
+   56     | "delete"
+   57     | "enum"
+   58     | number
+   59     | string
+   60     | ident
+   61     | "["
+   62     | "]"
+   63     | ":"
+   64     | "="
+   65     | ANY
 
-END_OF_FILE (0) 0 1
-error (256)
-INVALID (258)
-"delete" (259) 22 44
-"class" (260) 18 19 20 21 43
-"{" (261) 23 24 32 33 39
-"}" (262) 23 24 32 33 40
-"(" (263)
-")" (264)
-"[" (265) 26 27 48
-"]" (266) 26 27 49
-":" (267) 19 21 50
-";" (268) 5 6
-"," (269) 37 41
-"+=" (270) 27
-"=" (271) 25 26 51
-IDENT (272) 28
-NUMBER (273) 30
-HEXNUMBER (274) 31
-STRING (275) 29
-ANY (276) 52
+   66 anyarray: anyarr
+   67         | anyarray anyarr
+
+   68 anyvalue: anyval
+   69         | anyvalue anyval
 
 
-Nicht-Terminal und die Regeln, in denen sie verwendet werden
+Terminals, with rules where they appear
 
-$accept (22)
-    auf der linken Seite: 0
-start (23)
-    auf der linken Seite: 1 2 3 4, auf der rechten Seite: 0
-separators (24)
-    auf der linken Seite: 5 6, auf der rechten Seite: 3 4 6 8 9 13
-    14
-topstatements (25)
-    auf der linken Seite: 7 8 9, auf der rechten Seite: 2 4 8 9
-topstatement (26)
-    auf der linken Seite: 10 11, auf der rechten Seite: 7 9
-statements (27)
-    auf der linken Seite: 12 13 14, auf der rechten Seite: 13 14 24
-statement (28)
-    auf der linken Seite: 15 16 17, auf der rechten Seite: 12 14
-classdef (29)
-    auf der linken Seite: 18 19 20 21, auf der rechten Seite: 10 15
-deleteclass (30)
-    auf der linken Seite: 22, auf der rechten Seite: 11 17
-classbody (31)
-    auf der linken Seite: 23 24, auf der rechten Seite: 20 21
-field (32)
-    auf der linken Seite: 25 26 27, auf der rechten Seite: 16
-ident (33)
-    auf der linken Seite: 28, auf der rechten Seite: 18 19 20 21 22
-    25 26 27 47
-string (34)
-    auf der linken Seite: 29, auf der rechten Seite: 46
-number (35)
-    auf der linken Seite: 30 31, auf der rechten Seite: 45
-array (36)
-    auf der linken Seite: 32 33, auf der rechten Seite: 26 27 34
-arrayvalue (37)
-    auf der linken Seite: 34 35, auf der rechten Seite: 36 37
-arrayvaluelist (38)
-    auf der linken Seite: 36 37, auf der rechten Seite: 33 37
-anyval (39)
-    auf der linken Seite: 38 39 40 41, auf der rechten Seite: 55 56
-anyarr (40)
-    auf der linken Seite: 42, auf der rechten Seite: 53 54
-anyp (41)
-    auf der linken Seite: 43 44 45 46 47 48 49 50 51 52, auf der rechten Seite:
-    38 42
-anyarray (42)
-    auf der linken Seite: 53 54, auf der rechten Seite: 35 54
-anyvalue (43)
-    auf der linken Seite: 55 56, auf der rechten Seite: 25 56
+    END_OF_FILE (0) 0 1
+    error (256)
+    INVALID (258)
+    "delete" <tokenizer::token> (259) 25 56
+    "class" <tokenizer::token> (260) 21 22 23 24 55
+    "enum" <tokenizer::token> (261) 32 33 57
+    "{" <tokenizer::token> (262) 26 27 32 33 45 46
+    "}" <tokenizer::token> (263) 26 27 32 33 45 46
+    "(" <tokenizer::token> (264)
+    ")" <tokenizer::token> (265)
+    "[" <tokenizer::token> (266) 29 30 61
+    "]" <tokenizer::token> (267) 29 30 62
+    ":" <tokenizer::token> (268) 22 24 63
+    ";" <tokenizer::token> (269) 5 6
+    "," <tokenizer::token> (270) 35 36 50 51 53
+    "+=" <tokenizer::token> (271) 30 31
+    "=" <tokenizer::token> (272) 28 29 38 64
+    IDENT <tokenizer::token> (273) 39 40
+    NUMBER <tokenizer::token> (274) 41 43
+    HEXNUMBER <tokenizer::token> (275) 44
+    STRING <tokenizer::token> (276) 42
+    ANY <tokenizer::token> (277) 65
 
 
-Zustand 0
+Nonterminals, with rules where they appear
+
+    $accept (23)
+        on left: 0
+    start (24)
+        on left: 1 2 3 4
+        on right: 0
+    separators (25)
+        on left: 5 6
+        on right: 3 4 6 8 9 15 16
+    topstatements <::sqf::parser::config::bison::astnode> (26)
+        on left: 7 8 9
+        on right: 2 4 9
+    topstatement <::sqf::parser::config::bison::astnode> (27)
+        on left: 10 11 12 13
+        on right: 7 8 9
+    statements <::sqf::parser::config::bison::astnode> (28)
+        on left: 14 15 16
+        on right: 16 27
+    statement <::sqf::parser::config::bison::astnode> (29)
+        on left: 17 18 19 20
+        on right: 14 15 16
+    classdef <::sqf::parser::config::bison::astnode> (30)
+        on left: 21 22 23 24
+        on right: 10 17
+    deleteclass <::sqf::parser::config::bison::astnode> (31)
+        on left: 25
+        on right: 11 19
+    classbody <::sqf::parser::config::bison::astnode> (32)
+        on left: 26 27
+        on right: 23 24
+    field <::sqf::parser::config::bison::astnode> (33)
+        on left: 28 29 30 31
+        on right: 12 18
+    enumdef <::sqf::parser::config::bison::astnode> (34)
+        on left: 32 33
+        on right: 13 20
+    enumvalues <::sqf::parser::config::bison::astnode> (35)
+        on left: 34 35 36
+        on right: 33 35 36
+    enumvalue <::sqf::parser::config::bison::astnode> (36)
+        on left: 37 38
+        on right: 34 35
+    ident <::sqf::parser::config::bison::astnode> (37)
+        on left: 39
+        on right: 28 29 30 31 37 38 60
+    classname <::sqf::parser::config::bison::astnode> (38)
+        on left: 40 41
+        on right: 21 22 23 24 25
+    string <::sqf::parser::config::bison::astnode> (39)
+        on left: 42
+        on right: 59
+    number <::sqf::parser::config::bison::astnode> (40)
+        on left: 43 44
+        on right: 38 58
+    array <::sqf::parser::config::bison::astnode> (41)
+        on left: 45 46
+        on right: 29 30 31 47
+    arrayvalue <::sqf::parser::config::bison::astnode> (42)
+        on left: 47 48
+        on right: 49 50
+    arrayvaluelist <::sqf::parser::config::bison::astnode> (43)
+        on left: 49 50 51
+        on right: 46 50 51
+    anyval <::sqf::parser::config::bison::astnode> (44)
+        on left: 52 53
+        on right: 68 69
+    anyarr <::sqf::parser::config::bison::astnode> (45)
+        on left: 54
+        on right: 66 67
+    anyp <::sqf::parser::config::bison::astnode> (46)
+        on left: 55 56 57 58 59 60 61 62 63 64 65
+        on right: 52 54
+    anyarray <::sqf::parser::config::bison::astnode> (47)
+        on left: 66 67
+        on right: 48 67
+    anyvalue <::sqf::parser::config::bison::astnode> (48)
+        on left: 68 69
+        on right: 28 69
+
+
+State 0
 
     0 $accept: . start END_OF_FILE
 
-    END_OF_FILE  schiebe und gehe zu Zustand 1 über
-    "delete"     schiebe und gehe zu Zustand 2 über
-    "class"      schiebe und gehe zu Zustand 3 über
-    ";"          schiebe und gehe zu Zustand 4 über
+    END_OF_FILE  shift, and go to state 1
+    "delete"     shift, and go to state 2
+    "class"      shift, and go to state 3
+    "enum"       shift, and go to state 4
+    ";"          shift, and go to state 5
+    IDENT        shift, and go to state 6
 
-    start          gehe zu Zustand 5 über
-    separators     gehe zu Zustand 6 über
-    topstatements  gehe zu Zustand 7 über
-    topstatement   gehe zu Zustand 8 über
-    classdef       gehe zu Zustand 9 über
-    deleteclass    gehe zu Zustand 10 über
+    start          go to state 7
+    separators     go to state 8
+    topstatements  go to state 9
+    topstatement   go to state 10
+    classdef       go to state 11
+    deleteclass    go to state 12
+    field          go to state 13
+    enumdef        go to state 14
+    ident          go to state 15
 
 
-Zustand 1
+State 1
 
     1 start: END_OF_FILE .
 
-    $default  reduziere mit Regel 1 (start)
+    $default  reduce using rule 1 (start)
 
 
-Zustand 2
+State 2
 
-   22 deleteclass: "delete" . ident
+   25 deleteclass: "delete" . classname
 
-    IDENT  schiebe und gehe zu Zustand 11 über
+    IDENT   shift, and go to state 16
+    NUMBER  shift, and go to state 17
 
-    ident  gehe zu Zustand 12 über
-
-
-Zustand 3
-
-   18 classdef: "class" . ident
-   19         | "class" . ident ":" ident
-   20         | "class" . ident classbody
-   21         | "class" . ident ":" ident classbody
-
-    IDENT  schiebe und gehe zu Zustand 11 über
-
-    ident  gehe zu Zustand 13 über
+    classname  go to state 18
 
 
-Zustand 4
+State 3
+
+   21 classdef: "class" . classname
+   22         | "class" . classname ":" classname
+   23         | "class" . classname classbody
+   24         | "class" . classname ":" classname classbody
+
+    IDENT   shift, and go to state 16
+    NUMBER  shift, and go to state 17
+
+    classname  go to state 19
+
+
+State 4
+
+   32 enumdef: "enum" . "{" "}"
+   33        | "enum" . "{" enumvalues "}"
+
+    "{"  shift, and go to state 20
+
+
+State 5
 
     5 separators: ";" .
 
-    $default  reduziere mit Regel 5 (separators)
+    $default  reduce using rule 5 (separators)
 
 
-Zustand 5
+State 6
+
+   39 ident: IDENT .
+
+    $default  reduce using rule 39 (ident)
+
+
+State 7
 
     0 $accept: start . END_OF_FILE
 
-    END_OF_FILE  schiebe und gehe zu Zustand 14 über
+    END_OF_FILE  shift, and go to state 21
 
 
-Zustand 6
+State 8
 
     3 start: separators .
     4      | separators . topstatements
     6 separators: separators . ";"
 
-    "delete"  schiebe und gehe zu Zustand 2 über
-    "class"   schiebe und gehe zu Zustand 3 über
-    ";"       schiebe und gehe zu Zustand 15 über
+    "delete"  shift, and go to state 2
+    "class"   shift, and go to state 3
+    "enum"    shift, and go to state 4
+    ";"       shift, and go to state 22
+    IDENT     shift, and go to state 6
 
-    $default  reduziere mit Regel 3 (start)
+    $default  reduce using rule 3 (start)
 
-    topstatements  gehe zu Zustand 16 über
-    topstatement   gehe zu Zustand 8 über
-    classdef       gehe zu Zustand 9 über
-    deleteclass    gehe zu Zustand 10 über
+    topstatements  go to state 23
+    topstatement   go to state 10
+    classdef       go to state 11
+    deleteclass    go to state 12
+    field          go to state 13
+    enumdef        go to state 14
+    ident          go to state 15
 
 
-Zustand 7
+State 9
 
     2 start: topstatements .
-    8 topstatements: topstatements . separators
-    9              | topstatements . separators topstatement
 
-    ";"  schiebe und gehe zu Zustand 4 über
-
-    $default  reduziere mit Regel 2 (start)
-
-    separators  gehe zu Zustand 17 über
+    $default  reduce using rule 2 (start)
 
 
-Zustand 8
+State 10
 
     7 topstatements: topstatement .
+    8              | topstatement . separators
+    9              | topstatement . separators topstatements
 
-    $default  reduziere mit Regel 7 (topstatements)
+    ";"  shift, and go to state 5
+
+    $default  reduce using rule 7 (topstatements)
+
+    separators  go to state 24
 
 
-Zustand 9
+State 11
 
    10 topstatement: classdef .
 
-    $default  reduziere mit Regel 10 (topstatement)
+    $default  reduce using rule 10 (topstatement)
 
 
-Zustand 10
+State 12
 
    11 topstatement: deleteclass .
 
-    $default  reduziere mit Regel 11 (topstatement)
+    $default  reduce using rule 11 (topstatement)
 
 
-Zustand 11
+State 13
 
-   28 ident: IDENT .
+   12 topstatement: field .
 
-    $default  reduziere mit Regel 28 (ident)
-
-
-Zustand 12
-
-   22 deleteclass: "delete" ident .
-
-    $default  reduziere mit Regel 22 (deleteclass)
+    $default  reduce using rule 12 (topstatement)
 
 
-Zustand 13
+State 14
 
-   18 classdef: "class" ident .
-   19         | "class" ident . ":" ident
-   20         | "class" ident . classbody
-   21         | "class" ident . ":" ident classbody
+   13 topstatement: enumdef .
 
-    "{"  schiebe und gehe zu Zustand 18 über
-    ":"  schiebe und gehe zu Zustand 19 über
-
-    $default  reduziere mit Regel 18 (classdef)
-
-    classbody  gehe zu Zustand 20 über
+    $default  reduce using rule 13 (topstatement)
 
 
-Zustand 14
+State 15
+
+   28 field: ident . "=" anyvalue
+   29      | ident . "[" "]" "=" array
+   30      | ident . "[" "]" "+=" array
+   31      | ident . "+=" array
+
+    "["   shift, and go to state 25
+    "+="  shift, and go to state 26
+    "="   shift, and go to state 27
+
+
+State 16
+
+   40 classname: IDENT .
+
+    $default  reduce using rule 40 (classname)
+
+
+State 17
+
+   41 classname: NUMBER .
+
+    $default  reduce using rule 41 (classname)
+
+
+State 18
+
+   25 deleteclass: "delete" classname .
+
+    $default  reduce using rule 25 (deleteclass)
+
+
+State 19
+
+   21 classdef: "class" classname .
+   22         | "class" classname . ":" classname
+   23         | "class" classname . classbody
+   24         | "class" classname . ":" classname classbody
+
+    "{"  shift, and go to state 28
+    ":"  shift, and go to state 29
+
+    $default  reduce using rule 21 (classdef)
+
+    classbody  go to state 30
+
+
+State 20
+
+   32 enumdef: "enum" "{" . "}"
+   33        | "enum" "{" . enumvalues "}"
+
+    "}"    shift, and go to state 31
+    IDENT  shift, and go to state 6
+
+    enumvalues  go to state 32
+    enumvalue   go to state 33
+    ident       go to state 34
+
+
+State 21
 
     0 $accept: start END_OF_FILE .
 
-    $default  annehmen
+    $default  accept
 
 
-Zustand 15
+State 22
 
     6 separators: separators ";" .
 
-    $default  reduziere mit Regel 6 (separators)
+    $default  reduce using rule 6 (separators)
 
 
-Zustand 16
+State 23
 
     4 start: separators topstatements .
-    8 topstatements: topstatements . separators
-    9              | topstatements . separators topstatement
 
-    ";"  schiebe und gehe zu Zustand 4 über
-
-    $default  reduziere mit Regel 4 (start)
-
-    separators  gehe zu Zustand 17 über
+    $default  reduce using rule 4 (start)
 
 
-Zustand 17
+State 24
 
     6 separators: separators . ";"
-    8 topstatements: topstatements separators .
-    9              | topstatements separators . topstatement
+    8 topstatements: topstatement separators .
+    9              | topstatement separators . topstatements
 
-    "delete"  schiebe und gehe zu Zustand 2 über
-    "class"   schiebe und gehe zu Zustand 3 über
-    ";"       schiebe und gehe zu Zustand 15 über
+    "delete"  shift, and go to state 2
+    "class"   shift, and go to state 3
+    "enum"    shift, and go to state 4
+    ";"       shift, and go to state 22
+    IDENT     shift, and go to state 6
 
-    ";"       [reduziere mit Regel 8 (topstatements)]
-    $default  reduziere mit Regel 8 (topstatements)
+    $default  reduce using rule 8 (topstatements)
 
-    topstatement  gehe zu Zustand 21 über
-    classdef      gehe zu Zustand 9 über
-    deleteclass   gehe zu Zustand 10 über
-
-
-Zustand 18
-
-   23 classbody: "{" . "}"
-   24          | "{" . statements "}"
-
-    "delete"  schiebe und gehe zu Zustand 2 über
-    "class"   schiebe und gehe zu Zustand 3 über
-    "}"       schiebe und gehe zu Zustand 22 über
-    IDENT     schiebe und gehe zu Zustand 11 über
-
-    statements   gehe zu Zustand 23 über
-    statement    gehe zu Zustand 24 über
-    classdef     gehe zu Zustand 25 über
-    deleteclass  gehe zu Zustand 26 über
-    field        gehe zu Zustand 27 über
-    ident        gehe zu Zustand 28 über
+    topstatements  go to state 35
+    topstatement   go to state 10
+    classdef       go to state 11
+    deleteclass    go to state 12
+    field          go to state 13
+    enumdef        go to state 14
+    ident          go to state 15
 
 
-Zustand 19
+State 25
 
-   19 classdef: "class" ident ":" . ident
-   21         | "class" ident ":" . ident classbody
+   29 field: ident "[" . "]" "=" array
+   30      | ident "[" . "]" "+=" array
 
-    IDENT  schiebe und gehe zu Zustand 11 über
-
-    ident  gehe zu Zustand 29 über
+    "]"  shift, and go to state 36
 
 
-Zustand 20
+State 26
 
-   20 classdef: "class" ident classbody .
+   31 field: ident "+=" . array
 
-    $default  reduziere mit Regel 20 (classdef)
+    "{"  shift, and go to state 37
 
-
-Zustand 21
-
-    9 topstatements: topstatements separators topstatement .
-
-    $default  reduziere mit Regel 9 (topstatements)
+    array  go to state 38
 
 
-Zustand 22
+State 27
 
-   23 classbody: "{" "}" .
+   28 field: ident "=" . anyvalue
 
-    $default  reduziere mit Regel 23 (classbody)
+    "delete"   shift, and go to state 39
+    "class"    shift, and go to state 40
+    "enum"     shift, and go to state 41
+    "["        shift, and go to state 42
+    "]"        shift, and go to state 43
+    ":"        shift, and go to state 44
+    ","        shift, and go to state 45
+    "="        shift, and go to state 46
+    IDENT      shift, and go to state 6
+    NUMBER     shift, and go to state 47
+    HEXNUMBER  shift, and go to state 48
+    STRING     shift, and go to state 49
+    ANY        shift, and go to state 50
 
-
-Zustand 23
-
-   13 statements: statements . separators
-   14           | statements . separators statement
-   24 classbody: "{" statements . "}"
-
-    "}"  schiebe und gehe zu Zustand 30 über
-    ";"  schiebe und gehe zu Zustand 4 über
-
-    separators  gehe zu Zustand 31 über
-
-
-Zustand 24
-
-   12 statements: statement .
-
-    $default  reduziere mit Regel 12 (statements)
-
-
-Zustand 25
-
-   15 statement: classdef .
-
-    $default  reduziere mit Regel 15 (statement)
+    ident     go to state 51
+    string    go to state 52
+    number    go to state 53
+    anyval    go to state 54
+    anyp      go to state 55
+    anyvalue  go to state 56
 
 
-Zustand 26
+State 28
 
-   17 statement: deleteclass .
+   26 classbody: "{" . "}"
+   27          | "{" . statements "}"
 
-    $default  reduziere mit Regel 17 (statement)
+    "delete"  shift, and go to state 2
+    "class"   shift, and go to state 3
+    "enum"    shift, and go to state 4
+    "}"       shift, and go to state 57
+    IDENT     shift, and go to state 6
 
-
-Zustand 27
-
-   16 statement: field .
-
-    $default  reduziere mit Regel 16 (statement)
-
-
-Zustand 28
-
-   25 field: ident . "=" anyvalue
-   26      | ident . "[" "]" "=" array
-   27      | ident . "[" "]" "+=" array
-
-    "["  schiebe und gehe zu Zustand 32 über
-    "="  schiebe und gehe zu Zustand 33 über
+    statements   go to state 58
+    statement    go to state 59
+    classdef     go to state 60
+    deleteclass  go to state 61
+    field        go to state 62
+    enumdef      go to state 63
+    ident        go to state 15
 
 
-Zustand 29
+State 29
 
-   19 classdef: "class" ident ":" ident .
-   21         | "class" ident ":" ident . classbody
+   22 classdef: "class" classname ":" . classname
+   24         | "class" classname ":" . classname classbody
 
-    "{"  schiebe und gehe zu Zustand 18 über
+    IDENT   shift, and go to state 16
+    NUMBER  shift, and go to state 17
 
-    $default  reduziere mit Regel 19 (classdef)
-
-    classbody  gehe zu Zustand 34 über
-
-
-Zustand 30
-
-   24 classbody: "{" statements "}" .
-
-    $default  reduziere mit Regel 24 (classbody)
+    classname  go to state 64
 
 
-Zustand 31
+State 30
+
+   23 classdef: "class" classname classbody .
+
+    $default  reduce using rule 23 (classdef)
+
+
+State 31
+
+   32 enumdef: "enum" "{" "}" .
+
+    $default  reduce using rule 32 (enumdef)
+
+
+State 32
+
+   33 enumdef: "enum" "{" enumvalues . "}"
+   35 enumvalues: enumvalues . "," enumvalue
+   36           | enumvalues . ","
+
+    "}"  shift, and go to state 65
+    ","  shift, and go to state 66
+
+
+State 33
+
+   34 enumvalues: enumvalue .
+
+    $default  reduce using rule 34 (enumvalues)
+
+
+State 34
+
+   37 enumvalue: ident .
+   38          | ident . "=" number
+
+    "="  shift, and go to state 67
+
+    $default  reduce using rule 37 (enumvalue)
+
+
+State 35
+
+    9 topstatements: topstatement separators topstatements .
+
+    $default  reduce using rule 9 (topstatements)
+
+
+State 36
+
+   29 field: ident "[" "]" . "=" array
+   30      | ident "[" "]" . "+=" array
+
+    "+="  shift, and go to state 68
+    "="   shift, and go to state 69
+
+
+State 37
+
+   45 array: "{" . "}"
+   46      | "{" . arrayvaluelist "}"
+
+    "delete"   shift, and go to state 39
+    "class"    shift, and go to state 40
+    "enum"     shift, and go to state 41
+    "{"        shift, and go to state 37
+    "}"        shift, and go to state 70
+    "["        shift, and go to state 42
+    "]"        shift, and go to state 43
+    ":"        shift, and go to state 44
+    "="        shift, and go to state 46
+    IDENT      shift, and go to state 6
+    NUMBER     shift, and go to state 47
+    HEXNUMBER  shift, and go to state 48
+    STRING     shift, and go to state 49
+    ANY        shift, and go to state 50
+
+    ident           go to state 51
+    string          go to state 52
+    number          go to state 53
+    array           go to state 71
+    arrayvalue      go to state 72
+    arrayvaluelist  go to state 73
+    anyarr          go to state 74
+    anyp            go to state 75
+    anyarray        go to state 76
+
+
+State 38
+
+   31 field: ident "+=" array .
+
+    $default  reduce using rule 31 (field)
+
+
+State 39
+
+   56 anyp: "delete" .
+
+    $default  reduce using rule 56 (anyp)
+
+
+State 40
+
+   55 anyp: "class" .
+
+    $default  reduce using rule 55 (anyp)
+
+
+State 41
+
+   57 anyp: "enum" .
+
+    $default  reduce using rule 57 (anyp)
+
+
+State 42
+
+   61 anyp: "[" .
+
+    $default  reduce using rule 61 (anyp)
+
+
+State 43
+
+   62 anyp: "]" .
+
+    $default  reduce using rule 62 (anyp)
+
+
+State 44
+
+   63 anyp: ":" .
+
+    $default  reduce using rule 63 (anyp)
+
+
+State 45
+
+   53 anyval: "," .
+
+    $default  reduce using rule 53 (anyval)
+
+
+State 46
+
+   64 anyp: "=" .
+
+    $default  reduce using rule 64 (anyp)
+
+
+State 47
+
+   43 number: NUMBER .
+
+    $default  reduce using rule 43 (number)
+
+
+State 48
+
+   44 number: HEXNUMBER .
+
+    $default  reduce using rule 44 (number)
+
+
+State 49
+
+   42 string: STRING .
+
+    $default  reduce using rule 42 (string)
+
+
+State 50
+
+   65 anyp: ANY .
+
+    $default  reduce using rule 65 (anyp)
+
+
+State 51
+
+   60 anyp: ident .
+
+    $default  reduce using rule 60 (anyp)
+
+
+State 52
+
+   59 anyp: string .
+
+    $default  reduce using rule 59 (anyp)
+
+
+State 53
+
+   58 anyp: number .
+
+    $default  reduce using rule 58 (anyp)
+
+
+State 54
+
+   68 anyvalue: anyval .
+
+    $default  reduce using rule 68 (anyvalue)
+
+
+State 55
+
+   52 anyval: anyp .
+
+    $default  reduce using rule 52 (anyval)
+
+
+State 56
+
+   28 field: ident "=" anyvalue .
+   69 anyvalue: anyvalue . anyval
+
+    "delete"   shift, and go to state 39
+    "class"    shift, and go to state 40
+    "enum"     shift, and go to state 41
+    "["        shift, and go to state 42
+    "]"        shift, and go to state 43
+    ":"        shift, and go to state 44
+    ","        shift, and go to state 45
+    "="        shift, and go to state 46
+    IDENT      shift, and go to state 6
+    NUMBER     shift, and go to state 47
+    HEXNUMBER  shift, and go to state 48
+    STRING     shift, and go to state 49
+    ANY        shift, and go to state 50
+
+    $default  reduce using rule 28 (field)
+
+    ident   go to state 51
+    string  go to state 52
+    number  go to state 53
+    anyval  go to state 77
+    anyp    go to state 55
+
+
+State 57
+
+   26 classbody: "{" "}" .
+
+    $default  reduce using rule 26 (classbody)
+
+
+State 58
+
+   27 classbody: "{" statements . "}"
+
+    "}"  shift, and go to state 78
+
+
+State 59
+
+   14 statements: statement .
+   15           | statement . separators
+   16           | statement . separators statements
+
+    ";"  shift, and go to state 5
+
+    $default  reduce using rule 14 (statements)
+
+    separators  go to state 79
+
+
+State 60
+
+   17 statement: classdef .
+
+    $default  reduce using rule 17 (statement)
+
+
+State 61
+
+   19 statement: deleteclass .
+
+    $default  reduce using rule 19 (statement)
+
+
+State 62
+
+   18 statement: field .
+
+    $default  reduce using rule 18 (statement)
+
+
+State 63
+
+   20 statement: enumdef .
+
+    $default  reduce using rule 20 (statement)
+
+
+State 64
+
+   22 classdef: "class" classname ":" classname .
+   24         | "class" classname ":" classname . classbody
+
+    "{"  shift, and go to state 28
+
+    $default  reduce using rule 22 (classdef)
+
+    classbody  go to state 80
+
+
+State 65
+
+   33 enumdef: "enum" "{" enumvalues "}" .
+
+    $default  reduce using rule 33 (enumdef)
+
+
+State 66
+
+   35 enumvalues: enumvalues "," . enumvalue
+   36           | enumvalues "," .
+
+    IDENT  shift, and go to state 6
+
+    $default  reduce using rule 36 (enumvalues)
+
+    enumvalue  go to state 81
+    ident      go to state 34
+
+
+State 67
+
+   38 enumvalue: ident "=" . number
+
+    NUMBER     shift, and go to state 47
+    HEXNUMBER  shift, and go to state 48
+
+    number  go to state 82
+
+
+State 68
+
+   30 field: ident "[" "]" "+=" . array
+
+    "{"  shift, and go to state 37
+
+    array  go to state 83
+
+
+State 69
+
+   29 field: ident "[" "]" "=" . array
+
+    "{"  shift, and go to state 37
+
+    array  go to state 84
+
+
+State 70
+
+   45 array: "{" "}" .
+
+    $default  reduce using rule 45 (array)
+
+
+State 71
+
+   47 arrayvalue: array .
+
+    $default  reduce using rule 47 (arrayvalue)
+
+
+State 72
+
+   49 arrayvaluelist: arrayvalue .
+
+    $default  reduce using rule 49 (arrayvaluelist)
+
+
+State 73
+
+   46 array: "{" arrayvaluelist . "}"
+   50 arrayvaluelist: arrayvaluelist . "," arrayvalue
+   51               | arrayvaluelist . ","
+
+    "}"  shift, and go to state 85
+    ","  shift, and go to state 86
+
+
+State 74
+
+   66 anyarray: anyarr .
+
+    $default  reduce using rule 66 (anyarray)
+
+
+State 75
+
+   54 anyarr: anyp .
+
+    $default  reduce using rule 54 (anyarr)
+
+
+State 76
+
+   48 arrayvalue: anyarray .
+   67 anyarray: anyarray . anyarr
+
+    "delete"   shift, and go to state 39
+    "class"    shift, and go to state 40
+    "enum"     shift, and go to state 41
+    "["        shift, and go to state 42
+    "]"        shift, and go to state 43
+    ":"        shift, and go to state 44
+    "="        shift, and go to state 46
+    IDENT      shift, and go to state 6
+    NUMBER     shift, and go to state 47
+    HEXNUMBER  shift, and go to state 48
+    STRING     shift, and go to state 49
+    ANY        shift, and go to state 50
+
+    $default  reduce using rule 48 (arrayvalue)
+
+    ident   go to state 51
+    string  go to state 52
+    number  go to state 53
+    anyarr  go to state 87
+    anyp    go to state 75
+
+
+State 77
+
+   69 anyvalue: anyvalue anyval .
+
+    $default  reduce using rule 69 (anyvalue)
+
+
+State 78
+
+   27 classbody: "{" statements "}" .
+
+    $default  reduce using rule 27 (classbody)
+
+
+State 79
 
     6 separators: separators . ";"
-   13 statements: statements separators .
-   14           | statements separators . statement
+   15 statements: statement separators .
+   16           | statement separators . statements
 
-    "delete"  schiebe und gehe zu Zustand 2 über
-    "class"   schiebe und gehe zu Zustand 3 über
-    ";"       schiebe und gehe zu Zustand 15 über
-    IDENT     schiebe und gehe zu Zustand 11 über
+    "delete"  shift, and go to state 2
+    "class"   shift, and go to state 3
+    "enum"    shift, and go to state 4
+    ";"       shift, and go to state 22
+    IDENT     shift, and go to state 6
 
-    ";"       [reduziere mit Regel 13 (statements)]
-    $default  reduziere mit Regel 13 (statements)
+    $default  reduce using rule 15 (statements)
 
-    statement    gehe zu Zustand 35 über
-    classdef     gehe zu Zustand 25 über
-    deleteclass  gehe zu Zustand 26 über
-    field        gehe zu Zustand 27 über
-    ident        gehe zu Zustand 28 über
+    statements   go to state 88
+    statement    go to state 59
+    classdef     go to state 60
+    deleteclass  go to state 61
+    field        go to state 62
+    enumdef      go to state 63
+    ident        go to state 15
 
 
-Zustand 32
+State 80
 
-   26 field: ident "[" . "]" "=" array
-   27      | ident "[" . "]" "+=" array
+   24 classdef: "class" classname ":" classname classbody .
 
-    "]"  schiebe und gehe zu Zustand 36 über
+    $default  reduce using rule 24 (classdef)
 
 
-Zustand 33
+State 81
 
-   25 field: ident "=" . anyvalue
+   35 enumvalues: enumvalues "," enumvalue .
 
-    "delete"   schiebe und gehe zu Zustand 37 über
-    "class"    schiebe und gehe zu Zustand 38 über
-    "{"        schiebe und gehe zu Zustand 39 über
-    "}"        schiebe und gehe zu Zustand 40 über
-    "["        schiebe und gehe zu Zustand 41 über
-    "]"        schiebe und gehe zu Zustand 42 über
-    ":"        schiebe und gehe zu Zustand 43 über
-    ","        schiebe und gehe zu Zustand 44 über
-    "="        schiebe und gehe zu Zustand 45 über
-    IDENT      schiebe und gehe zu Zustand 11 über
-    NUMBER     schiebe und gehe zu Zustand 46 über
-    HEXNUMBER  schiebe und gehe zu Zustand 47 über
-    STRING     schiebe und gehe zu Zustand 48 über
-    ANY        schiebe und gehe zu Zustand 49 über
+    $default  reduce using rule 35 (enumvalues)
 
-    ident     gehe zu Zustand 50 über
-    string    gehe zu Zustand 51 über
-    number    gehe zu Zustand 52 über
-    anyval    gehe zu Zustand 53 über
-    anyp      gehe zu Zustand 54 über
-    anyvalue  gehe zu Zustand 55 über
 
+State 82
 
-Zustand 34
+   38 enumvalue: ident "=" number .
 
-   21 classdef: "class" ident ":" ident classbody .
+    $default  reduce using rule 38 (enumvalue)
 
-    $default  reduziere mit Regel 21 (classdef)
 
+State 83
 
-Zustand 35
+   30 field: ident "[" "]" "+=" array .
 
-   14 statements: statements separators statement .
+    $default  reduce using rule 30 (field)
 
-    $default  reduziere mit Regel 14 (statements)
 
+State 84
 
-Zustand 36
+   29 field: ident "[" "]" "=" array .
 
-   26 field: ident "[" "]" . "=" array
-   27      | ident "[" "]" . "+=" array
+    $default  reduce using rule 29 (field)
 
-    "+="  schiebe und gehe zu Zustand 56 über
-    "="   schiebe und gehe zu Zustand 57 über
 
+State 85
 
-Zustand 37
+   46 array: "{" arrayvaluelist "}" .
 
-   44 anyp: "delete" .
+    $default  reduce using rule 46 (array)
 
-    $default  reduziere mit Regel 44 (anyp)
 
+State 86
 
-Zustand 38
+   50 arrayvaluelist: arrayvaluelist "," . arrayvalue
+   51               | arrayvaluelist "," .
 
-   43 anyp: "class" .
+    "delete"   shift, and go to state 39
+    "class"    shift, and go to state 40
+    "enum"     shift, and go to state 41
+    "{"        shift, and go to state 37
+    "["        shift, and go to state 42
+    "]"        shift, and go to state 43
+    ":"        shift, and go to state 44
+    "="        shift, and go to state 46
+    IDENT      shift, and go to state 6
+    NUMBER     shift, and go to state 47
+    HEXNUMBER  shift, and go to state 48
+    STRING     shift, and go to state 49
+    ANY        shift, and go to state 50
 
-    $default  reduziere mit Regel 43 (anyp)
+    $default  reduce using rule 51 (arrayvaluelist)
 
+    ident       go to state 51
+    string      go to state 52
+    number      go to state 53
+    array       go to state 71
+    arrayvalue  go to state 89
+    anyarr      go to state 74
+    anyp        go to state 75
+    anyarray    go to state 76
 
-Zustand 39
 
-   39 anyval: "{" .
+State 87
 
-    $default  reduziere mit Regel 39 (anyval)
+   67 anyarray: anyarray anyarr .
 
+    $default  reduce using rule 67 (anyarray)
 
-Zustand 40
 
-   40 anyval: "}" .
+State 88
 
-    $default  reduziere mit Regel 40 (anyval)
+   16 statements: statement separators statements .
 
+    $default  reduce using rule 16 (statements)
 
-Zustand 41
 
-   48 anyp: "[" .
+State 89
 
-    $default  reduziere mit Regel 48 (anyp)
+   50 arrayvaluelist: arrayvaluelist "," arrayvalue .
 
-
-Zustand 42
-
-   49 anyp: "]" .
-
-    $default  reduziere mit Regel 49 (anyp)
-
-
-Zustand 43
-
-   50 anyp: ":" .
-
-    $default  reduziere mit Regel 50 (anyp)
-
-
-Zustand 44
-
-   41 anyval: "," .
-
-    $default  reduziere mit Regel 41 (anyval)
-
-
-Zustand 45
-
-   51 anyp: "=" .
-
-    $default  reduziere mit Regel 51 (anyp)
-
-
-Zustand 46
-
-   30 number: NUMBER .
-
-    $default  reduziere mit Regel 30 (number)
-
-
-Zustand 47
-
-   31 number: HEXNUMBER .
-
-    $default  reduziere mit Regel 31 (number)
-
-
-Zustand 48
-
-   29 string: STRING .
-
-    $default  reduziere mit Regel 29 (string)
-
-
-Zustand 49
-
-   52 anyp: ANY .
-
-    $default  reduziere mit Regel 52 (anyp)
-
-
-Zustand 50
-
-   47 anyp: ident .
-
-    $default  reduziere mit Regel 47 (anyp)
-
-
-Zustand 51
-
-   46 anyp: string .
-
-    $default  reduziere mit Regel 46 (anyp)
-
-
-Zustand 52
-
-   45 anyp: number .
-
-    $default  reduziere mit Regel 45 (anyp)
-
-
-Zustand 53
-
-   55 anyvalue: anyval .
-
-    $default  reduziere mit Regel 55 (anyvalue)
-
-
-Zustand 54
-
-   38 anyval: anyp .
-
-    $default  reduziere mit Regel 38 (anyval)
-
-
-Zustand 55
-
-   25 field: ident "=" anyvalue .
-   56 anyvalue: anyvalue . anyval
-
-    "delete"   schiebe und gehe zu Zustand 37 über
-    "class"    schiebe und gehe zu Zustand 38 über
-    "{"        schiebe und gehe zu Zustand 39 über
-    "}"        schiebe und gehe zu Zustand 40 über
-    "["        schiebe und gehe zu Zustand 41 über
-    "]"        schiebe und gehe zu Zustand 42 über
-    ":"        schiebe und gehe zu Zustand 43 über
-    ","        schiebe und gehe zu Zustand 44 über
-    "="        schiebe und gehe zu Zustand 45 über
-    IDENT      schiebe und gehe zu Zustand 11 über
-    NUMBER     schiebe und gehe zu Zustand 46 über
-    HEXNUMBER  schiebe und gehe zu Zustand 47 über
-    STRING     schiebe und gehe zu Zustand 48 über
-    ANY        schiebe und gehe zu Zustand 49 über
-
-    "}"       [reduziere mit Regel 25 (field)]
-    $default  reduziere mit Regel 25 (field)
-
-    ident   gehe zu Zustand 50 über
-    string  gehe zu Zustand 51 über
-    number  gehe zu Zustand 52 über
-    anyval  gehe zu Zustand 58 über
-    anyp    gehe zu Zustand 54 über
-
-
-Zustand 56
-
-   27 field: ident "[" "]" "+=" . array
-
-    "{"  schiebe und gehe zu Zustand 59 über
-
-    array  gehe zu Zustand 60 über
-
-
-Zustand 57
-
-   26 field: ident "[" "]" "=" . array
-
-    "{"  schiebe und gehe zu Zustand 59 über
-
-    array  gehe zu Zustand 61 über
-
-
-Zustand 58
-
-   56 anyvalue: anyvalue anyval .
-
-    $default  reduziere mit Regel 56 (anyvalue)
-
-
-Zustand 59
-
-   32 array: "{" . "}"
-   33      | "{" . arrayvaluelist "}"
-
-    "delete"   schiebe und gehe zu Zustand 37 über
-    "class"    schiebe und gehe zu Zustand 38 über
-    "{"        schiebe und gehe zu Zustand 59 über
-    "}"        schiebe und gehe zu Zustand 62 über
-    "["        schiebe und gehe zu Zustand 41 über
-    "]"        schiebe und gehe zu Zustand 42 über
-    ":"        schiebe und gehe zu Zustand 43 über
-    "="        schiebe und gehe zu Zustand 45 über
-    IDENT      schiebe und gehe zu Zustand 11 über
-    NUMBER     schiebe und gehe zu Zustand 46 über
-    HEXNUMBER  schiebe und gehe zu Zustand 47 über
-    STRING     schiebe und gehe zu Zustand 48 über
-    ANY        schiebe und gehe zu Zustand 49 über
-
-    ident           gehe zu Zustand 50 über
-    string          gehe zu Zustand 51 über
-    number          gehe zu Zustand 52 über
-    array           gehe zu Zustand 63 über
-    arrayvalue      gehe zu Zustand 64 über
-    arrayvaluelist  gehe zu Zustand 65 über
-    anyarr          gehe zu Zustand 66 über
-    anyp            gehe zu Zustand 67 über
-    anyarray        gehe zu Zustand 68 über
-
-
-Zustand 60
-
-   27 field: ident "[" "]" "+=" array .
-
-    $default  reduziere mit Regel 27 (field)
-
-
-Zustand 61
-
-   26 field: ident "[" "]" "=" array .
-
-    $default  reduziere mit Regel 26 (field)
-
-
-Zustand 62
-
-   32 array: "{" "}" .
-
-    $default  reduziere mit Regel 32 (array)
-
-
-Zustand 63
-
-   34 arrayvalue: array .
-
-    $default  reduziere mit Regel 34 (arrayvalue)
-
-
-Zustand 64
-
-   36 arrayvaluelist: arrayvalue .
-
-    $default  reduziere mit Regel 36 (arrayvaluelist)
-
-
-Zustand 65
-
-   33 array: "{" arrayvaluelist . "}"
-   37 arrayvaluelist: arrayvaluelist . "," arrayvalue
-
-    "}"  schiebe und gehe zu Zustand 69 über
-    ","  schiebe und gehe zu Zustand 70 über
-
-
-Zustand 66
-
-   53 anyarray: anyarr .
-
-    $default  reduziere mit Regel 53 (anyarray)
-
-
-Zustand 67
-
-   42 anyarr: anyp .
-
-    $default  reduziere mit Regel 42 (anyarr)
-
-
-Zustand 68
-
-   35 arrayvalue: anyarray .
-   54 anyarray: anyarray . anyarr
-
-    "delete"   schiebe und gehe zu Zustand 37 über
-    "class"    schiebe und gehe zu Zustand 38 über
-    "["        schiebe und gehe zu Zustand 41 über
-    "]"        schiebe und gehe zu Zustand 42 über
-    ":"        schiebe und gehe zu Zustand 43 über
-    "="        schiebe und gehe zu Zustand 45 über
-    IDENT      schiebe und gehe zu Zustand 11 über
-    NUMBER     schiebe und gehe zu Zustand 46 über
-    HEXNUMBER  schiebe und gehe zu Zustand 47 über
-    STRING     schiebe und gehe zu Zustand 48 über
-    ANY        schiebe und gehe zu Zustand 49 über
-
-    $default  reduziere mit Regel 35 (arrayvalue)
-
-    ident   gehe zu Zustand 50 über
-    string  gehe zu Zustand 51 über
-    number  gehe zu Zustand 52 über
-    anyarr  gehe zu Zustand 71 über
-    anyp    gehe zu Zustand 67 über
-
-
-Zustand 69
-
-   33 array: "{" arrayvaluelist "}" .
-
-    $default  reduziere mit Regel 33 (array)
-
-
-Zustand 70
-
-   37 arrayvaluelist: arrayvaluelist "," . arrayvalue
-
-    "delete"   schiebe und gehe zu Zustand 37 über
-    "class"    schiebe und gehe zu Zustand 38 über
-    "{"        schiebe und gehe zu Zustand 59 über
-    "["        schiebe und gehe zu Zustand 41 über
-    "]"        schiebe und gehe zu Zustand 42 über
-    ":"        schiebe und gehe zu Zustand 43 über
-    "="        schiebe und gehe zu Zustand 45 über
-    IDENT      schiebe und gehe zu Zustand 11 über
-    NUMBER     schiebe und gehe zu Zustand 46 über
-    HEXNUMBER  schiebe und gehe zu Zustand 47 über
-    STRING     schiebe und gehe zu Zustand 48 über
-    ANY        schiebe und gehe zu Zustand 49 über
-
-    ident       gehe zu Zustand 50 über
-    string      gehe zu Zustand 51 über
-    number      gehe zu Zustand 52 über
-    array       gehe zu Zustand 63 über
-    arrayvalue  gehe zu Zustand 72 über
-    anyarr      gehe zu Zustand 66 über
-    anyp        gehe zu Zustand 67 über
-    anyarray    gehe zu Zustand 68 über
-
-
-Zustand 71
-
-   54 anyarray: anyarray anyarr .
-
-    $default  reduziere mit Regel 54 (anyarray)
-
-
-Zustand 72
-
-   37 arrayvaluelist: arrayvaluelist "," arrayvalue .
-
-    $default  reduziere mit Regel 37 (arrayvaluelist)
+    $default  reduce using rule 50 (arrayvaluelist)

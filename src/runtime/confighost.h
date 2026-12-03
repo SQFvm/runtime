@@ -332,6 +332,13 @@ namespace sqf::runtime
             }
             return { m_confighost, config::invalid_id };
         }
+        void clear_inherited_parent() const
+        {
+            if (!empty())
+            {
+                m_confighost.m_containers.at(m_index).id_parent_inherited = config::invalid_id;
+            }
+        }
         void delete_inherited_or_replace(std::string_view target) const
         {
             std::string s_target = { target.data(), target.length() };

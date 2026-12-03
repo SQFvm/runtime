@@ -933,6 +933,44 @@ namespace
         right.data<d_array>()->reverse();
         return {};
     }
+    value foreachreversed_code_array(runtime& runtime, value::cref left, value::cref right)
+    {
+        class behavior_foreachreversed_exit : public frame::behavior
+        {
+        private:
+            std::shared_ptr<d_array> m_array;
+            size_t m_index;
+        public:
+            behavior_foreachreversed_exit(std::shared_ptr<d_array> arr) : m_array(arr), m_index(arr->size() - 1) {}
+            virtual result enact(sqf::runtime::runtime& runtime, sqf::runtime::frame& frame) override
+            {
+                if (m_index == 0 || m_array->empty()) return result::ok;
+                --m_index;
+                if (m_index >= m_array->size()) m_index = m_array->size() - 1;
+                runtime.context_active().clear_values();
+                frame.clear_value_scope();
+                frame["_forEachIndex"] = m_index;
+                frame["_x"] = m_array->at(m_index);
+                return result::seek_start;
+            }
+        };
+        auto arr = right.data<d_array>();
+        if (!arr->empty())
+        {
+            const auto index = arr->size() - 1;
+            frame f(runtime.default_value_scope(), left.data<d_code, instruction_set>(), std::make_shared<behavior_foreachreversed_exit>(arr));
+            f["_forEachIndex"] = index;
+            f["_x"] = arr->at(index);
+            runtime.context_active().push_frame(f);
+        }
+        return {};
+    }
+    value reverse_string(runtime& runtime, value::cref right)
+    {
+        auto string = right.data<d_string, std::string>();
+        std::reverse(string.begin(), string.end());
+        return string;
+    }
     value private_string(runtime& runtime, value::cref right)
     {
         runtime.context_active().current_frame().at(right.data<d_string, std::string>());
@@ -1256,6 +1294,20 @@ namespace
         arr.insert(arr.end(), r->begin(), r->end());
         return arr;
     }
+    void flatten_into(const std::shared_ptr<d_array>& source, std::vector<value>& result)
+    {
+        for (const auto& item : *source)
+        {
+            if (item.is<t_array>()) flatten_into(item.data<d_array>(), result);
+            else result.push_back(item);
+        }
+    }
+    value flatten_array(runtime& runtime, value::cref right)
+    {
+        std::vector<value> result;
+        flatten_into(right.data<d_array>(), result);
+        return result;
+    }
 
 
     value minus_array_array(runtime& runtime, value::cref left, value::cref right)
@@ -1330,6 +1382,23 @@ namespace
             return static_cast<int>(std::distance(l->begin(), found));
 
         return -1;
+    }
+    value findany_array_array(runtime& runtime, value::cref left, value::cref right)
+    {
+        auto haystack = left.data<d_array>();
+        auto needles = right.data<d_array>();
+        for (size_t i = 0; i < haystack->size(); ++i)
+            if (std::find(needles->begin(), needles->end(), haystack->at(i)) != needles->end())
+                return static_cast<int>(i);
+        return -1;
+    }
+    value isequalref_any_any(runtime& runtime, value::cref left, value::cref right)
+    {
+        return left.data() == right.data();
+    }
+    value isnotequalref_any_any(runtime& runtime, value::cref left, value::cref right)
+    {
+        return left.data() != right.data();
     }
     value selectmax_array(runtime& runtime, value::cref right)
     {
@@ -2132,6 +2201,7 @@ void sqf::operators::ops_generic(sqf::runtime::runtime& runtime)
     using namespace sqf::runtime::sqfop;
 
     runtime.register_sqfop(nular("time", "Returns time elapsed since virtualmachine start.", time_));
+    runtime.register_sqfop(nular("uiTime", "Returns real time elapsed since virtualmachine start.", time_));
     runtime.register_sqfop(nular("nil", "Nil value. This value can be used to undefine existing variables.", nil_));
     runtime.register_sqfop(unary("call", t_code(), "Executes given set of compiled instructions.", call_code));
     runtime.register_sqfop(binary(4, "call", t_any(), t_code(), "Executes given set of compiled instructions with an option to pass arguments to the executed Code.", call_any_code));
@@ -2156,6 +2226,7 @@ void sqf::operators::ops_generic(sqf::runtime::runtime& runtime)
     runtime.register_sqfop(binary(4, "step", t_for(), t_scalar(), "Sets the step size (default: 1) in a FOR type construct.", step_for_scalar));
     runtime.register_sqfop(binary(4, "do", t_for(), t_code(), "Executes provided code as long as the var is smaller then the end index.", do_for_code));
     runtime.register_sqfop(binary(4, "forEach", t_code(), t_array(), "Executes the given command(s) on every item of an array. The array items are represented by the magic variable _x. The array indices are represented by _forEachIndex.", foreach_code_array));
+    runtime.register_sqfop(binary(4, "forEachReversed", t_code(), t_array(), "Executes the given code on every array item from last to first.", foreachreversed_code_array));
 
     runtime.register_sqfop(binary(4, "select", t_array(), t_scalar(), "Selects the element at provided index from array. If the index provided equals the array length, nil will be returned.", select_array_scalar));
     runtime.register_sqfop(binary(9, "#", t_array(), t_scalar(), "Selects the element at provided index from array. If the index provided equals the array length, nil will be returned.", select_array_scalar));
@@ -2172,6 +2243,7 @@ void sqf::operators::ops_generic(sqf::runtime::runtime& runtime)
     runtime.register_sqfop(binary(4, "findIf", t_array(), t_code(), "Searches for an element within array for which the code evaluates to true. Returns the 0 based index on success or -1 if not found. Code on the right side of the command is evaluated for each element of the array, processed element can be referenced in code as _x.", findif_array_code));
     runtime.register_sqfop(binary(4, "sort", t_array(), t_boolean(), "Attempts to sort given array either in ascending (true) or descending (false) order.", sort_array_boolean));
     runtime.register_sqfop(unary("reverse", t_array(), "Reverses given array by reference. Modifies the original array.", reverse_array));
+    runtime.register_sqfop(unary("reverse", t_string(), "Returns the given string with its characters in reverse order.", reverse_string));
     runtime.register_sqfop(unary("private", t_string(), "Sets a variable to the innermost scope.", private_string));
     runtime.register_sqfop(unary("private", t_array(), "Sets a bunch of variables to the innermost scope.", private_array));
     runtime.register_sqfop(unary("isNil", t_string(), "Tests whether the variable defined by the string argument is undefined.", isnil_string));
@@ -2198,12 +2270,14 @@ void sqf::operators::ops_generic(sqf::runtime::runtime& runtime)
 
     runtime.register_sqfop(binary(4, "set", t_array(), t_array(), "Changes the element at the given (zero-based) index of the array. If the array size is smaller then the index provided, it is resized to allow for the index to be set.", set_array_array));
     runtime.register_sqfop(unary("+", t_array(), "Returns a copy of an array.", plus_array));
+    runtime.register_sqfop(unary("flatten", t_array(), "Recursively flattens a nested array.", flatten_array));
     runtime.register_sqfop(binary(6, "+", t_array(), t_array(), "Concatenates two arrays.", plus_array_array));
     runtime.register_sqfop(binary(6, "-", t_array(), t_array(), "Creates a new array with elements from the first parameter, that don't occur in the second one.", minus_array_array));
     runtime.register_sqfop(binary(4, "append", t_array(), t_array(), "Appends the second array's element to the first array.", append_array_array));
     runtime.register_sqfop(binary(4, "arrayIntersect", t_array(), t_array(), "Creates a new array that contains unique elements that occur in the first and the second array.", arrayintersect_array_array));
     runtime.register_sqfop(binary(4, "deleteAt", t_array(), t_scalar(), "Deletes the item at a given array position.", deleteat_array_scalar));
     runtime.register_sqfop(binary(4, "find", t_array(), t_any(), "Returns the index of an element in the array, or -1.", find_array_any));
+    runtime.register_sqfop(binary(4, "findAny", t_array(), t_array(), "Returns the first index in the array containing an element from the supplied array, or -1.", findany_array_array));
 
     runtime.register_sqfop(unary("selectMax", t_array(), "Returns the array element with maximum numerical value. Therefore it is expected that supplied array consists of Numbers only. Booleans however are also supported and will be evaluated as Numbers: true - 1, false - 0. nil value treated as 0. Other non Number elements (not recommended) will be evaluated as 0 and Bad conversion: scalar message will be logged.", selectmax_array));
     runtime.register_sqfop(unary("selectMin", t_array(), "Returns the array element with minimum numerical value. Therefore it is expected that supplied array consists of Numbers only. Booleans however are also supported and will be evaluated as Numbers: true - 1, false - 0. nil value treated as 0. Other non Number elements (not recommended) will be evaluated as 0 and Bad conversion: scalar message will be logged.", selectmin_array));
@@ -2228,6 +2302,8 @@ void sqf::operators::ops_generic(sqf::runtime::runtime& runtime)
     runtime.register_sqfop(binary(4, "breakOut", t_any(), t_string(), "Breaks the code execution out of the scope with the name as provided and previously set using `scopeName`.", breakout_any_string));
     runtime.register_sqfop(binary(4, "in", t_any(), t_array(), "Checks whether value is in array. String values will be compared casesensitive.", in_any_array));
     runtime.register_sqfop(binary(4, "in", t_string(), t_string(), "Checks whether string is in string. Values will be compared casesensitive.", in_string_string));
+    runtime.register_sqfop(binary(4, "isEqualRef", t_any(), t_any(), "Checks whether two values refer to the same backing data.", isequalref_any_any));
+    runtime.register_sqfop(binary(4, "isNotEqualRef", t_any(), t_any(), "Checks whether two values do not refer to the same backing data.", isnotequalref_any_any));
     runtime.register_sqfop(unary("throw", t_any(), "Throws an exception. The exception is processed by first catch block. This command will terminate further execution of the code.", throw_any));
     runtime.register_sqfop(binary(4, "throw", t_if(), t_any(), "Throws an exception. The exception is processed by first catch block. This command will terminate further execution of the code.", throw_if_any));
     runtime.register_sqfop(unary("try", t_code(), "Defines a try-catch structure. This sets up an exception handling block.", try_code));

@@ -4,7 +4,7 @@ branches:
   - master
 clone_folder: c:\projects\vm
 image:
-- Visual Studio 2017
+- Visual Studio 2026
 configuration:
 - Release
 platform:
@@ -16,17 +16,13 @@ matrix:
 
 # skip unsupported combinations
 init:
-- set arch=
-- if "%PLATFORM%"=="x64" ( set arch= Win64)
-- echo %arch%
-- echo %APPVEYOR_BUILD_WORKER_IMAGE%
-- if "%APPVEYOR_BUILD_WORKER_IMAGE%"=="Visual Studio 2017" ( set generator="Visual Studio 15 2017%arch%" )
-- echo %generator%
+- set cmake_arch=%PLATFORM%
+- if "%PLATFORM%"=="x86" ( set cmake_arch=Win32 )
 
 before_build:
 - cmd: |-
     cmake --version
-    cmake -G %generator% -S . -B build
+    cmake -G "Visual Studio 18 2026" -A %cmake_arch% -S . -B build
 install:
 - git submodule update --init --recursive
 build:

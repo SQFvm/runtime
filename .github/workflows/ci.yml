@@ -7,6 +7,20 @@ on:
   workflow_dispatch:
 
 jobs:
+  parser-regeneration:
+    name: Generated parsers are current
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Regenerate with pinned Bison
+        run: |
+          docker build --tag sqfvm-bison:3.8.2 --file tools/bison/Containerfile tools/bison
+          docker run --rm --volume "$PWD:/workspace" sqfvm-bison:3.8.2
+
+      - name: Verify clean generated output
+        run: git diff --exit-code -- src/parser/assembly src/parser/config src/parser/sqf src/sqc
+
   linux:
     name: Linux x64 (${{ matrix.compiler.name }})
     runs-on: ubuntu-latest
@@ -17,7 +31,7 @@ jobs:
           - { name: GCC,   cc: gcc,   cxx: g++,     artifact: sqfvm_linux_x64_gcc, cxxflags: "-Wno-changes-meaning" }
           - { name: Clang, cc: clang, cxx: clang++,  artifact: sqfvm_linux_x64_clang, cxxflags: "" }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Build
         run: |
@@ -29,7 +43,7 @@ jobs:
           CXXFLAGS: ${{ matrix.compiler.cxxflags }}
 
       - name: Upload binaries
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.compiler.artifact }}
           path: build/sqfvm*
@@ -45,7 +59,7 @@ jobs:
     name: macOS
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Build
         run: |
@@ -53,7 +67,7 @@ jobs:
           cmake --build build --parallel $(sysctl -n hw.ncpu)
 
       - name: Upload binaries
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: sqfvm_macos
           path: build/sqfvm*
@@ -75,7 +89,7 @@ jobs:
           - { arch: Win32, cmake_arch: Win32, artifact: sqfvm_windows_win32 }
           - { arch: x64,   cmake_arch: x64,   artifact: sqfvm_windows_x64 }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Build
         run: |
@@ -83,7 +97,7 @@ jobs:
           cmake --build build --config Release --parallel $env:NUMBER_OF_PROCESSORS
 
       - name: Upload binaries
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact }}
           path: build/Release/*.exe
@@ -103,15 +117,15 @@ jobs:
   release:
     name: Publish Release
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-    needs: [linux, macos, windows]
+    needs: [parser-regeneration, linux, macos, windows]
     runs-on: ubuntu-latest
     permissions:
       contents: write          # required to create releases & tags
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Download all artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: artifacts/
 
@@ -131,7 +145,7 @@ jobs:
           echo "Generated tag: $TAG"
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.tag.outputs.tag }}
           name: Build ${{ steps.tag.outputs.tag }}

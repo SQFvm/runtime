@@ -3,9 +3,18 @@
 #include "../../runtime/runtime.h"
 #include "../../runtime/fileio.h"
 #include "../../runtime/value.h"
+#include "../../runtime/d_scalar.h"
+#include "../../runtime/d_string.h"
 
 #include <algorithm>
+#include <array>
 #include <cctype>
+#include <cstdlib>
+#include <ctime>
+#include <filesystem>
+#include <iomanip>
+#include <limits>
+#include <random>
 #include <sstream>
 #include <utility>
 #include <vector>
@@ -21,6 +30,154 @@
 namespace err = logmessage::preprocessor;
 using namespace std::string_literals;
 using namespace sqf::runtime::util;
+
+namespace
+{
+    class conditional_expression
+    {
+        struct value
+        {
+            std::string text;
+            double number{};
+            bool numeric{};
+            bool quoted{};
+
+            bool truthy() const { return numeric ? number != 0.0 : quoted && !text.empty(); }
+        };
+
+        std::string_view m_source;
+        size_t m_position{};
+        bool m_valid{ true };
+
+        void skip_space()
+        {
+            while (m_position < m_source.size() && std::isspace(static_cast<unsigned char>(m_source[m_position]))) { ++m_position; }
+        }
+
+        bool consume(std::string_view token)
+        {
+            skip_space();
+            if (m_source.substr(m_position, token.size()) != token) { return false; }
+            m_position += token.size();
+            return true;
+        }
+
+        value parse_primary()
+        {
+            skip_space();
+            if (consume("("))
+            {
+                const bool result = parse_or();
+                if (!consume(")")) { m_valid = false; }
+                return { result ? "1" : "0", result ? 1.0 : 0.0, true, false };
+            }
+            if (m_position >= m_source.size())
+            {
+                m_valid = false;
+                return {};
+            }
+
+            const size_t start = m_position;
+            bool quoted = false;
+            if (m_source[m_position] == '"' || m_source[m_position] == '\'')
+            {
+                quoted = true;
+                const char quote = m_source[m_position++];
+                while (m_position < m_source.size() && m_source[m_position] != quote) { ++m_position; }
+                if (m_position == m_source.size())
+                {
+                    m_valid = false;
+                    return {};
+                }
+                ++m_position;
+            }
+            else
+            {
+                while (m_position < m_source.size())
+                {
+                    const char current = m_source[m_position];
+                    if (std::isspace(static_cast<unsigned char>(current)) || current == '(' || current == ')' ||
+                        current == '!' || current == '<' || current == '>' || current == '=' || current == '&' || current == '|') { break; }
+                    ++m_position;
+                }
+            }
+            if (start == m_position)
+            {
+                m_valid = false;
+                return {};
+            }
+
+            std::string text(m_source.substr(start, m_position - start));
+            if (quoted) { text = text.substr(1, text.size() - 2); }
+            char* end = nullptr;
+            const double number = std::strtod(text.c_str(), &end);
+            const bool numeric = !text.empty() && end == text.c_str() + text.size();
+            return { std::move(text), number, numeric, quoted };
+        }
+
+        value parse_unary()
+        {
+            if (consume("!"))
+            {
+                const bool result = !parse_unary().truthy();
+                return { result ? "1" : "0", result ? 1.0 : 0.0, true, false };
+            }
+            return parse_primary();
+        }
+
+        bool parse_comparison()
+        {
+            const value left = parse_unary();
+            static const std::array<std::string_view, 6> operators{ "<=", ">=", "==", "!=", "<", ">" };
+            std::string_view selected;
+            for (const auto candidate : operators)
+            {
+                if (consume(candidate)) { selected = candidate; break; }
+            }
+            if (selected.empty()) { return left.truthy(); }
+
+            const value right = parse_unary();
+            if (selected == "==") return left.numeric && right.numeric ? left.number == right.number : left.text == right.text;
+            if (selected == "!=") return left.numeric && right.numeric ? left.number != right.number : left.text != right.text;
+            if (selected == "<") return left.numeric && right.numeric ? left.number < right.number : left.text < right.text;
+            if (selected == ">") return left.numeric && right.numeric ? left.number > right.number : left.text > right.text;
+            if (selected == "<=") return left.numeric && right.numeric ? left.number <= right.number : left.text <= right.text;
+            return left.numeric && right.numeric ? left.number >= right.number : left.text >= right.text;
+        }
+
+        bool parse_and()
+        {
+            bool result = parse_comparison();
+            while (consume("&&"))
+            {
+                const bool right = parse_comparison();
+                result = result && right;
+            }
+            return result;
+        }
+
+        bool parse_or()
+        {
+            bool result = parse_and();
+            while (consume("||"))
+            {
+                const bool right = parse_and();
+                result = result || right;
+            }
+            return result;
+        }
+
+    public:
+        explicit conditional_expression(std::string_view source) : m_source(source) {}
+
+        bool evaluate()
+        {
+            const bool result = parse_or();
+            skip_space();
+            return m_valid && m_position == m_source.size() && result;
+        }
+    };
+}
 
 void sqf::parser::preprocessor::impl_default::instance::replace_stringify(
     ::sqf::runtime::runtime& runtime,
@@ -671,6 +828,121 @@ std::string sqf::parser::preprocessor::impl_default::instance::handle_macro(::sq
             }
         }
     }
+    if (m.is_variadic())
+    {
+        const auto variadic_index = m.args().size() - 1;
+        if (params.size() == variadic_index) { params.emplace_back(); }
+        std::vector<std::string> variadic_values(params.begin() + std::min(variadic_index, params.size()), params.end());
+        if (variadic_values.size() == 1 && variadic_values.front().empty()) { variadic_values.clear(); }
+
+        std::string variadic;
+        for (size_t i = variadic_index; i < params.size(); ++i)
+        {
+            if (!variadic.empty()) { variadic.push_back(','); }
+            variadic.append(params[i]);
+        }
+        params.resize(m.args().size());
+        params[variadic_index] = std::move(variadic);
+
+        std::unordered_map<std::string, std::string> named_params;
+        for (size_t i = 0; i < m.args().size(); ++i) { named_params[m.args()[i]] = params[i]; }
+        std::string body(m.content());
+        auto expand_calls = [&body](const std::string& keyword, const std::function<std::string(std::string)>& callback)
+        {
+            size_t search_from = 0;
+            while ((search_from = body.find(keyword + "(", search_from)) != std::string::npos)
+            {
+                const size_t argument_start = search_from + keyword.size() + 1;
+                size_t cursor = argument_start;
+                size_t depth = 1;
+                char quote = '\0';
+                for (; cursor < body.size() && depth != 0; ++cursor)
+                {
+                    const char current = body[cursor];
+                    if (quote != '\0')
+                    {
+                        if (current == quote && (cursor + 1 >= body.size() || body[cursor + 1] != quote)) { quote = '\0'; }
+                        else if (current == quote) { ++cursor; }
+                    }
+                    else if (current == '"' || current == '\'') { quote = current; }
+                    else if (current == '(') { ++depth; }
+                    else if (current == ')') { --depth; }
+                }
+                if (depth != 0) { break; }
+                const size_t argument_end = cursor - 1;
+                const auto replacement = callback(body.substr(argument_start, argument_end - argument_start));
+                body.replace(search_from, cursor - search_from, replacement);
+                search_from += replacement.size();
+            }
+        };
+
+        expand_calls("__VA_OPT__", [&variadic_values](std::string payload) { return variadic_values.empty() ? std::string() : payload; });
+        expand_calls("__VA_OPT_INV__", [&variadic_values](std::string payload) { return variadic_values.empty() ? payload : std::string(); });
+        expand_calls("__VA_SELECT__", [&variadic_values, &named_params](std::string payload)
+        {
+            payload = std::string(trim(payload));
+            auto named = named_params.find(payload);
+            if (named != named_params.end()) { payload = named->second; }
+            try
+            {
+                const auto index = static_cast<size_t>(std::stoul(payload));
+                return index < variadic_values.size() ? variadic_values[index] : std::string();
+            }
+            catch (const std::exception&) { return std::string(); }
+        });
+        expand_calls("__VA_APPLY__", [this, &runtime, &original_fileinfo, &variadic_values](std::string payload)
+        {
+            size_t comma = std::string::npos;
+            size_t depth = 0;
+            char quote = '\0';
+            for (size_t i = 0; i < payload.size(); ++i)
+            {
+                const char current = payload[i];
+                if (quote != '\0')
+                {
+                    if (current == quote) { quote = '\0'; }
+                }
+                else if (current == '"' || current == '\'') { quote = current; }
+                else if (current == '(' || current == '[' || current == '{') { ++depth; }
+                else if (current == ')' || current == ']' || current == '}') { if (depth > 0) { --depth; } }
+                else if (current == ',' && depth == 0) { comma = i; break; }
+            }
+            const auto function_name = std::string(trim(payload.substr(0, comma)));
+            std::string separator = ",";
+            if (comma != std::string::npos)
+            {
+                const auto separator_source = std::string(trim(payload.substr(comma + 1)));
+                auto separator_macro = m_macros.find(separator_source);
+                std::vector<std::string> no_arguments;
+                separator = separator_macro == m_macros.end() ? separator_source : replace(runtime, original_fileinfo, separator_macro->second, no_arguments);
+            }
+            auto function = m_macros.find(function_name);
+            if (function == m_macros.end()) { return std::string(); }
+            std::string result;
+            for (size_t i = 0; i < variadic_values.size(); ++i)
+            {
+                if (i != 0) { result.append(separator); }
+                std::vector<std::string> arguments;
+                if (function->second.args().size() == 1) { arguments.push_back(variadic_values[i]); }
+                else if (function->second.args().size() == 2 && function->second.args()[1] == "__VA_INDEX__")
+                {
+                    arguments.push_back(variadic_values[i]);
+                    arguments.push_back(std::to_string(i));
+                }
+                result.append(replace(runtime, original_fileinfo, function->second, arguments));
+            }
+            return result;
+        });
+
+        ::sqf::runtime::parser::macro expanded_macro(m.diag_info(), std::string(m.name()), m.args(), m.is_callable(), std::move(body), {});
+#ifdef DF__SQF_PREPROC__TRACE_MACRO_RESOLVE
+        std::cout << "\x1B[33m[PREPROCESSOR-RS]\033[0m" <<
+            "        " <<
+            "        " <<
+            "    " << "\x1B[36mhandle_macro(...)\033[0m starting variadic replace." << std::endl;
+#endif
+        return replace(runtime, original_fileinfo, expanded_macro, params);
+    }
 #ifdef DF__SQF_PREPROC__TRACE_MACRO_RESOLVE
     std::cout << "\x1B[33m[PREPROCESSOR-RS]\033[0m" <<
         "        " <<
@@ -683,24 +955,34 @@ std::string sqf::parser::preprocessor::impl_default::instance::handle_macro(::sq
 std::string sqf::parser::preprocessor::impl_default::instance::parse_ppinstruction(::sqf::runtime::runtime& runtime, preprocessorfileinfo& fileinfo)
 {
     auto inst = fileinfo.get_word();
+    std::transform(inst.begin(), inst.end(), inst.begin(), [](unsigned char character)
+    {
+        return static_cast<char>(std::tolower(character));
+    });
     std::string line{ trim(fileinfo.get_line(true)) };
-    std::transform(inst.begin(), inst.end(), inst.begin(), [](char& c) { return (char)std::toupper((int)c); });
-    if (inst == "INCLUDE")
+    if (inst == "include")
     { // #include "file/path"
         // Trim
         if (!(current_file_scope().conditions.empty() || current_file_scope().conditions.back().allow_write))
         {
             return "\n";
         }
-        line.erase(line.begin(), std::find_if(line.begin(), line.end(), [](char c) -> bool {
-            return c != '"';
-        }));
-        auto endIter = std::find_if(line.begin(), line.end(), [](char c) -> bool {
-            return c == '"';
-        });
-        if (std::distance(endIter, line.end()) > 1)
-            log(err::UnexpectedDataAfterInclude(fileinfo.to_diag_info()));
-        line.erase(endIter, line.end());
+        if (line.size() < 2 || (line.front() != '"' && line.front() != '<'))
+        {
+            m_errflag = true;
+            log(err::IncludeFailed(fileinfo.to_diag_info(), line, "Expected a quoted or angle-bracket include path."));
+            return "";
+        }
+        const char closing = line.front() == '"' ? '"' : '>';
+        const auto closing_index = line.find(closing, 1);
+        if (closing_index == std::string::npos)
+        {
+            m_errflag = true;
+            log(err::IncludeFailed(fileinfo.to_diag_info(), line, "Unterminated include path."));
+            return "";
+        }
+        if (!trim(line.substr(closing_index + 1)).empty()) { log(err::UnexpectedDataAfterInclude(fileinfo.to_diag_info())); }
+        line = line.substr(1, closing_index - 1);
         try
         {
             auto include_path_info = runtime.fileio().get_info(line, fileinfo);
@@ -748,7 +1030,7 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_ppinstructi
             return "";
         }
     }
-    else if (inst == "DEFINE")
+    else if (inst == "define")
     { // #define TEST(A, B, C) A #B##C
         if (!(current_file_scope().conditions.empty() || current_file_scope().conditions.back().allow_write))
         {
@@ -811,6 +1093,7 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_ppinstructi
                 auto argumentsString = line.substr(bracketsIndex + 1, bracketsEndIndex);
                 std::string content;
                 std::vector<std::string> args;
+                std::string variadic_arg;
 
                 if (bracketsIndex + 1 != bracketsEndIndex)
                 { // Non-Empty args list
@@ -828,6 +1111,16 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_ppinstructi
                         std::string arg{ trim(line.substr(arg_start_index, arg_index - arg_start_index)) };
                         if (!arg.empty())
                         {
+                            if (arg == "...")
+                            {
+                                arg = "__VA_ARGS__";
+                                variadic_arg = arg;
+                            }
+                            else if (arg.size() > 3 && arg.compare(arg.size() - 3, 3, "...") == 0)
+                            {
+                                arg.erase(arg.size() - 3);
+                                variadic_arg = arg;
+                            }
                             args.emplace_back(std::move(arg));
                             arg_start_index = arg_index + 1;
                         }
@@ -841,7 +1134,7 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_ppinstructi
                     content = (trim(line.substr(line[bracketsEndIndex + 1] == ' ' ? bracketsEndIndex + 2 : bracketsEndIndex + 1)));
                 }
 
-                m_macros[name_tmp] = { fileinfo, name_tmp, args, content };
+                m_macros[name_tmp] = { fileinfo, name_tmp, args, content, variadic_arg };
 #ifdef DF__SQF_PREPROC__TRACE_MACRO_PARSE
                 std::cout << "\x1B[33m[PP-DEFINE-PARSE]\033[0m" <<
                     "        " <<
@@ -852,7 +1145,7 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_ppinstructi
         }
         return "\n";
     }
-    else if (inst == "UNDEF")
+    else if (inst == "undef")
     { // #undef TEST
         if (!(current_file_scope().conditions.empty() || current_file_scope().conditions.back().allow_write))
         {
@@ -870,7 +1163,70 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_ppinstructi
         }
         return "\n";
     }
-    else if (inst == "IFDEF")
+    else if (inst == "if")
+    {
+        if (!current_file_scope().conditions.empty())
+        {
+            log(err::UnexpectedIfdef(fileinfo.to_diag_info()));
+        }
+        auto resolve = [this, &runtime, &fileinfo](std::string operand)
+        {
+            operand = std::string(trim(operand));
+            preprocessorfileinfo expression_info(fileinfo.to_diag_info());
+            expression_info.content = operand;
+            std::unordered_map<std::string, std::string> no_parameters;
+            return std::string(trim(handle_arg(runtime, expression_info, fileinfo, expression_info.content.size(), no_parameters)));
+        };
+        auto replace_defined = [this](std::string expression) -> std::optional<std::string>
+        {
+            std::string result;
+            for (size_t position = 0; position < expression.size();)
+            {
+                const auto identifier = [](char value)
+                {
+                    return std::isalnum(static_cast<unsigned char>(value)) || value == '_';
+                };
+                if (expression.compare(position, 7, "defined") != 0 ||
+                    (position > 0 && identifier(expression[position - 1])) ||
+                    (position + 7 < expression.size() && identifier(expression[position + 7])))
+                {
+                    result.push_back(expression[position++]);
+                    continue;
+                }
+
+                size_t cursor = position + 7;
+                while (cursor < expression.size() && std::isspace(static_cast<unsigned char>(expression[cursor]))) { ++cursor; }
+                const bool parenthesized = cursor < expression.size() && expression[cursor] == '(';
+                if (parenthesized)
+                {
+                    ++cursor;
+                    while (cursor < expression.size() && std::isspace(static_cast<unsigned char>(expression[cursor]))) { ++cursor; }
+                }
+                const size_t name_start = cursor;
+                while (cursor < expression.size() && identifier(expression[cursor])) { ++cursor; }
+                if (name_start == cursor) { return std::nullopt; }
+                const std::string name = expression.substr(name_start, cursor - name_start);
+                while (cursor < expression.size() && std::isspace(static_cast<unsigned char>(expression[cursor]))) { ++cursor; }
+                if (parenthesized)
+                {
+                    if (cursor >= expression.size() || expression[cursor] != ')') { return std::nullopt; }
+                    ++cursor;
+                }
+                while (cursor < expression.size() && std::isspace(static_cast<unsigned char>(expression[cursor]))) { ++cursor; }
+                if (cursor < expression.size() && expression[cursor] != '!' && expression[cursor] != '<' &&
+                    expression[cursor] != '>' && expression[cursor] != '=' && expression[cursor] != '&' &&
+                    expression[cursor] != '|' && expression[cursor] != ')') { return std::nullopt; }
+                result.append(m_macros.find(name) == m_macros.end() ? "0" : "1");
+                position = cursor;
+            }
+            return result;
+        };
+        const auto with_defined = replace_defined(line);
+        const bool condition = with_defined && conditional_expression(resolve(*with_defined)).evaluate();
+        current_file_scope().conditions.push_back({ condition, fileinfo, fileinfo });
+        return "\n";
+    }
+    else if (inst == "ifdef")
     { // #ifdef TEST
         if (!current_file_scope().conditions.empty())
         {
@@ -880,7 +1236,7 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_ppinstructi
         current_file_scope().conditions.push_back({ res != m_macros.end(), fileinfo, fileinfo });
         return "\n";
     }
-    else if (inst == "IFNDEF")
+    else if (inst == "ifndef")
     { // #ifndef TEST
         if (!current_file_scope().conditions.empty())
         {
@@ -890,7 +1246,7 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_ppinstructi
         current_file_scope().conditions.push_back({ res == m_macros.end(), fileinfo, fileinfo });
         return "\n";
     }
-    else if (inst == "ELSE")
+    else if (inst == "else")
     { // #else
         if (current_file_scope().conditions.empty())
         {
@@ -901,7 +1257,7 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_ppinstructi
         current_file_scope().conditions.back().allow_write = !current_file_scope().conditions.back().allow_write;
         return "\n";
     }
-    else if (inst == "ENDIF")
+    else if (inst == "endif")
     { // #endif
         if (current_file_scope().conditions.empty())
         {
@@ -912,7 +1268,7 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_ppinstructi
         current_file_scope().conditions.pop_back();
         return "\n";
     }
-    else if (inst == "PRAGMA")
+    else if (inst == "pragma")
     { // #endif
         if (!(current_file_scope().conditions.empty() || current_file_scope().conditions.back().allow_write))
         {
@@ -988,14 +1344,14 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_file(::sqf:
     std::unordered_map<std::string, std::string> empty_parammap;
     sstream << "#line 0 \"" << fileinfo.pathinf.physical << "\"\n";
     bool was_new_line = true;
-    bool is_in_string = false;
+    char string_quote = '\0';
     while ((c = fileinfo.next()) != '\0')
     {
-        if (is_in_string)
+        if (string_quote != '\0')
         {
-            if (c == '"')
+            if (c == string_quote && fileinfo.peek() != string_quote)
             {
-                is_in_string = false;
+                string_quote = '\0';
             }
             if (current_file_scope().conditions.empty() || current_file_scope().conditions.back().allow_write)
                 sstream << c;
@@ -1004,8 +1360,9 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_file(::sqf:
         switch (c)
         {
             case '"':
+            case '\'':
             {
-                is_in_string = true;
+                string_quote = c;
                 auto word = wordstream.str();
                 wordstream.str("");
                 if (current_file_scope().conditions.empty() || current_file_scope().conditions.back().allow_write)
@@ -1088,6 +1445,13 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_file(::sqf:
         }
     }
 
+    if (fileinfo.malformed())
+    {
+        m_errflag = true;
+        pop_path(fileinfo);
+        return "";
+    }
+
     auto word = wordstream.str();
     if (!word.empty())
     {
@@ -1129,6 +1493,32 @@ std::string file_macro_callback(
 {
     return "\""s + dinf.path.physical + "\""s;
 }
+std::string file_name_macro_callback(
+    const ::sqf::runtime::parser::macro& m,
+    const ::sqf::runtime::diagnostics::diag_info dinf,
+    const ::sqf::runtime::fileio::pathinfo local,
+    const std::vector<std::string>& params,
+    ::sqf::runtime::runtime& runtime)
+{
+    const auto path = std::filesystem::path(dinf.path.physical);
+    const auto value = m.name() == "__FILE_SHORT__" ? path.stem().string() : path.filename().string();
+    return "\""s + value + "\""s;
+}
+std::string has_include_macro_callback(
+    const ::sqf::runtime::parser::macro& m,
+    const ::sqf::runtime::diagnostics::diag_info dinf,
+    const ::sqf::runtime::fileio::pathinfo local,
+    const std::vector<std::string>& params,
+    ::sqf::runtime::runtime& runtime)
+{
+    if (params.empty()) { return "0"; }
+    auto path = std::string(trim(params.front()));
+    if (path.size() >= 2 && ((path.front() == '"' && path.back() == '"') || (path.front() == '<' && path.back() == '>')))
+    {
+        path = path.substr(1, path.size() - 2);
+    }
+    return runtime.fileio().get_info(path, local).has_value() ? "1" : "0";
+}
 std::string eval_macro_callback(
     const ::sqf::runtime::parser::macro& m,
     const ::sqf::runtime::diagnostics::diag_info dinf,
@@ -1144,8 +1534,22 @@ std::string eval_macro_callback(
     // Cannot wait for stop here as either we are most of the time already 
     // running inside the VM and thus cannot give way for the evaluate_expression method.
     // ToDo: Fix "edge case" where the user uses a running VM to preprocess a file that contains __EVAL to not break the SQF-VM execution.
+    const auto previous_scope = runtime.default_value_scope_key();
+    runtime.default_value_scope("parsingNamespace");
     auto res = runtime.evaluate_expression(params[0], success, false);
-    return success ? res.data()->to_string_sqf() : "";
+    runtime.default_value_scope(previous_scope);
+    if (!success || (!res.is<sqf::runtime::t_scalar>() && !res.is<sqf::runtime::t_string>())) { return ""; }
+    return res.data()->to_string_sqf();
+}
+std::string exec_macro_callback(
+    const ::sqf::runtime::parser::macro& m,
+    const ::sqf::runtime::diagnostics::diag_info dinf,
+    const ::sqf::runtime::fileio::pathinfo local,
+    const std::vector<std::string>& params,
+    ::sqf::runtime::runtime& runtime)
+{
+    (void)eval_macro_callback(m, dinf, local, params, runtime);
+    return "";
 }
 static int __counter__ = 0;
 std::string counter_macro_callback(
@@ -1166,6 +1570,26 @@ std::string counter_reset_macro_callback(
 {
     __counter__ = 0;
     return "";
+}
+
+static std::tm calendar_time(std::time_t value, bool utc)
+{
+    std::tm result{};
+#ifdef _WIN32
+    if (utc) { gmtime_s(&result, &value); }
+    else { localtime_s(&result, &value); }
+#else
+    if (utc) { gmtime_r(&value, &result); }
+    else { localtime_r(&value, &result); }
+#endif
+    return result;
+}
+
+static std::string format_calendar(const std::tm& value, const char* format)
+{
+    std::ostringstream stream;
+    stream << std::put_time(&value, format);
+    return stream.str();
 }
 
 
@@ -1206,10 +1630,15 @@ sqf::parser::preprocessor::impl_default::impl_default(Logger& logger) : CanLog(l
     m_macros["__COUNTER__"s] = { "__COUNTER__"s, counter_macro_callback };
     m_macros["__COUNTER_RESET__"s] = { "__COUNTER_RESET__"s, counter_reset_macro_callback };
     m_macros["__FILE__"s] = { "__FILE__"s, file_macro_callback };
+    m_macros["__FILE_NAME__"s] = { "__FILE_NAME__"s, file_name_macro_callback };
+    m_macros["__FILE_SHORT__"s] = { "__FILE_SHORT__"s, file_name_macro_callback };
+    m_macros["__has_include"s] = { "__has_include"s, { "PATH"s }, has_include_macro_callback };
     m_macros["__LINE__"s] = { "__LINE__"s, line_macro_callback };
-    m_macros["__EXEC"s] = { "__EXEC"s, { "EXPRESSION"s }, eval_macro_callback };
+    m_macros["__EXEC"s] = { "__EXEC"s, { "EXPRESSION"s }, exec_macro_callback };
     m_macros["__EVAL"s] = { "__EVAL"s, { "EXPRESSION"s }, eval_macro_callback };
     m_macros["_SQFVM"s] = { "_SQFVM"s };
+    m_macros["__ARMA__"s] = { "__ARMA__"s, "1"s };
+    m_macros["__ARMA3__"s] = { "__ARMA3__"s, "1"s };
     m_macros["_SQFVM_RUNTIME_VERSION_MAJOR"s] = { "_SQFVM_RUNTIME_VERSION_MAJOR"s, STR(SQFVM_RUNTIME_VERSION_MAJOR) };
     m_macros["_SQFVM_RUNTIME_VERSION_MINOR"s] = { "_SQFVM_RUNTIME_VERSION_MINOR"s, STR(SQFVM_RUNTIME_VERSION_MINOR) };
     m_macros["_SQFVM_RUNTIME_VERSION_REVISION"s] = { "_SQFVM_RUNTIME_VERSION_REVISION"s, STR(SQFVM_RUNTIME_VERSION_REVISION) };
@@ -1223,11 +1652,54 @@ std::optional<std::string> sqf::parser::preprocessor::impl_default::preprocess(
     std::string_view view,
     ::sqf::runtime::fileio::pathinfo pathinfo,
     std::vector<std::string>* out_included,
-    std::vector<::sqf::runtime::parser::macro>* out_macros)
+    std::vector<::sqf::runtime::parser::macro>* out_macros,
+    ::sqf::runtime::parser::preprocessor_options options)
 {
     preprocessorfileinfo fileinfo(pathinfo);
     fileinfo.content = view;
-    instance i(this, get_logger(), m_macros);
+    auto macros = m_macros;
+    const auto now = options.clock ? options.clock() : std::chrono::system_clock::now();
+    const auto timestamp = std::chrono::system_clock::to_time_t(now);
+    const auto local = calendar_time(timestamp, false);
+    const auto utc = calendar_time(timestamp, true);
+    auto define = [&macros](const std::string& name, std::string value) { macros[name] = { name, std::move(value) }; };
+    define("__DATE_ARR__", std::to_string(local.tm_year + 1900) + "," + std::to_string(local.tm_mon + 1) + "," + std::to_string(local.tm_mday) + "," + std::to_string(local.tm_hour) + "," + std::to_string(local.tm_min) + "," + std::to_string(local.tm_sec));
+    define("__DATE_STR__", "\"" + format_calendar(local, "%Y/%m/%d, %H:%M:%S") + "\"");
+    define("__DATE_STR_ISO8601__", "\"" + format_calendar(utc, "%Y-%m-%dT%H:%M:%SZ") + "\"");
+    define("__TIME__", format_calendar(local, "%H:%M:%S"));
+    define("__TIME_UTC__", format_calendar(utc, "%H:%M:%S"));
+    define("__DAY__", std::to_string(utc.tm_mday));
+    define("__MONTH__", std::to_string(utc.tm_mon + 1));
+    define("__YEAR__", std::to_string(utc.tm_year + 1900));
+    define("__TIMESTAMP_UTC__", std::to_string(static_cast<int64_t>(timestamp)));
+
+    auto random_provider = options.random ? options.random : std::function<uint64_t()>([]()
+    {
+        static thread_local std::mt19937_64 generator(std::random_device{}());
+        return generator();
+    });
+    for (const auto& name : { "__RAND_INT8__", "__RAND_UINT8__", "__RAND_INT16__", "__RAND_UINT16__", "__RAND_INT32__", "__RAND_UINT32__", "__RAND_INT64__", "__RAND_UINT64__" })
+    {
+        macros[name] = ::sqf::runtime::parser::macro(name, [random_provider](
+            const ::sqf::runtime::parser::macro& macro,
+            const ::sqf::runtime::diagnostics::diag_info,
+            const ::sqf::runtime::fileio::pathinfo,
+            const std::vector<std::string>&,
+            ::sqf::runtime::runtime&) -> std::string
+        {
+            const auto value = random_provider();
+            if (macro.name() == "__RAND_INT8__") return std::to_string(static_cast<int8_t>(value));
+            if (macro.name() == "__RAND_UINT8__") return std::to_string(static_cast<uint8_t>(value));
+            if (macro.name() == "__RAND_INT16__") return std::to_string(static_cast<int16_t>(value));
+            if (macro.name() == "__RAND_UINT16__") return std::to_string(static_cast<uint16_t>(value));
+            if (macro.name() == "__RAND_INT32__") return std::to_string(static_cast<int32_t>(value));
+            if (macro.name() == "__RAND_UINT32__") return std::to_string(static_cast<uint32_t>(value));
+            if (macro.name() == "__RAND_INT64__") return std::to_string(static_cast<int64_t>(value));
+            return std::to_string(value);
+        });
+    }
+
+    instance i(this, get_logger(), std::move(macros), options);
     auto res = i.parse_file(runtime, fileinfo);
     if (out_included)
     {

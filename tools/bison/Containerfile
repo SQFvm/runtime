@@ -1,0 +1,14 @@
+FROM docker.io/library/debian:bookworm-slim
+
+ARG BISON_VERSION=2:3.8.2+dfsg-1+b1
+
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends "bison=${BISON_VERSION}" \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY regenerate-parsers.sh /usr/local/bin/regenerate-parsers
+RUN sed -i 's/\r$//' /usr/local/bin/regenerate-parsers \
+    && chmod 0755 /usr/local/bin/regenerate-parsers
+
+WORKDIR /workspace
+ENTRYPOINT ["/usr/local/bin/regenerate-parsers"]

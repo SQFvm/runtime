@@ -56,6 +56,31 @@ For Issues please use [this](https://github.com/SQFvm/vm/blob/master/ISSUE_TEMPL
 WIP, for now please refer to the Discord.
 
 
+### Regenerating the Bison parsers
+
+The generated C++ parser sources are checked in, so Bison is not required for a normal build. After changing one of the `parser.y` grammars, regenerate all parser sources with a pinned Bison 3.8.2 container:
+
+```powershell
+.\tools\regenerate-parsers.ps1
+```
+
+The script automatically uses a running Docker or Podman Linux container engine. To select one explicitly, pass `-Engine Docker` or `-Engine Podman`. This keeps Bison and its Linux build dependencies out of the Windows host installation.
+
+For Podman on Windows, start the Podman machine first (`podman machine start`), then run:
+
+```powershell
+.\tools\regenerate-parsers.ps1 -Engine Podman
+```
+
+The image pins Bison 3.8.2 and the script regenerates the assembly, config, SQF, and SQC parsers in one disposable `--rm` container. Generated `.cc`, `.hh`, and `.output` files—including Bison's `location.hh`, `position.hh`, and `stack.hh` helpers—must not be edited by hand; make every change in `parser.y` or its tokenizer/source inputs.
+
+Regeneration must be idempotent. Run it twice and verify that the second run leaves no parser diff:
+
+```powershell
+.\tools\regenerate-parsers.ps1 -Engine Podman -SkipBuild
+git diff --exit-code -- src/parser/assembly src/parser/config src/parser/sqf src/sqc
+```
+
 ### Diagnostics build flags
 
 | Macro Name                                   | Prefix stdout                      | Description                                                                                      |

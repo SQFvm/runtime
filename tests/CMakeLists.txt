@@ -32,4 +32,6 @@ endfunction()
 
 add_subdirectory(sqf)
 add_subdirectory(preprocess)
+add_subdirectory(config-invalid)
+add_subdirectory(config-compat)
 add_subdirectory(cba)

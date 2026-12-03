@@ -1,8 +1,8 @@
-// A Bison parser, made by GNU Bison 3.0.4.
+// A Bison parser, made by GNU Bison 3.8.2.
 
 // Skeleton implementation for Bison LALR(1) parsers in C++
 
-// Copyright (C) 2002-2015 Free Software Foundation, Inc.
+// Copyright (C) 2002-2015, 2018-2021 Free Software Foundation, Inc.
 
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -15,7 +15,7 @@
 // GNU General Public License for more details.
 
 // You should have received a copy of the GNU General Public License
-// along with this program.  If not, see <http://www.gnu.org/licenses/>.
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 // As a special exception, you may create a larger work that contains
 // part or all of the Bison parser skeleton and distribute that work
@@ -29,8 +29,13 @@
 
 // This special exception was added by the Free Software Foundation in
 // version 2.2 of Bison.
-// //                    "%code top" blocks.
-#line 10 "parser.y" // lalr1.cc:397
+
+// DO NOT RELY ON FEATURES THAT ARE NOT DOCUMENTED in the manual,
+// especially those whose name start with YY_ or yy_.  They are
+// private implementation details that can be changed or removed.
+
+// "%code top" blocks.
+#line 10 "parser.y"
 
     #ifdef __GNUG__
         #pragma GCC diagnostic push
@@ -44,28 +49,16 @@
     #include <vector>
     #include <algorithm>
 
-#line 48 "parser.tab.cc" // lalr1.cc:397
+#line 53 "parser.tab.cc"
 
 
-// First part of user declarations.
 
-#line 53 "parser.tab.cc" // lalr1.cc:404
-
-# ifndef YY_NULLPTR
-#  if defined __cplusplus && 201103L <= __cplusplus
-#   define YY_NULLPTR nullptr
-#  else
-#   define YY_NULLPTR 0
-#  endif
-# endif
 
 #include "parser.tab.hh"
 
-// User implementation prologue.
 
-#line 67 "parser.tab.cc" // lalr1.cc:412
 // Unqualified %code blocks.
-#line 52 "parser.y" // lalr1.cc:413
+#line 52 "parser.y"
 
     
     #include "../../runtime/runtime.h"
@@ -75,7 +68,7 @@
           parser::symbol_type yylex (::sqf::runtime::runtime &runtime, ::sqf::parser::assembly::tokenizer&);
      }
 
-#line 79 "parser.tab.cc" // lalr1.cc:413
+#line 72 "parser.tab.cc"
 
 
 #ifndef YY_
@@ -87,6 +80,16 @@
 # endif
 # ifndef YY_
 #  define YY_(msgid) msgid
+# endif
+#endif
+
+
+// Whether we are compiled with exception support.
+#ifndef YY_EXCEPTIONS
+# if defined __GNUC__ && !defined __EXCEPTIONS
+#  define YY_EXCEPTIONS 0
+# else
+#  define YY_EXCEPTIONS 1
 # endif
 #endif
 
@@ -107,12 +110,9 @@
         {                                                               \
           (Current).begin = (Current).end = YYRHSLOC (Rhs, 0).end;      \
         }                                                               \
-    while (/*CONSTCOND*/ false)
+    while (false)
 # endif
 
-
-// Suppress unused-variable warnings by "using" E.
-#define YYUSE(E) ((void) (E))
 
 // Enable debugging if requested.
 #if YYDEBUG
@@ -126,7 +126,7 @@
     {                                           \
       *yycdebug_ << Title << ' ';               \
       yy_print_ (*yycdebug_, Symbol);           \
-      *yycdebug_ << std::endl;                  \
+      *yycdebug_ << '\n';                       \
     }                                           \
   } while (false)
 
@@ -139,15 +139,15 @@
 # define YY_STACK_PRINT()               \
   do {                                  \
     if (yydebug_)                       \
-      yystack_print_ ();                \
+      yy_stack_print_ ();                \
   } while (false)
 
 #else // !YYDEBUG
 
 # define YYCDEBUG if (false) std::cerr
-# define YY_SYMBOL_PRINT(Title, Symbol)  YYUSE(Symbol)
-# define YY_REDUCE_PRINT(Rule)           static_cast<void>(0)
-# define YY_STACK_PRINT()                static_cast<void>(0)
+# define YY_SYMBOL_PRINT(Title, Symbol)  YY_USE (Symbol)
+# define YY_REDUCE_PRINT(Rule)           static_cast<void> (0)
+# define YY_STACK_PRINT()                static_cast<void> (0)
 
 #endif // !YYDEBUG
 
@@ -159,54 +159,17 @@
 #define YYERROR         goto yyerrorlab
 #define YYRECOVERING()  (!!yyerrstatus_)
 
-#line 9 "parser.y" // lalr1.cc:479
+#line 9 "parser.y"
 namespace sqf { namespace parser { namespace assembly { namespace bison  {
-#line 165 "parser.tab.cc" // lalr1.cc:479
-
-  /* Return YYSTR after stripping away unnecessary quotes and
-     backslashes, so that it's suitable for yyerror.  The heuristic is
-     that double-quoting is unnecessary unless the string contains an
-     apostrophe, a comma, or backslash (other than backslash-backslash).
-     YYSTR is taken from yytname.  */
-  std::string
-  parser::yytnamerr_ (const char *yystr)
-  {
-    if (*yystr == '"')
-      {
-        std::string yyr = "";
-        char const *yyp = yystr;
-
-        for (;;)
-          switch (*++yyp)
-            {
-            case '\'':
-            case ',':
-              goto do_not_strip_quotes;
-
-            case '\\':
-              if (*++yyp != '\\')
-                goto do_not_strip_quotes;
-              // Fall through.
-            default:
-              yyr += *yyp;
-              break;
-
-            case '"':
-              return yyr;
-            }
-      do_not_strip_quotes: ;
-      }
-
-    return yystr;
-  }
-
+#line 165 "parser.tab.cc"
 
   /// Build a parser object.
   parser::parser (::sqf::parser::assembly::tokenizer &tokenizer_yyarg, ::sqf::parser::assembly::bison::astnode& result_yyarg, ::sqf::parser::assembly::parser& actual_yyarg, ::sqf::runtime::runtime &runtime_yyarg)
-    :
 #if YYDEBUG
-      yydebug_ (false),
+    : yydebug_ (false),
       yycdebug_ (&std::cerr),
+#else
+    :
 #endif
       tokenizer (tokenizer_yyarg),
       result (result_yyarg),
@@ -217,32 +180,30 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
   parser::~parser ()
   {}
 
+  parser::syntax_error::~syntax_error () YY_NOEXCEPT YY_NOTHROW
+  {}
 
-  /*---------------.
-  | Symbol types.  |
-  `---------------*/
+  /*---------.
+  | symbol.  |
+  `---------*/
 
 
 
   // by_state.
-  inline
-  parser::by_state::by_state ()
+  parser::by_state::by_state () YY_NOEXCEPT
     : state (empty_state)
   {}
 
-  inline
-  parser::by_state::by_state (const by_state& other)
-    : state (other.state)
+  parser::by_state::by_state (const by_state& that) YY_NOEXCEPT
+    : state (that.state)
   {}
 
-  inline
   void
-  parser::by_state::clear ()
+  parser::by_state::clear () YY_NOEXCEPT
   {
     state = empty_state;
   }
 
-  inline
   void
   parser::by_state::move (by_state& that)
   {
@@ -250,73 +211,126 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
     that.clear ();
   }
 
-  inline
-  parser::by_state::by_state (state_type s)
+  parser::by_state::by_state (state_type s) YY_NOEXCEPT
     : state (s)
   {}
 
-  inline
-  parser::symbol_number_type
-  parser::by_state::type_get () const
+  parser::symbol_kind_type
+  parser::by_state::kind () const YY_NOEXCEPT
   {
     if (state == empty_state)
-      return empty_symbol;
+      return symbol_kind::S_YYEMPTY;
     else
-      return yystos_[state];
+      return YY_CAST (symbol_kind_type, yystos_[+state]);
   }
 
-  inline
   parser::stack_symbol_type::stack_symbol_type ()
   {}
 
-
-  inline
-  parser::stack_symbol_type::stack_symbol_type (state_type s, symbol_type& that)
-    : super_type (s, that.location)
+  parser::stack_symbol_type::stack_symbol_type (YY_RVREF (stack_symbol_type) that)
+    : super_type (YY_MOVE (that.state), YY_MOVE (that.location))
   {
-      switch (that.type_get ())
+    switch (that.kind ())
     {
-      case 29: // statements
-      case 30: // statement
-      case 31: // assignto
-      case 32: // assigntolocal
-      case 33: // getvariable
-      case 34: // callunary
-      case 35: // callnular
-      case 36: // callbinary
-      case 37: // push
-      case 38: // endstatement
-      case 39: // value
-      case 40: // exp_list
-      case 41: // code
-      case 42: // array
-        value.move< ::sqf::parser::assembly::bison::astnode > (that.value);
+      case symbol_kind::S_statements: // statements
+      case symbol_kind::S_statement: // statement
+      case symbol_kind::S_assignto: // assignto
+      case symbol_kind::S_assigntolocal: // assigntolocal
+      case symbol_kind::S_getvariable: // getvariable
+      case symbol_kind::S_callunary: // callunary
+      case symbol_kind::S_callnular: // callnular
+      case symbol_kind::S_callbinary: // callbinary
+      case symbol_kind::S_push: // push
+      case symbol_kind::S_endstatement: // endstatement
+      case symbol_kind::S_value: // value
+      case symbol_kind::S_exp_list: // exp_list
+      case symbol_kind::S_code: // code
+      case symbol_kind::S_array: // array
+        value.YY_MOVE_OR_COPY< ::sqf::parser::assembly::bison::astnode > (YY_MOVE (that.value));
         break;
 
-      case 4: // "false"
-      case 5: // "true"
-      case 6: // "{"
-      case 7: // "}"
-      case 8: // "("
-      case 9: // ")"
-      case 10: // "["
-      case 11: // "]"
-      case 12: // ";"
-      case 13: // ","
-      case 14: // "="
-      case 15: // ASSIGN_TO
-      case 16: // ASSIGN_TO_LOCAL
-      case 17: // GET_VARIABLE
-      case 18: // CALL_UNARY
-      case 19: // CALL_NULAR
-      case 20: // CALL_BINARY
-      case 21: // PUSH
-      case 22: // END_STATEMENT
-      case 23: // IDENT
-      case 24: // NUMBER
-      case 25: // HEXNUMBER
-      case 26: // STRING
-        value.move< tokenizer::token > (that.value);
+      case symbol_kind::S_FALSE: // "false"
+      case symbol_kind::S_TRUE: // "true"
+      case symbol_kind::S_CURLYO: // "{"
+      case symbol_kind::S_CURLYC: // "}"
+      case symbol_kind::S_ROUNDO: // "("
+      case symbol_kind::S_ROUNDC: // ")"
+      case symbol_kind::S_SQUAREO: // "["
+      case symbol_kind::S_SQUAREC: // "]"
+      case symbol_kind::S_SEMICOLON: // ";"
+      case symbol_kind::S_COMMA: // ","
+      case symbol_kind::S_EQUAL: // "="
+      case symbol_kind::S_ASSIGN_TO: // ASSIGN_TO
+      case symbol_kind::S_ASSIGN_TO_LOCAL: // ASSIGN_TO_LOCAL
+      case symbol_kind::S_GET_VARIABLE: // GET_VARIABLE
+      case symbol_kind::S_CALL_UNARY: // CALL_UNARY
+      case symbol_kind::S_CALL_NULAR: // CALL_NULAR
+      case symbol_kind::S_CALL_BINARY: // CALL_BINARY
+      case symbol_kind::S_PUSH: // PUSH
+      case symbol_kind::S_END_STATEMENT: // END_STATEMENT
+      case symbol_kind::S_IDENT: // IDENT
+      case symbol_kind::S_NUMBER: // NUMBER
+      case symbol_kind::S_HEXNUMBER: // HEXNUMBER
+      case symbol_kind::S_STRING: // STRING
+        value.YY_MOVE_OR_COPY< tokenizer::token > (YY_MOVE (that.value));
+        break;
+
+      default:
+        break;
+    }
+
+#if 201103L <= YY_CPLUSPLUS
+    // that is emptied.
+    that.state = empty_state;
+#endif
+  }
+
+  parser::stack_symbol_type::stack_symbol_type (state_type s, YY_MOVE_REF (symbol_type) that)
+    : super_type (s, YY_MOVE (that.location))
+  {
+    switch (that.kind ())
+    {
+      case symbol_kind::S_statements: // statements
+      case symbol_kind::S_statement: // statement
+      case symbol_kind::S_assignto: // assignto
+      case symbol_kind::S_assigntolocal: // assigntolocal
+      case symbol_kind::S_getvariable: // getvariable
+      case symbol_kind::S_callunary: // callunary
+      case symbol_kind::S_callnular: // callnular
+      case symbol_kind::S_callbinary: // callbinary
+      case symbol_kind::S_push: // push
+      case symbol_kind::S_endstatement: // endstatement
+      case symbol_kind::S_value: // value
+      case symbol_kind::S_exp_list: // exp_list
+      case symbol_kind::S_code: // code
+      case symbol_kind::S_array: // array
+        value.move< ::sqf::parser::assembly::bison::astnode > (YY_MOVE (that.value));
+        break;
+
+      case symbol_kind::S_FALSE: // "false"
+      case symbol_kind::S_TRUE: // "true"
+      case symbol_kind::S_CURLYO: // "{"
+      case symbol_kind::S_CURLYC: // "}"
+      case symbol_kind::S_ROUNDO: // "("
+      case symbol_kind::S_ROUNDC: // ")"
+      case symbol_kind::S_SQUAREO: // "["
+      case symbol_kind::S_SQUAREC: // "]"
+      case symbol_kind::S_SEMICOLON: // ";"
+      case symbol_kind::S_COMMA: // ","
+      case symbol_kind::S_EQUAL: // "="
+      case symbol_kind::S_ASSIGN_TO: // ASSIGN_TO
+      case symbol_kind::S_ASSIGN_TO_LOCAL: // ASSIGN_TO_LOCAL
+      case symbol_kind::S_GET_VARIABLE: // GET_VARIABLE
+      case symbol_kind::S_CALL_UNARY: // CALL_UNARY
+      case symbol_kind::S_CALL_NULAR: // CALL_NULAR
+      case symbol_kind::S_CALL_BINARY: // CALL_BINARY
+      case symbol_kind::S_PUSH: // PUSH
+      case symbol_kind::S_END_STATEMENT: // END_STATEMENT
+      case symbol_kind::S_IDENT: // IDENT
+      case symbol_kind::S_NUMBER: // NUMBER
+      case symbol_kind::S_HEXNUMBER: // HEXNUMBER
+      case symbol_kind::S_STRING: // STRING
+        value.move< tokenizer::token > (YY_MOVE (that.value));
         break;
 
       default:
@@ -324,56 +338,56 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
     }
 
     // that is emptied.
-    that.type = empty_symbol;
+    that.kind_ = symbol_kind::S_YYEMPTY;
   }
 
-  inline
+#if YY_CPLUSPLUS < 201103L
   parser::stack_symbol_type&
   parser::stack_symbol_type::operator= (const stack_symbol_type& that)
   {
     state = that.state;
-      switch (that.type_get ())
+    switch (that.kind ())
     {
-      case 29: // statements
-      case 30: // statement
-      case 31: // assignto
-      case 32: // assigntolocal
-      case 33: // getvariable
-      case 34: // callunary
-      case 35: // callnular
-      case 36: // callbinary
-      case 37: // push
-      case 38: // endstatement
-      case 39: // value
-      case 40: // exp_list
-      case 41: // code
-      case 42: // array
+      case symbol_kind::S_statements: // statements
+      case symbol_kind::S_statement: // statement
+      case symbol_kind::S_assignto: // assignto
+      case symbol_kind::S_assigntolocal: // assigntolocal
+      case symbol_kind::S_getvariable: // getvariable
+      case symbol_kind::S_callunary: // callunary
+      case symbol_kind::S_callnular: // callnular
+      case symbol_kind::S_callbinary: // callbinary
+      case symbol_kind::S_push: // push
+      case symbol_kind::S_endstatement: // endstatement
+      case symbol_kind::S_value: // value
+      case symbol_kind::S_exp_list: // exp_list
+      case symbol_kind::S_code: // code
+      case symbol_kind::S_array: // array
         value.copy< ::sqf::parser::assembly::bison::astnode > (that.value);
         break;
 
-      case 4: // "false"
-      case 5: // "true"
-      case 6: // "{"
-      case 7: // "}"
-      case 8: // "("
-      case 9: // ")"
-      case 10: // "["
-      case 11: // "]"
-      case 12: // ";"
-      case 13: // ","
-      case 14: // "="
-      case 15: // ASSIGN_TO
-      case 16: // ASSIGN_TO_LOCAL
-      case 17: // GET_VARIABLE
-      case 18: // CALL_UNARY
-      case 19: // CALL_NULAR
-      case 20: // CALL_BINARY
-      case 21: // PUSH
-      case 22: // END_STATEMENT
-      case 23: // IDENT
-      case 24: // NUMBER
-      case 25: // HEXNUMBER
-      case 26: // STRING
+      case symbol_kind::S_FALSE: // "false"
+      case symbol_kind::S_TRUE: // "true"
+      case symbol_kind::S_CURLYO: // "{"
+      case symbol_kind::S_CURLYC: // "}"
+      case symbol_kind::S_ROUNDO: // "("
+      case symbol_kind::S_ROUNDC: // ")"
+      case symbol_kind::S_SQUAREO: // "["
+      case symbol_kind::S_SQUAREC: // "]"
+      case symbol_kind::S_SEMICOLON: // ";"
+      case symbol_kind::S_COMMA: // ","
+      case symbol_kind::S_EQUAL: // "="
+      case symbol_kind::S_ASSIGN_TO: // ASSIGN_TO
+      case symbol_kind::S_ASSIGN_TO_LOCAL: // ASSIGN_TO_LOCAL
+      case symbol_kind::S_GET_VARIABLE: // GET_VARIABLE
+      case symbol_kind::S_CALL_UNARY: // CALL_UNARY
+      case symbol_kind::S_CALL_NULAR: // CALL_NULAR
+      case symbol_kind::S_CALL_BINARY: // CALL_BINARY
+      case symbol_kind::S_PUSH: // PUSH
+      case symbol_kind::S_END_STATEMENT: // END_STATEMENT
+      case symbol_kind::S_IDENT: // IDENT
+      case symbol_kind::S_NUMBER: // NUMBER
+      case symbol_kind::S_HEXNUMBER: // HEXNUMBER
+      case symbol_kind::S_STRING: // STRING
         value.copy< tokenizer::token > (that.value);
         break;
 
@@ -385,9 +399,67 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
     return *this;
   }
 
+  parser::stack_symbol_type&
+  parser::stack_symbol_type::operator= (stack_symbol_type& that)
+  {
+    state = that.state;
+    switch (that.kind ())
+    {
+      case symbol_kind::S_statements: // statements
+      case symbol_kind::S_statement: // statement
+      case symbol_kind::S_assignto: // assignto
+      case symbol_kind::S_assigntolocal: // assigntolocal
+      case symbol_kind::S_getvariable: // getvariable
+      case symbol_kind::S_callunary: // callunary
+      case symbol_kind::S_callnular: // callnular
+      case symbol_kind::S_callbinary: // callbinary
+      case symbol_kind::S_push: // push
+      case symbol_kind::S_endstatement: // endstatement
+      case symbol_kind::S_value: // value
+      case symbol_kind::S_exp_list: // exp_list
+      case symbol_kind::S_code: // code
+      case symbol_kind::S_array: // array
+        value.move< ::sqf::parser::assembly::bison::astnode > (that.value);
+        break;
+
+      case symbol_kind::S_FALSE: // "false"
+      case symbol_kind::S_TRUE: // "true"
+      case symbol_kind::S_CURLYO: // "{"
+      case symbol_kind::S_CURLYC: // "}"
+      case symbol_kind::S_ROUNDO: // "("
+      case symbol_kind::S_ROUNDC: // ")"
+      case symbol_kind::S_SQUAREO: // "["
+      case symbol_kind::S_SQUAREC: // "]"
+      case symbol_kind::S_SEMICOLON: // ";"
+      case symbol_kind::S_COMMA: // ","
+      case symbol_kind::S_EQUAL: // "="
+      case symbol_kind::S_ASSIGN_TO: // ASSIGN_TO
+      case symbol_kind::S_ASSIGN_TO_LOCAL: // ASSIGN_TO_LOCAL
+      case symbol_kind::S_GET_VARIABLE: // GET_VARIABLE
+      case symbol_kind::S_CALL_UNARY: // CALL_UNARY
+      case symbol_kind::S_CALL_NULAR: // CALL_NULAR
+      case symbol_kind::S_CALL_BINARY: // CALL_BINARY
+      case symbol_kind::S_PUSH: // PUSH
+      case symbol_kind::S_END_STATEMENT: // END_STATEMENT
+      case symbol_kind::S_IDENT: // IDENT
+      case symbol_kind::S_NUMBER: // NUMBER
+      case symbol_kind::S_HEXNUMBER: // HEXNUMBER
+      case symbol_kind::S_STRING: // STRING
+        value.move< tokenizer::token > (that.value);
+        break;
+
+      default:
+        break;
+    }
+
+    location = that.location;
+    // that is emptied.
+    that.state = empty_state;
+    return *this;
+  }
+#endif
 
   template <typename Base>
-  inline
   void
   parser::yy_destroy_ (const char* yymsg, basic_symbol<Base>& yysym) const
   {
@@ -398,44 +470,45 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
 #if YYDEBUG
   template <typename Base>
   void
-  parser::yy_print_ (std::ostream& yyo,
-                                     const basic_symbol<Base>& yysym) const
+  parser::yy_print_ (std::ostream& yyo, const basic_symbol<Base>& yysym) const
   {
     std::ostream& yyoutput = yyo;
-    YYUSE (yyoutput);
-    symbol_number_type yytype = yysym.type_get ();
-    // Avoid a (spurious) G++ 4.8 warning about "array subscript is
-    // below array bounds".
+    YY_USE (yyoutput);
     if (yysym.empty ())
-      std::abort ();
-    yyo << (yytype < yyntokens_ ? "token" : "nterm")
-        << ' ' << yytname_[yytype] << " ("
-        << yysym.location << ": ";
-    YYUSE (yytype);
-    yyo << ')';
+      yyo << "empty symbol";
+    else
+      {
+        symbol_kind_type yykind = yysym.kind ();
+        yyo << (yykind < YYNTOKENS ? "token" : "nterm")
+            << ' ' << yysym.name () << " ("
+            << yysym.location << ": ";
+        YY_USE (yykind);
+        yyo << ')';
+      }
   }
 #endif
 
-  inline
   void
-  parser::yypush_ (const char* m, state_type s, symbol_type& sym)
-  {
-    stack_symbol_type t (s, sym);
-    yypush_ (m, t);
-  }
-
-  inline
-  void
-  parser::yypush_ (const char* m, stack_symbol_type& s)
+  parser::yypush_ (const char* m, YY_MOVE_REF (stack_symbol_type) sym)
   {
     if (m)
-      YY_SYMBOL_PRINT (m, s);
-    yystack_.push (s);
+      YY_SYMBOL_PRINT (m, sym);
+    yystack_.push (YY_MOVE (sym));
   }
 
-  inline
   void
-  parser::yypop_ (unsigned int n)
+  parser::yypush_ (const char* m, state_type s, YY_MOVE_REF (symbol_type) sym)
+  {
+#if 201103L <= YY_CPLUSPLUS
+    yypush_ (m, stack_symbol_type (s, std::move (sym)));
+#else
+    stack_symbol_type ss (s, sym);
+    yypush_ (m, ss);
+#endif
+  }
+
+  void
+  parser::yypop_ (int n) YY_NOEXCEPT
   {
     yystack_.pop (n);
   }
@@ -467,32 +540,37 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
   }
 #endif // YYDEBUG
 
-  inline parser::state_type
+  parser::state_type
   parser::yy_lr_goto_state_ (state_type yystate, int yysym)
   {
-    int yyr = yypgoto_[yysym - yyntokens_] + yystate;
+    int yyr = yypgoto_[yysym - YYNTOKENS] + yystate;
     if (0 <= yyr && yyr <= yylast_ && yycheck_[yyr] == yystate)
       return yytable_[yyr];
     else
-      return yydefgoto_[yysym - yyntokens_];
+      return yydefgoto_[yysym - YYNTOKENS];
   }
 
-  inline bool
-  parser::yy_pact_value_is_default_ (int yyvalue)
+  bool
+  parser::yy_pact_value_is_default_ (int yyvalue) YY_NOEXCEPT
   {
     return yyvalue == yypact_ninf_;
   }
 
-  inline bool
-  parser::yy_table_value_is_error_ (int yyvalue)
+  bool
+  parser::yy_table_value_is_error_ (int yyvalue) YY_NOEXCEPT
   {
     return yyvalue == yytable_ninf_;
   }
 
   int
+  parser::operator() ()
+  {
+    return parse ();
+  }
+
+  int
   parser::parse ()
   {
-    // State.
     int yyn;
     /// Length of the RHS of the rule being reduced.
     int yylen = 0;
@@ -510,11 +588,11 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
     /// The return value of parse ().
     int yyresult;
 
-    // FIXME: This shoud be completely indented.  It is not yet to
-    // avoid gratuitous conflicts when merging into the master branch.
+#if YY_EXCEPTIONS
     try
+#endif // YY_EXCEPTIONS
       {
-    YYCDEBUG << "Starting parse" << std::endl;
+    YYCDEBUG << "Starting parse\n";
 
 
     /* Initialize the stack.  The initial state will be set in
@@ -522,48 +600,70 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
        location values to have been already stored, initialize these
        stacks with a primary value.  */
     yystack_.clear ();
-    yypush_ (YY_NULLPTR, 0, yyla);
+    yypush_ (YY_NULLPTR, 0, YY_MOVE (yyla));
 
-    // A new symbol was pushed on the stack.
+  /*-----------------------------------------------.
+  | yynewstate -- push a new symbol on the stack.  |
+  `-----------------------------------------------*/
   yynewstate:
-    YYCDEBUG << "Entering state " << yystack_[0].state << std::endl;
+    YYCDEBUG << "Entering state " << int (yystack_[0].state) << '\n';
+    YY_STACK_PRINT ();
 
     // Accept?
     if (yystack_[0].state == yyfinal_)
-      goto yyacceptlab;
+      YYACCEPT;
 
     goto yybackup;
 
-    // Backup.
-  yybackup:
 
+  /*-----------.
+  | yybackup.  |
+  `-----------*/
+  yybackup:
     // Try to take a decision without lookahead.
-    yyn = yypact_[yystack_[0].state];
+    yyn = yypact_[+yystack_[0].state];
     if (yy_pact_value_is_default_ (yyn))
       goto yydefault;
 
     // Read a lookahead token.
     if (yyla.empty ())
       {
-        YYCDEBUG << "Reading a token: ";
+        YYCDEBUG << "Reading a token\n";
+#if YY_EXCEPTIONS
         try
+#endif // YY_EXCEPTIONS
           {
             symbol_type yylookahead (yylex (runtime, tokenizer));
             yyla.move (yylookahead);
           }
+#if YY_EXCEPTIONS
         catch (const syntax_error& yyexc)
           {
+            YYCDEBUG << "Caught exception: " << yyexc.what() << '\n';
             error (yyexc);
             goto yyerrlab1;
           }
+#endif // YY_EXCEPTIONS
       }
     YY_SYMBOL_PRINT ("Next token is", yyla);
 
+    if (yyla.kind () == symbol_kind::S_YYerror)
+    {
+      // The scanner already issued an error message, process directly
+      // to error recovery.  But do not keep the error token as
+      // lookahead, it is too special and may lead us to an endless
+      // loop in error recovery. */
+      yyla.kind_ = symbol_kind::S_YYUNDEF;
+      goto yyerrlab1;
+    }
+
     /* If the proper action on seeing token YYLA.TYPE is to reduce or
        to detect an error, take that action.  */
-    yyn += yyla.type_get ();
-    if (yyn < 0 || yylast_ < yyn || yycheck_[yyn] != yyla.type_get ())
-      goto yydefault;
+    yyn += yyla.kind ();
+    if (yyn < 0 || yylast_ < yyn || yycheck_[yyn] != yyla.kind ())
+      {
+        goto yydefault;
+      }
 
     // Reduce or error.
     yyn = yytable_[yyn];
@@ -580,72 +680,74 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
       --yyerrstatus_;
 
     // Shift the lookahead token.
-    yypush_ ("Shifting", yyn, yyla);
+    yypush_ ("Shifting", state_type (yyn), YY_MOVE (yyla));
     goto yynewstate;
+
 
   /*-----------------------------------------------------------.
   | yydefault -- do the default action for the current state.  |
   `-----------------------------------------------------------*/
   yydefault:
-    yyn = yydefact_[yystack_[0].state];
+    yyn = yydefact_[+yystack_[0].state];
     if (yyn == 0)
       goto yyerrlab;
     goto yyreduce;
 
+
   /*-----------------------------.
-  | yyreduce -- Do a reduction.  |
+  | yyreduce -- do a reduction.  |
   `-----------------------------*/
   yyreduce:
     yylen = yyr2_[yyn];
     {
       stack_symbol_type yylhs;
-      yylhs.state = yy_lr_goto_state_(yystack_[yylen].state, yyr1_[yyn]);
+      yylhs.state = yy_lr_goto_state_ (yystack_[yylen].state, yyr1_[yyn]);
       /* Variants are always initialized to an empty instance of the
          correct type. The default '$$ = $1' action is NOT applied
          when using variants.  */
-        switch (yyr1_[yyn])
+      switch (yyr1_[yyn])
     {
-      case 29: // statements
-      case 30: // statement
-      case 31: // assignto
-      case 32: // assigntolocal
-      case 33: // getvariable
-      case 34: // callunary
-      case 35: // callnular
-      case 36: // callbinary
-      case 37: // push
-      case 38: // endstatement
-      case 39: // value
-      case 40: // exp_list
-      case 41: // code
-      case 42: // array
-        yylhs.value.build< ::sqf::parser::assembly::bison::astnode > ();
+      case symbol_kind::S_statements: // statements
+      case symbol_kind::S_statement: // statement
+      case symbol_kind::S_assignto: // assignto
+      case symbol_kind::S_assigntolocal: // assigntolocal
+      case symbol_kind::S_getvariable: // getvariable
+      case symbol_kind::S_callunary: // callunary
+      case symbol_kind::S_callnular: // callnular
+      case symbol_kind::S_callbinary: // callbinary
+      case symbol_kind::S_push: // push
+      case symbol_kind::S_endstatement: // endstatement
+      case symbol_kind::S_value: // value
+      case symbol_kind::S_exp_list: // exp_list
+      case symbol_kind::S_code: // code
+      case symbol_kind::S_array: // array
+        yylhs.value.emplace< ::sqf::parser::assembly::bison::astnode > ();
         break;
 
-      case 4: // "false"
-      case 5: // "true"
-      case 6: // "{"
-      case 7: // "}"
-      case 8: // "("
-      case 9: // ")"
-      case 10: // "["
-      case 11: // "]"
-      case 12: // ";"
-      case 13: // ","
-      case 14: // "="
-      case 15: // ASSIGN_TO
-      case 16: // ASSIGN_TO_LOCAL
-      case 17: // GET_VARIABLE
-      case 18: // CALL_UNARY
-      case 19: // CALL_NULAR
-      case 20: // CALL_BINARY
-      case 21: // PUSH
-      case 22: // END_STATEMENT
-      case 23: // IDENT
-      case 24: // NUMBER
-      case 25: // HEXNUMBER
-      case 26: // STRING
-        yylhs.value.build< tokenizer::token > ();
+      case symbol_kind::S_FALSE: // "false"
+      case symbol_kind::S_TRUE: // "true"
+      case symbol_kind::S_CURLYO: // "{"
+      case symbol_kind::S_CURLYC: // "}"
+      case symbol_kind::S_ROUNDO: // "("
+      case symbol_kind::S_ROUNDC: // ")"
+      case symbol_kind::S_SQUAREO: // "["
+      case symbol_kind::S_SQUAREC: // "]"
+      case symbol_kind::S_SEMICOLON: // ";"
+      case symbol_kind::S_COMMA: // ","
+      case symbol_kind::S_EQUAL: // "="
+      case symbol_kind::S_ASSIGN_TO: // ASSIGN_TO
+      case symbol_kind::S_ASSIGN_TO_LOCAL: // ASSIGN_TO_LOCAL
+      case symbol_kind::S_GET_VARIABLE: // GET_VARIABLE
+      case symbol_kind::S_CALL_UNARY: // CALL_UNARY
+      case symbol_kind::S_CALL_NULAR: // CALL_NULAR
+      case symbol_kind::S_CALL_BINARY: // CALL_BINARY
+      case symbol_kind::S_PUSH: // PUSH
+      case symbol_kind::S_END_STATEMENT: // END_STATEMENT
+      case symbol_kind::S_IDENT: // IDENT
+      case symbol_kind::S_NUMBER: // NUMBER
+      case symbol_kind::S_HEXNUMBER: // HEXNUMBER
+      case symbol_kind::S_STRING: // STRING
+        yylhs.value.emplace< tokenizer::token > ();
         break;
 
       default:
@@ -653,242 +755,249 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
     }
 
 
-      // Compute the default @$.
+      // Default location.
       {
-        slice<stack_symbol_type, stack_type> slice (yystack_, yylen);
-        YYLLOC_DEFAULT (yylhs.location, slice, yylen);
+        stack_type::slice range (yystack_, yylen);
+        YYLLOC_DEFAULT (yylhs.location, range, yylen);
+        yyerror_range[1].location = yylhs.location;
       }
 
       // Perform the reduction.
       YY_REDUCE_PRINT (yyn);
+#if YY_EXCEPTIONS
       try
+#endif // YY_EXCEPTIONS
         {
           switch (yyn)
             {
-  case 2:
-#line 116 "parser.y" // lalr1.cc:859
-    { result = ::sqf::parser::assembly::bison::astnode{}; }
-#line 672 "parser.tab.cc" // lalr1.cc:859
+  case 2: // start: END_OF_FILE
+#line 116 "parser.y"
+                                            { result = ::sqf::parser::assembly::bison::astnode{}; }
+#line 777 "parser.tab.cc"
     break;
 
-  case 3:
-#line 117 "parser.y" // lalr1.cc:859
-    { result = ::sqf::parser::assembly::bison::astnode{}; result.append(yystack_[0].value.as< ::sqf::parser::assembly::bison::astnode > ()); }
-#line 678 "parser.tab.cc" // lalr1.cc:859
+  case 3: // start: statements
+#line 117 "parser.y"
+                                            { result = ::sqf::parser::assembly::bison::astnode{}; result.append(yystack_[0].value.as < ::sqf::parser::assembly::bison::astnode > ()); }
+#line 783 "parser.tab.cc"
     break;
 
-  case 4:
-#line 119 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::STATEMENTS }; yylhs.value.as< ::sqf::parser::assembly::bison::astnode > ().append(yystack_[0].value.as< ::sqf::parser::assembly::bison::astnode > ()); }
-#line 684 "parser.tab.cc" // lalr1.cc:859
+  case 4: // statements: statement
+#line 119 "parser.y"
+                                            { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::STATEMENTS }; yylhs.value.as < ::sqf::parser::assembly::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::assembly::bison::astnode > ()); }
+#line 789 "parser.tab.cc"
     break;
 
-  case 5:
-#line 120 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = yystack_[1].value.as< ::sqf::parser::assembly::bison::astnode > (); yylhs.value.as< ::sqf::parser::assembly::bison::astnode > ().append(yystack_[0].value.as< ::sqf::parser::assembly::bison::astnode > ()); }
-#line 690 "parser.tab.cc" // lalr1.cc:859
+  case 5: // statements: statements statement
+#line 120 "parser.y"
+                                            { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = yystack_[1].value.as < ::sqf::parser::assembly::bison::astnode > (); yylhs.value.as < ::sqf::parser::assembly::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::assembly::bison::astnode > ()); }
+#line 795 "parser.tab.cc"
     break;
 
-  case 6:
-#line 122 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = yystack_[0].value.as< ::sqf::parser::assembly::bison::astnode > (); }
-#line 696 "parser.tab.cc" // lalr1.cc:859
+  case 6: // statement: assignto
+#line 122 "parser.y"
+                                        { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::assembly::bison::astnode > (); }
+#line 801 "parser.tab.cc"
     break;
 
-  case 7:
-#line 123 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = yystack_[0].value.as< ::sqf::parser::assembly::bison::astnode > (); }
-#line 702 "parser.tab.cc" // lalr1.cc:859
+  case 7: // statement: assigntolocal
+#line 123 "parser.y"
+                                        { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::assembly::bison::astnode > (); }
+#line 807 "parser.tab.cc"
     break;
 
-  case 8:
-#line 124 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = yystack_[0].value.as< ::sqf::parser::assembly::bison::astnode > (); }
-#line 708 "parser.tab.cc" // lalr1.cc:859
+  case 8: // statement: getvariable
+#line 124 "parser.y"
+                                        { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::assembly::bison::astnode > (); }
+#line 813 "parser.tab.cc"
     break;
 
-  case 9:
-#line 125 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = yystack_[0].value.as< ::sqf::parser::assembly::bison::astnode > (); }
-#line 714 "parser.tab.cc" // lalr1.cc:859
+  case 9: // statement: callunary
+#line 125 "parser.y"
+                                        { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::assembly::bison::astnode > (); }
+#line 819 "parser.tab.cc"
     break;
 
-  case 10:
-#line 126 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = yystack_[0].value.as< ::sqf::parser::assembly::bison::astnode > (); }
-#line 720 "parser.tab.cc" // lalr1.cc:859
+  case 10: // statement: callnular
+#line 126 "parser.y"
+                                        { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::assembly::bison::astnode > (); }
+#line 825 "parser.tab.cc"
     break;
 
-  case 11:
-#line 127 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = yystack_[0].value.as< ::sqf::parser::assembly::bison::astnode > (); }
-#line 726 "parser.tab.cc" // lalr1.cc:859
+  case 11: // statement: callbinary
+#line 127 "parser.y"
+                                        { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::assembly::bison::astnode > (); }
+#line 831 "parser.tab.cc"
     break;
 
-  case 12:
-#line 128 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = yystack_[0].value.as< ::sqf::parser::assembly::bison::astnode > (); }
-#line 732 "parser.tab.cc" // lalr1.cc:859
+  case 12: // statement: push
+#line 128 "parser.y"
+                                        { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::assembly::bison::astnode > (); }
+#line 837 "parser.tab.cc"
     break;
 
-  case 13:
-#line 129 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = yystack_[0].value.as< ::sqf::parser::assembly::bison::astnode > (); }
-#line 738 "parser.tab.cc" // lalr1.cc:859
+  case 13: // statement: endstatement
+#line 129 "parser.y"
+                                        { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::assembly::bison::astnode > (); }
+#line 843 "parser.tab.cc"
     break;
 
-  case 14:
-#line 130 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{}; }
-#line 744 "parser.tab.cc" // lalr1.cc:859
+  case 14: // statement: error
+#line 130 "parser.y"
+                                        { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{}; }
+#line 849 "parser.tab.cc"
     break;
 
-  case 15:
-#line 132 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::ASSIGN_TO, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< ::sqf::parser::assembly::bison::astnode > ().append(::sqf::parser::assembly::bison::astnode{ astkind::STRING, yystack_[1].value.as< tokenizer::token > () }); }
-#line 750 "parser.tab.cc" // lalr1.cc:859
+  case 15: // assignto: ASSIGN_TO STRING
+#line 132 "parser.y"
+                                        { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::ASSIGN_TO, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::assembly::bison::astnode > ().append(::sqf::parser::assembly::bison::astnode{ astkind::STRING, yystack_[1].value.as < tokenizer::token > () }); }
+#line 855 "parser.tab.cc"
     break;
 
-  case 16:
-#line 134 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::ASSIGN_TO_LOCAL, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< ::sqf::parser::assembly::bison::astnode > ().append(::sqf::parser::assembly::bison::astnode{ astkind::STRING, yystack_[1].value.as< tokenizer::token > () });  }
-#line 756 "parser.tab.cc" // lalr1.cc:859
+  case 16: // assigntolocal: ASSIGN_TO_LOCAL STRING
+#line 134 "parser.y"
+                                        { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::ASSIGN_TO_LOCAL, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::assembly::bison::astnode > ().append(::sqf::parser::assembly::bison::astnode{ astkind::STRING, yystack_[1].value.as < tokenizer::token > () });  }
+#line 861 "parser.tab.cc"
     break;
 
-  case 17:
-#line 136 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::GET_VARIABLE, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< ::sqf::parser::assembly::bison::astnode > ().append(::sqf::parser::assembly::bison::astnode{ astkind::STRING, yystack_[1].value.as< tokenizer::token > () });  }
-#line 762 "parser.tab.cc" // lalr1.cc:859
+  case 17: // getvariable: GET_VARIABLE STRING
+#line 136 "parser.y"
+                                        { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::GET_VARIABLE, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::assembly::bison::astnode > ().append(::sqf::parser::assembly::bison::astnode{ astkind::STRING, yystack_[1].value.as < tokenizer::token > () });  }
+#line 867 "parser.tab.cc"
     break;
 
-  case 18:
-#line 138 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::CALL_UNARY, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< ::sqf::parser::assembly::bison::astnode > ().append(::sqf::parser::assembly::bison::astnode{ astkind::IDENT, yystack_[1].value.as< tokenizer::token > () }); }
-#line 768 "parser.tab.cc" // lalr1.cc:859
+  case 18: // callunary: CALL_UNARY IDENT
+#line 138 "parser.y"
+                                        { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::CALL_UNARY, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::assembly::bison::astnode > ().append(::sqf::parser::assembly::bison::astnode{ astkind::IDENT, yystack_[1].value.as < tokenizer::token > () }); }
+#line 873 "parser.tab.cc"
     break;
 
-  case 19:
-#line 140 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::CALL_NULAR, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< ::sqf::parser::assembly::bison::astnode > ().append(::sqf::parser::assembly::bison::astnode{ astkind::IDENT, yystack_[1].value.as< tokenizer::token > () }); }
-#line 774 "parser.tab.cc" // lalr1.cc:859
+  case 19: // callnular: CALL_NULAR IDENT
+#line 140 "parser.y"
+                                        { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::CALL_NULAR, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::assembly::bison::astnode > ().append(::sqf::parser::assembly::bison::astnode{ astkind::IDENT, yystack_[1].value.as < tokenizer::token > () }); }
+#line 879 "parser.tab.cc"
     break;
 
-  case 20:
-#line 142 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::CALL_BINARY, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< ::sqf::parser::assembly::bison::astnode > ().append(::sqf::parser::assembly::bison::astnode{ astkind::IDENT, yystack_[1].value.as< tokenizer::token > () }); }
-#line 780 "parser.tab.cc" // lalr1.cc:859
+  case 20: // callbinary: CALL_BINARY IDENT
+#line 142 "parser.y"
+                                        { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::CALL_BINARY, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::assembly::bison::astnode > ().append(::sqf::parser::assembly::bison::astnode{ astkind::IDENT, yystack_[1].value.as < tokenizer::token > () }); }
+#line 885 "parser.tab.cc"
     break;
 
-  case 21:
-#line 144 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::PUSH, yystack_[1].value.as< tokenizer::token > () }; yylhs.value.as< ::sqf::parser::assembly::bison::astnode > ().append(yystack_[1].value.as< tokenizer::token > ()); }
-#line 786 "parser.tab.cc" // lalr1.cc:859
+  case 21: // push: PUSH value
+#line 144 "parser.y"
+                                        { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::PUSH, yystack_[1].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::assembly::bison::astnode > ().append(yystack_[1].value.as < tokenizer::token > ()); }
+#line 891 "parser.tab.cc"
     break;
 
-  case 22:
-#line 146 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::END_STATEMENT, yystack_[0].value.as< tokenizer::token > () }; }
-#line 792 "parser.tab.cc" // lalr1.cc:859
+  case 22: // endstatement: END_STATEMENT
+#line 146 "parser.y"
+                                        { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::END_STATEMENT, yystack_[0].value.as < tokenizer::token > () }; }
+#line 897 "parser.tab.cc"
     break;
 
-  case 23:
-#line 149 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::STRING, yystack_[0].value.as< tokenizer::token > () }; }
-#line 798 "parser.tab.cc" // lalr1.cc:859
+  case 23: // value: STRING
+#line 149 "parser.y"
+                                            { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::STRING, yystack_[0].value.as < tokenizer::token > () }; }
+#line 903 "parser.tab.cc"
     break;
 
-  case 24:
-#line 150 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::NUMBER, yystack_[0].value.as< tokenizer::token > () }; }
-#line 804 "parser.tab.cc" // lalr1.cc:859
+  case 24: // value: NUMBER
+#line 150 "parser.y"
+                                            { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::NUMBER, yystack_[0].value.as < tokenizer::token > () }; }
+#line 909 "parser.tab.cc"
     break;
 
-  case 25:
-#line 151 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::HEXNUMBER, yystack_[0].value.as< tokenizer::token > () }; }
-#line 810 "parser.tab.cc" // lalr1.cc:859
+  case 25: // value: HEXNUMBER
+#line 151 "parser.y"
+                                            { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::HEXNUMBER, yystack_[0].value.as < tokenizer::token > () }; }
+#line 915 "parser.tab.cc"
     break;
 
-  case 26:
-#line 152 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::BOOLEAN_TRUE, yystack_[0].value.as< tokenizer::token > () }; }
-#line 816 "parser.tab.cc" // lalr1.cc:859
+  case 26: // value: "true"
+#line 152 "parser.y"
+                                            { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::BOOLEAN_TRUE, yystack_[0].value.as < tokenizer::token > () }; }
+#line 921 "parser.tab.cc"
     break;
 
-  case 27:
-#line 153 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::BOOLEAN_FALSE, yystack_[0].value.as< tokenizer::token > () }; }
-#line 822 "parser.tab.cc" // lalr1.cc:859
+  case 27: // value: "false"
+#line 153 "parser.y"
+                                            { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::BOOLEAN_FALSE, yystack_[0].value.as < tokenizer::token > () }; }
+#line 927 "parser.tab.cc"
     break;
 
-  case 28:
-#line 154 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = yystack_[0].value.as< ::sqf::parser::assembly::bison::astnode > (); }
-#line 828 "parser.tab.cc" // lalr1.cc:859
+  case 28: // value: code
+#line 154 "parser.y"
+                                            { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::assembly::bison::astnode > (); }
+#line 933 "parser.tab.cc"
     break;
 
-  case 29:
-#line 155 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = yystack_[0].value.as< ::sqf::parser::assembly::bison::astnode > (); }
-#line 834 "parser.tab.cc" // lalr1.cc:859
+  case 29: // value: array
+#line 155 "parser.y"
+                                            { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = yystack_[0].value.as < ::sqf::parser::assembly::bison::astnode > (); }
+#line 939 "parser.tab.cc"
     break;
 
-  case 30:
-#line 157 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::EXPRESSION_LIST }; yylhs.value.as< ::sqf::parser::assembly::bison::astnode > ().append(yystack_[0].value.as< ::sqf::parser::assembly::bison::astnode > ()); }
-#line 840 "parser.tab.cc" // lalr1.cc:859
+  case 30: // exp_list: value
+#line 157 "parser.y"
+                                            { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::EXPRESSION_LIST }; yylhs.value.as < ::sqf::parser::assembly::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::assembly::bison::astnode > ()); }
+#line 945 "parser.tab.cc"
     break;
 
-  case 31:
-#line 158 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = yystack_[2].value.as< ::sqf::parser::assembly::bison::astnode > (); yylhs.value.as< ::sqf::parser::assembly::bison::astnode > ().append(yystack_[0].value.as< ::sqf::parser::assembly::bison::astnode > ()); }
-#line 846 "parser.tab.cc" // lalr1.cc:859
+  case 31: // exp_list: exp_list "," value
+#line 158 "parser.y"
+                                            { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = yystack_[2].value.as < ::sqf::parser::assembly::bison::astnode > (); yylhs.value.as < ::sqf::parser::assembly::bison::astnode > ().append(yystack_[0].value.as < ::sqf::parser::assembly::bison::astnode > ()); }
+#line 951 "parser.tab.cc"
     break;
 
-  case 32:
-#line 160 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{  astkind::CODE, yystack_[2].value.as< tokenizer::token > () }; yylhs.value.as< ::sqf::parser::assembly::bison::astnode > ().append(yystack_[1].value.as< ::sqf::parser::assembly::bison::astnode > ()); }
-#line 852 "parser.tab.cc" // lalr1.cc:859
+  case 32: // code: "{" statements "}"
+#line 160 "parser.y"
+                                            { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{  astkind::CODE, yystack_[2].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::assembly::bison::astnode > ().append(yystack_[1].value.as < ::sqf::parser::assembly::bison::astnode > ()); }
+#line 957 "parser.tab.cc"
     break;
 
-  case 33:
-#line 161 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{  astkind::CODE, yystack_[1].value.as< tokenizer::token > () }; }
-#line 858 "parser.tab.cc" // lalr1.cc:859
+  case 33: // code: "{" "}"
+#line 161 "parser.y"
+                                            { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{  astkind::CODE, yystack_[1].value.as < tokenizer::token > () }; }
+#line 963 "parser.tab.cc"
     break;
 
-  case 34:
-#line 163 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::ARRAY, yystack_[2].value.as< tokenizer::token > () }; yylhs.value.as< ::sqf::parser::assembly::bison::astnode > ().append_children(yystack_[1].value.as< ::sqf::parser::assembly::bison::astnode > ()); }
-#line 864 "parser.tab.cc" // lalr1.cc:859
+  case 34: // array: "[" exp_list "]"
+#line 163 "parser.y"
+                                            { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::ARRAY, yystack_[2].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::assembly::bison::astnode > ().append_children(yystack_[1].value.as < ::sqf::parser::assembly::bison::astnode > ()); }
+#line 969 "parser.tab.cc"
     break;
 
-  case 35:
-#line 164 "parser.y" // lalr1.cc:859
-    { yylhs.value.as< ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::ARRAY, yystack_[1].value.as< tokenizer::token > () }; }
-#line 870 "parser.tab.cc" // lalr1.cc:859
+  case 35: // array: "[" "]"
+#line 164 "parser.y"
+                                            { yylhs.value.as < ::sqf::parser::assembly::bison::astnode > () = ::sqf::parser::assembly::bison::astnode{ astkind::ARRAY, yystack_[1].value.as < tokenizer::token > () }; }
+#line 975 "parser.tab.cc"
     break;
 
 
-#line 874 "parser.tab.cc" // lalr1.cc:859
+#line 979 "parser.tab.cc"
+
             default:
               break;
             }
         }
+#if YY_EXCEPTIONS
       catch (const syntax_error& yyexc)
         {
+          YYCDEBUG << "Caught exception: " << yyexc.what() << '\n';
           error (yyexc);
           YYERROR;
         }
+#endif // YY_EXCEPTIONS
       YY_SYMBOL_PRINT ("-> $$ =", yylhs);
       yypop_ (yylen);
       yylen = 0;
-      YY_STACK_PRINT ();
 
       // Shift the result of the reduction.
-      yypush_ (YY_NULLPTR, yylhs);
+      yypush_ (YY_NULLPTR, YY_MOVE (yylhs));
     }
     goto yynewstate;
+
 
   /*--------------------------------------.
   | yyerrlab -- here on detecting error.  |
@@ -898,7 +1007,9 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
     if (!yyerrstatus_)
       {
         ++yynerrs_;
-        error (yyla.location, yysyntax_error_ (yystack_[0].state, yyla));
+        context yyctx (*this, yyla);
+        std::string msg = yysyntax_error_ (yyctx);
+        error (yyla.location, YY_MOVE (msg));
       }
 
 
@@ -909,7 +1020,7 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
            error, discard it.  */
 
         // Return failure if at end of input.
-        if (yyla.type_get () == yyeof_)
+        if (yyla.kind () == symbol_kind::S_YYEOF)
           YYABORT;
         else if (!yyla.empty ())
           {
@@ -926,69 +1037,81 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
   | yyerrorlab -- error raised explicitly by YYERROR.  |
   `---------------------------------------------------*/
   yyerrorlab:
-
-    /* Pacify compilers like GCC when the user code never invokes
-       YYERROR and the label yyerrorlab therefore never appears in user
-       code.  */
+    /* Pacify compilers when the user code never invokes YYERROR and
+       the label yyerrorlab therefore never appears in user code.  */
     if (false)
-      goto yyerrorlab;
-    yyerror_range[1].location = yystack_[yylen - 1].location;
+      YYERROR;
+
     /* Do not reclaim the symbols of the rule whose action triggered
        this YYERROR.  */
     yypop_ (yylen);
     yylen = 0;
+    YY_STACK_PRINT ();
     goto yyerrlab1;
+
 
   /*-------------------------------------------------------------.
   | yyerrlab1 -- common code for both syntax error and YYERROR.  |
   `-------------------------------------------------------------*/
   yyerrlab1:
     yyerrstatus_ = 3;   // Each real token shifted decrements this.
+    // Pop stack until we find a state that shifts the error token.
+    for (;;)
+      {
+        yyn = yypact_[+yystack_[0].state];
+        if (!yy_pact_value_is_default_ (yyn))
+          {
+            yyn += symbol_kind::S_YYerror;
+            if (0 <= yyn && yyn <= yylast_
+                && yycheck_[yyn] == symbol_kind::S_YYerror)
+              {
+                yyn = yytable_[yyn];
+                if (0 < yyn)
+                  break;
+              }
+          }
+
+        // Pop the current state because it cannot handle the error token.
+        if (yystack_.size () == 1)
+          YYABORT;
+
+        yyerror_range[1].location = yystack_[0].location;
+        yy_destroy_ ("Error: popping", yystack_[0]);
+        yypop_ ();
+        YY_STACK_PRINT ();
+      }
     {
       stack_symbol_type error_token;
-      for (;;)
-        {
-          yyn = yypact_[yystack_[0].state];
-          if (!yy_pact_value_is_default_ (yyn))
-            {
-              yyn += yyterror_;
-              if (0 <= yyn && yyn <= yylast_ && yycheck_[yyn] == yyterror_)
-                {
-                  yyn = yytable_[yyn];
-                  if (0 < yyn)
-                    break;
-                }
-            }
-
-          // Pop the current state because it cannot handle the error token.
-          if (yystack_.size () == 1)
-            YYABORT;
-
-          yyerror_range[1].location = yystack_[0].location;
-          yy_destroy_ ("Error: popping", yystack_[0]);
-          yypop_ ();
-          YY_STACK_PRINT ();
-        }
 
       yyerror_range[2].location = yyla.location;
       YYLLOC_DEFAULT (error_token.location, yyerror_range, 2);
 
       // Shift the error token.
-      error_token.state = yyn;
-      yypush_ ("Shifting", error_token);
+      error_token.state = state_type (yyn);
+      yypush_ ("Shifting", YY_MOVE (error_token));
     }
     goto yynewstate;
 
-    // Accept.
+
+  /*-------------------------------------.
+  | yyacceptlab -- YYACCEPT comes here.  |
+  `-------------------------------------*/
   yyacceptlab:
     yyresult = 0;
     goto yyreturn;
 
-    // Abort.
+
+  /*-----------------------------------.
+  | yyabortlab -- YYABORT comes here.  |
+  `-----------------------------------*/
   yyabortlab:
     yyresult = 1;
     goto yyreturn;
 
+
+  /*-----------------------------------------------------.
+  | yyreturn -- parsing is finished, return the result.  |
+  `-----------------------------------------------------*/
   yyreturn:
     if (!yyla.empty ())
       yy_destroy_ ("Cleanup: discarding lookahead", yyla);
@@ -996,6 +1119,7 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
     /* Do not reclaim the symbols of the rule whose action triggered
        this YYABORT or YYACCEPT.  */
     yypop_ (yylen);
+    YY_STACK_PRINT ();
     while (1 < yystack_.size ())
       {
         yy_destroy_ ("Cleanup: popping", yystack_[0]);
@@ -1004,12 +1128,12 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
 
     return yyresult;
   }
+#if YY_EXCEPTIONS
     catch (...)
       {
-        YYCDEBUG << "Exception caught: cleaning lookahead and stack"
-                 << std::endl;
+        YYCDEBUG << "Exception caught: cleaning lookahead and stack\n";
         // Do not try to display the values of the reclaimed symbols,
-        // as their printer might throw an exception.
+        // as their printers might throw an exception.
         if (!yyla.empty ())
           yy_destroy_ (YY_NULLPTR, yyla);
 
@@ -1020,26 +1144,112 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
           }
         throw;
       }
+#endif // YY_EXCEPTIONS
   }
 
   void
   parser::error (const syntax_error& yyexc)
   {
-    error (yyexc.location, yyexc.what());
+    error (yyexc.location, yyexc.what ());
   }
 
-  // Generate an error message.
+  /* Return YYSTR after stripping away unnecessary quotes and
+     backslashes, so that it's suitable for yyerror.  The heuristic is
+     that double-quoting is unnecessary unless the string contains an
+     apostrophe, a comma, or backslash (other than backslash-backslash).
+     YYSTR is taken from yytname.  */
   std::string
-  parser::yysyntax_error_ (state_type yystate, const symbol_type& yyla) const
+  parser::yytnamerr_ (const char *yystr)
   {
-    // Number of reported tokens (one for the "unexpected", one per
-    // "expected").
-    size_t yycount = 0;
-    // Its maximum.
-    enum { YYERROR_VERBOSE_ARGS_MAXIMUM = 5 };
-    // Arguments of yyformat.
-    char const *yyarg[YYERROR_VERBOSE_ARGS_MAXIMUM];
+    if (*yystr == '"')
+      {
+        std::string yyr;
+        char const *yyp = yystr;
 
+        for (;;)
+          switch (*++yyp)
+            {
+            case '\'':
+            case ',':
+              goto do_not_strip_quotes;
+
+            case '\\':
+              if (*++yyp != '\\')
+                goto do_not_strip_quotes;
+              else
+                goto append;
+
+            append:
+            default:
+              yyr += *yyp;
+              break;
+
+            case '"':
+              return yyr;
+            }
+      do_not_strip_quotes: ;
+      }
+
+    return yystr;
+  }
+
+  std::string
+  parser::symbol_name (symbol_kind_type yysymbol)
+  {
+    return yytnamerr_ (yytname_[yysymbol]);
+  }
+
+
+
+  // parser::context.
+  parser::context::context (const parser& yyparser, const symbol_type& yyla)
+    : yyparser_ (yyparser)
+    , yyla_ (yyla)
+  {}
+
+  int
+  parser::context::expected_tokens (symbol_kind_type yyarg[], int yyargn) const
+  {
+    // Actual number of expected tokens
+    int yycount = 0;
+
+    const int yyn = yypact_[+yyparser_.yystack_[0].state];
+    if (!yy_pact_value_is_default_ (yyn))
+      {
+        /* Start YYX at -YYN if negative to avoid negative indexes in
+           YYCHECK.  In other words, skip the first -YYN actions for
+           this state because they are default actions.  */
+        const int yyxbegin = yyn < 0 ? -yyn : 0;
+        // Stay within bounds of both yycheck and yytname.
+        const int yychecklim = yylast_ - yyn + 1;
+        const int yyxend = yychecklim < YYNTOKENS ? yychecklim : YYNTOKENS;
+        for (int yyx = yyxbegin; yyx < yyxend; ++yyx)
+          if (yycheck_[yyx + yyn] == yyx && yyx != symbol_kind::S_YYerror
+              && !yy_table_value_is_error_ (yytable_[yyx + yyn]))
+            {
+              if (!yyarg)
+                ++yycount;
+              else if (yycount == yyargn)
+                return 0;
+              else
+                yyarg[yycount++] = YY_CAST (symbol_kind_type, yyx);
+            }
+      }
+
+    if (yyarg && yycount == 0 && 0 < yyargn)
+      yyarg[0] = symbol_kind::S_YYEMPTY;
+    return yycount;
+  }
+
+
+
+
+
+
+  int
+  parser::yy_syntax_error_arguments_ (const context& yyctx,
+                                                 symbol_kind_type yyarg[], int yyargn) const
+  {
     /* There are many possibilities here to consider:
        - If this state is a consistent state with a default action, then
          the only way this function was invoked is if the default action
@@ -1058,41 +1268,32 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
        - Of course, the expected token list depends on states to have
          correct lookahead information, and it depends on the parser not
          to perform extra reductions after fetching a lookahead from the
-         scanner and before detecting a syntax error.  Thus, state
-         merging (from LALR or IELR) and default reductions corrupt the
-         expected token list.  However, the list is correct for
-         canonical LR with one exception: it will still contain any
-         token that will not be accepted due to an error action in a
-         later state.
+         scanner and before detecting a syntax error.  Thus, state merging
+         (from LALR or IELR) and default reductions corrupt the expected
+         token list.  However, the list is correct for canonical LR with
+         one exception: it will still contain any token that will not be
+         accepted due to an error action in a later state.
     */
-    if (!yyla.empty ())
+
+    if (!yyctx.lookahead ().empty ())
       {
-        int yytoken = yyla.type_get ();
-        yyarg[yycount++] = yytname_[yytoken];
-        int yyn = yypact_[yystate];
-        if (!yy_pact_value_is_default_ (yyn))
-          {
-            /* Start YYX at -YYN if negative to avoid negative indexes in
-               YYCHECK.  In other words, skip the first -YYN actions for
-               this state because they are default actions.  */
-            int yyxbegin = yyn < 0 ? -yyn : 0;
-            // Stay within bounds of both yycheck and yytname.
-            int yychecklim = yylast_ - yyn + 1;
-            int yyxend = yychecklim < yyntokens_ ? yychecklim : yyntokens_;
-            for (int yyx = yyxbegin; yyx < yyxend; ++yyx)
-              if (yycheck_[yyx + yyn] == yyx && yyx != yyterror_
-                  && !yy_table_value_is_error_ (yytable_[yyx + yyn]))
-                {
-                  if (yycount == YYERROR_VERBOSE_ARGS_MAXIMUM)
-                    {
-                      yycount = 1;
-                      break;
-                    }
-                  else
-                    yyarg[yycount++] = yytname_[yyx];
-                }
-          }
+        if (yyarg)
+          yyarg[0] = yyctx.token ();
+        int yyn = yyctx.expected_tokens (yyarg ? yyarg + 1 : yyarg, yyargn - 1);
+        return yyn + 1;
       }
+    return 0;
+  }
+
+  // Generate an error message.
+  std::string
+  parser::yysyntax_error_ (const context& yyctx) const
+  {
+    // Its maximum.
+    enum { YYARGS_MAX = 5 };
+    // Arguments of yyformat.
+    symbol_kind_type yyarg[YYARGS_MAX];
+    int yycount = yy_syntax_error_arguments_ (yyctx, yyarg, YYARGS_MAX);
 
     char const* yyformat = YY_NULLPTR;
     switch (yycount)
@@ -1101,22 +1302,23 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
         case N:                               \
           yyformat = S;                       \
         break
-        YYCASE_(0, YY_("syntax error"));
-        YYCASE_(1, YY_("syntax error, unexpected %s"));
-        YYCASE_(2, YY_("syntax error, unexpected %s, expecting %s"));
-        YYCASE_(3, YY_("syntax error, unexpected %s, expecting %s or %s"));
-        YYCASE_(4, YY_("syntax error, unexpected %s, expecting %s or %s or %s"));
-        YYCASE_(5, YY_("syntax error, unexpected %s, expecting %s or %s or %s or %s"));
+      default: // Avoid compiler warnings.
+        YYCASE_ (0, YY_("syntax error"));
+        YYCASE_ (1, YY_("syntax error, unexpected %s"));
+        YYCASE_ (2, YY_("syntax error, unexpected %s, expecting %s"));
+        YYCASE_ (3, YY_("syntax error, unexpected %s, expecting %s or %s"));
+        YYCASE_ (4, YY_("syntax error, unexpected %s, expecting %s or %s or %s"));
+        YYCASE_ (5, YY_("syntax error, unexpected %s, expecting %s or %s or %s or %s"));
 #undef YYCASE_
       }
 
     std::string yyres;
     // Argument number.
-    size_t yyi = 0;
+    std::ptrdiff_t yyi = 0;
     for (char const* yyp = yyformat; *yyp; ++yyp)
       if (yyp[0] == '%' && yyp[1] == 's' && yyi < yycount)
         {
-          yyres += yytnamerr_ (yyarg[yyi++]);
+          yyres += symbol_name (yyarg[yyi++]);
           ++yyp;
         }
       else
@@ -1139,7 +1341,7 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
      -23,    68,   -23,   -23,    -8,   -23,   -23,    26,   -23
   };
 
-  const unsigned char
+  const signed char
   parser::yydefact_[] =
   {
        0,     2,    14,     0,     0,     0,     0,     0,     0,     0,
@@ -1159,7 +1361,7 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
   const signed char
   parser::yydefgoto_[] =
   {
-      -1,    11,    12,    13,    14,    15,    16,    17,    18,    19,
+       0,    11,    12,    13,    14,    15,    16,    17,    18,    19,
       20,    21,    35,    44,    36,    37
   };
 
@@ -1193,7 +1395,7 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
       22
   };
 
-  const unsigned char
+  const signed char
   parser::yystos_[] =
   {
        0,     0,     1,    15,    16,    17,    18,    19,    20,    21,
@@ -1203,7 +1405,7 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
        7,    29,    11,    39,    40,     7,    11,    13,    39
   };
 
-  const unsigned char
+  const signed char
   parser::yyr1_[] =
   {
        0,    27,    28,    28,    29,    29,    30,    30,    30,    30,
@@ -1212,7 +1414,7 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
       40,    40,    41,    41,    42,    42
   };
 
-  const unsigned char
+  const signed char
   parser::yyr2_[] =
   {
        0,     2,     1,     1,     1,     2,     1,     1,     1,     1,
@@ -1222,13 +1424,13 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
   };
 
 
-
+#if YYDEBUG || 1
   // YYTNAME[SYMBOL-NUM] -- String name of the symbol SYMBOL-NUM.
-  // First, the terminals, then, starting at \a yyntokens_, nonterminals.
+  // First, the terminals, then, starting at \a YYNTOKENS, nonterminals.
   const char*
   const parser::yytname_[] =
   {
-  "END_OF_FILE", "error", "$undefined", "INVALID", "\"false\"",
+  "END_OF_FILE", "error", "\"invalid token\"", "INVALID", "\"false\"",
   "\"true\"", "\"{\"", "\"}\"", "\"(\"", "\")\"", "\"[\"", "\"]\"",
   "\";\"", "\",\"", "\"=\"", "ASSIGN_TO", "ASSIGN_TO_LOCAL",
   "GET_VARIABLE", "CALL_UNARY", "CALL_NULAR", "CALL_BINARY", "PUSH",
@@ -1237,6 +1439,8 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
   "getvariable", "callunary", "callnular", "callbinary", "push",
   "endstatement", "value", "exp_list", "code", "array", YY_NULLPTR
   };
+#endif
+
 
 #if YYDEBUG
   const unsigned char
@@ -1248,28 +1452,26 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
      157,   158,   160,   161,   163,   164
   };
 
-  // Print the state stack on the debug stream.
   void
-  parser::yystack_print_ ()
+  parser::yy_stack_print_ () const
   {
     *yycdebug_ << "Stack now";
     for (stack_type::const_iterator
            i = yystack_.begin (),
            i_end = yystack_.end ();
          i != i_end; ++i)
-      *yycdebug_ << ' ' << i->state;
-    *yycdebug_ << std::endl;
+      *yycdebug_ << ' ' << int (i->state);
+    *yycdebug_ << '\n';
   }
 
-  // Report on the debug stream that the rule \a yyrule is going to be reduced.
   void
-  parser::yy_reduce_print_ (int yyrule)
+  parser::yy_reduce_print_ (int yyrule) const
   {
-    unsigned int yylno = yyrline_[yyrule];
+    int yylno = yyrline_[yyrule];
     int yynrhs = yyr2_[yyrule];
     // Print the symbols being reduced, and their result.
     *yycdebug_ << "Reducing stack by rule " << yyrule - 1
-               << " (line " << yylno << "):" << std::endl;
+               << " (line " << yylno << "):\n";
     // The symbols being reduced.
     for (int yyi = 0; yyi < yynrhs; yyi++)
       YY_SYMBOL_PRINT ("   $" << yyi + 1 << " =",
@@ -1278,10 +1480,11 @@ namespace sqf { namespace parser { namespace assembly { namespace bison  {
 #endif // YYDEBUG
 
 
-#line 9 "parser.y" // lalr1.cc:1167
+#line 9 "parser.y"
 } } } } //  ::sqf::parser::assembly::bison 
-#line 1284 "parser.tab.cc" // lalr1.cc:1167
-#line 167 "parser.y" // lalr1.cc:1168
+#line 1486 "parser.tab.cc"
+
+#line 167 "parser.y"
 
 #ifdef __GNUG__
     #pragma GCC diagnostic pop
@@ -1295,16 +1498,16 @@ namespace sqf::parser::assembly::bison
 {
     void parser::error(const location_type& loc, const std::string& msg)
     {
-        actual.__log(logmessage::sqf::ParseError({ *loc.begin.filename, loc.begin.line, loc.begin.column }, msg));
+        actual.__log(logmessage::sqf::ParseError({ *loc.begin.filename, static_cast<size_t>(loc.begin.line), static_cast<size_t>(loc.begin.column) }, msg));
     }
     inline parser::symbol_type yylex (::sqf::runtime::runtime& runtime, ::sqf::parser::assembly::tokenizer& tokenizer)
     {
          auto token = tokenizer.next();
          parser::location_type loc;
-         loc.begin.line = token.line;
-         loc.begin.column = token.column;
-         loc.end.line = token.line;
-         loc.end.column = token.column + token.contents.length();
+         loc.begin.line = static_cast<parser::location_type::counter_type>(token.line);
+         loc.begin.column = static_cast<parser::location_type::counter_type>(token.column);
+         loc.end.line = static_cast<parser::location_type::counter_type>(token.line);
+         loc.end.column = static_cast<parser::location_type::counter_type>(token.column + token.contents.length());
          loc.begin.filename = loc.end.filename = token.path;
 
          switch (token.type)

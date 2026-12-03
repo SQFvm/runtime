@@ -172,7 +172,7 @@ extern "C" {
         const int32_t result_ok = 0;
         auto result = dllexports::with_instance_do(instance, [&](dllexports::instance& ref) -> int32_t {
             auto ppedStr = ref.runtime->parser_preprocessor().preprocess(
-                *ref.runtime, std::string_view(contents, length), { "dllexports"sv, {} });
+                *ref.runtime, std::string_view(contents, length), { "dllexports"sv, {} }, { sqf::runtime::parser::preprocessor_dialect::config });
 
             if (!ppedStr.has_value())
             {
