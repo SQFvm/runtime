@@ -16,6 +16,21 @@ namespace sqf::parser::preprocessor
     class impl_default : public ::sqf::runtime::parser::preprocessor, public CanLog
     {
     public:
+        struct macro_resolved_data
+        {
+            size_t line;
+            size_t column;
+            size_t offset;
+        };
+
+        using macro_resolved_callback = std::function<void(macro_resolved_data, macro_resolved_data,
+            size_t, size_t, ::sqf::runtime::runtime&, context&, context&,
+            const ::sqf::runtime::parser::macro&, const std::unordered_map<std::string, std::string>&)>;
+        using file_included_callback = std::function<void(context&, context&)>;
+
+        void macro_resolved(macro_resolved_callback callback) { m_macro_resolved = std::move(callback); }
+        void file_included(file_included_callback callback) { m_file_included = std::move(callback); }
+
         class preprocessorfileinfo
         {
         private:
@@ -245,10 +260,13 @@ namespace sqf::parser::preprocessor
             operator ::sqf::runtime::diagnostics::diag_info() const { return to_diag_info(); }
             operator ::sqf::runtime::fileio::pathinfo() const { return pathinf; }
             bool malformed() const { return malformed_input; }
+            context callback_context() const { return {content, off, line, col, pathinf}; }
         };
     private:
         std::unordered_map<std::string, ::sqf::runtime::parser::macro> m_macros;
         std::unordered_map<std::string, ::sqf::runtime::parser::pragma> m_pragmas;
+        macro_resolved_callback m_macro_resolved;
+        file_included_callback m_file_included;
         struct condition_scope
         {
             bool allow_write;
@@ -317,6 +335,9 @@ namespace sqf::parser::preprocessor
                 const std::unordered_map<std::string, std::string>& param_map);
 
             std::string parse_ppinstruction(::sqf::runtime::runtime& runtime, preprocessorfileinfo& fileinfo);
+
+            bool write_macro(::sqf::runtime::runtime& runtime, preprocessorfileinfo& fileinfo,
+                const ::sqf::runtime::parser::macro& macro, macro_resolved_data start, std::stringstream& output);
 
             std::string parse_file(::sqf::runtime::runtime& runtime, preprocessorfileinfo& fileinfo);
 

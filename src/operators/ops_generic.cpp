@@ -16,6 +16,7 @@
 #include "../runtime/git_sha1.h"
 
 #include "dlops_storage.h"
+#include "sqfvm_storage.h"
 
 
 #include <cmath>
@@ -295,7 +296,7 @@ namespace
                         runtime.__logmsg(logmessage::runtime::TypeMissmatch(frame.diag_info_from_position(), t_boolean(), res->type()));
                     }
                 }
-                else if (m_count > 30000 && runtime.context_active().can_suspend())
+                else if (m_count > 30000 && !runtime.context_active().can_suspend())
                 {
                     runtime.__logmsg(logmessage::runtime::WaitUntilMaxLoopReached(frame.diag_info_from_position()));
                     return result::ok;
@@ -750,45 +751,45 @@ namespace
             }
         }
 
-        std::sort(arr->begin(), arr->end(), [sort_flag](sqf::runtime::value::cref a, sqf::runtime::value::cref b) -> bool {
-
-            if (a.is<t_array>())
+        const auto compare = [](sqf::runtime::value::cref a, sqf::runtime::value::cref b) -> int
+        {
+            if (a.is<t_string>())
             {
-                auto a_arr = a.data<d_array>()->value();
-                auto b_arr = b.data<d_array>()->value();
-
-                for (size_t idx = 0; idx < a_arr.size(); ++idx)
-                {
-                    const auto& a_elem = a_arr[idx];
-                    const auto& b_elem = b_arr[idx];
-
-                    if (a.is<t_string>())
-                    {
-                        if (a_elem.data<d_string, std::string>() < b_elem.data<d_string, std::string>()) return sort_flag;
-                        if (a_elem.data<d_string, std::string>() > b_elem.data<d_string, std::string>()) return !sort_flag;
-                    }
-                    else if (a.is<t_scalar>())
-                    {
-                        if (a_elem.data<d_scalar, float>() < b_elem.data<d_scalar, float>()) return sort_flag;
-                        if (a_elem.data<d_scalar, float>() > b_elem.data<d_scalar, float>()) return !sort_flag;
-                    }
-                }
-                return !sort_flag;
-            }
-            else if (a.is<t_string>())
-            {
-                if (a.data<d_string, std::string>() < b.data<d_string, std::string>()) return sort_flag;
-                if (a.data<d_string, std::string>() > b.data<d_string, std::string>()) return !sort_flag;
-                return false;
+                const auto a_string = a.data<d_string, std::string>();
+                const auto b_string = b.data<d_string, std::string>();
+                if (a_string < b_string) return -1;
+                if (a_string > b_string) return 1;
             }
             else if (a.is<t_scalar>())
             {
-                if (a.data<d_scalar, float>() < b.data<d_scalar, float>()) return sort_flag;
-                if (a.data<d_scalar, float>() > b.data<d_scalar, float>()) return !sort_flag;
-                return false;
+                const auto a_scalar = a.data<d_scalar, float>();
+                const auto b_scalar = b.data<d_scalar, float>();
+                if (a_scalar < b_scalar) return -1;
+                if (a_scalar > b_scalar) return 1;
             }
-            return !sort_flag;
-            });
+            return 0;
+        };
+
+        std::sort(arr->begin(), arr->end(), [sort_flag, compare](sqf::runtime::value::cref a, sqf::runtime::value::cref b) -> bool
+        {
+            auto comparison = 0;
+            if (a.is<t_array>())
+            {
+                const auto a_array = a.data<d_array>();
+                const auto b_array = b.data<d_array>();
+                for (size_t idx = 0; idx < a_array->size() && comparison == 0; ++idx)
+                {
+                    comparison = compare(a_array->at(idx), b_array->at(idx));
+                }
+            }
+            else
+            {
+                comparison = compare(a, b);
+            }
+
+            // Equivalent elements must compare false in both directions.
+            return sort_flag ? comparison < 0 : comparison > 0;
+        });
 
         return {};
     }
@@ -1949,6 +1950,11 @@ namespace
     {
         return runtime.context_active().can_suspend();
     }
+    value isserver_(runtime& runtime)
+    {
+        auto is_server = runtime.storage<sqfvm_storage>().is_server();
+        return is_server;
+    }
     value loadfile_string(runtime& runtime, value::cref right)
     {
         auto& fileio = runtime.fileio();
@@ -2309,4 +2315,6 @@ void sqf::operators::ops_generic(sqf::runtime::runtime& runtime)
     runtime.register_sqfop(unary("try", t_code(), "Defines a try-catch structure. This sets up an exception handling block.", try_code));
     runtime.register_sqfop(binary(4, "catch", t_exception(), t_code(), "Processes code when an exception is thrown in a try block. The exception caught can be found in the _exception variable.", catch_exception_code));
     runtime.register_sqfop(nular("disableSerialization", "Disable saving of script containing this command.", disableserialization));
+    runtime.register_sqfop(nular("isServer", "Returns true if the machine executing the command is the server in a multiplayer game or is running single player. It will return true for both dedicated and player-hosted server. For SQF-VM this value can be set using isServer__ BOOL.", isserver_));
+
 }

@@ -227,6 +227,8 @@ enumvalue: ident                                        { $$ = ::sqf::parser::co
          ;
 
 ident: IDENT                                            { $$ = ::sqf::parser::config::bison::astnode{ astkind::IDENT, $1 }; }
+     | NUMBER					        { $$ = ::sqf::parser::config::bison::astnode{ astkind::IDENT, $1 }; }
+     | HEXNUMBER					{ $$ = ::sqf::parser::config::bison::astnode{ astkind::IDENT, $1 }; }
      ;
 classname: IDENT                                        { $$ = ::sqf::parser::config::bison::astnode{ astkind::IDENT, $1 }; }
          | NUMBER                                       { $$ = ::sqf::parser::config::bison::astnode{ astkind::IDENT, $1 }; }
@@ -266,7 +268,7 @@ anyp: "class"                                           { $$ = ::sqf::parser::co
     | "enum"                                            { $$ = ::sqf::parser::config::bison::astnode{ astkind::ANY, $1 }; }
     | number                                            { $$ = $1; }
     | string                                            { $$ = $1; }
-    | ident                                             { $$ = $1; }
+    | IDENT                                             { $$ = ::sqf::parser::config::bison::astnode{ astkind::IDENT, $1 }; }
     | "["                                               { $$ = ::sqf::parser::config::bison::astnode{ astkind::ANY, $1 }; }
     | "]"                                               { $$ = ::sqf::parser::config::bison::astnode{ astkind::ANY, $1 }; }
     | ":"                                               { $$ = ::sqf::parser::config::bison::astnode{ astkind::ANY, $1 }; }

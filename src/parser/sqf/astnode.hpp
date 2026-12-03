@@ -1,4 +1,5 @@
 #pragma once
+#include "tokenizer.hpp"
 
 namespace sqf::parser::sqf::bison
 {
@@ -32,7 +33,8 @@ namespace sqf::parser::sqf::bison
         EXP7,
         EXP8,
         EXP9,
-        EXPU
+        EXPU,
+        EXP_GROUP,
     };
     struct astnode
     {
