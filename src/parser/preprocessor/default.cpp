@@ -474,7 +474,8 @@ std::string sqf::parser::preprocessor::impl_default::instance::replace(::sqf::ru
     if (m.args().size() != params.size())
     {
         m_errflag = true;
-        log(err::ArgCountMissmatch(m.diag_info()));
+        log(err::ArgCountMissmatch(original_fileinfo.to_diag_info(), m.diag_info(),
+            m.args().size(), params.size(), std::string(m.name())));
         return "";
     }
     preprocessorfileinfo local_fileinfo(m.diag_info());
@@ -1013,6 +1014,12 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_ppinstructi
             std::string output;
             auto lineInfo = std::to_string(fileinfo.line - 1);
             auto parsedFile = parse_file(runtime, otherfinfo);
+            if (m_owner->m_file_included)
+            {
+                auto included = otherfinfo.callback_context();
+                auto source = fileinfo.callback_context();
+                m_owner->m_file_included(included, source);
+            }
             output.reserve(
                 ::sqf::runtime::util::strlen("#line 1 \"") + physical.size() + ::sqf::runtime::util::strlen("\"\n") +
                 parsedFile.size() + ::sqf::runtime::util::strlen("\n") +
@@ -1298,7 +1305,11 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_ppinstructi
                     "        " <<
                     "    " << "\x1B[36m" << line << "\033[0m PRAGMA " << line << std::endl;
 #endif // DF__SQF_PREPROC__TRACE_MACRO_PARSE
-                p.value()(runtime, fileinfo.to_diag_info(), fileinfo.to_pathinfo(), {});
+                auto context = fileinfo.callback_context();
+                if (auto result = p.value()(runtime, context, {}))
+                {
+                    return *result;
+                }
             }
             else
             {
@@ -1319,7 +1330,11 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_ppinstructi
                     "        " <<
                     "    " << "\x1B[36m" << line << "\033[0m PRAGMA " << line << std::endl;
 #endif // DF__SQF_PREPROC__TRACE_MACRO_PARSE
-                p.value()(runtime, fileinfo.to_diag_info(), fileinfo.to_pathinfo(), {});
+                auto context = fileinfo.callback_context();
+                if (auto result = p.value()(runtime, context, content))
+                {
+                    return *result;
+                }
             }
             else
             {
@@ -1335,13 +1350,35 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_ppinstructi
         return "";
     }
 }
+bool sqf::parser::preprocessor::impl_default::instance::write_macro(::sqf::runtime::runtime& runtime,
+    preprocessorfileinfo& fileinfo, const ::sqf::runtime::parser::macro& macro,
+    macro_resolved_data start, std::stringstream& output)
+{
+    const std::unordered_map<std::string, std::string> parameters;
+    auto expanded = handle_macro(runtime, fileinfo, fileinfo, macro, parameters);
+    if (m_errflag)
+    {
+        return false;
+    }
+
+    auto output_start = output.tellp();
+    output << expanded;
+    if (m_owner->m_macro_resolved)
+    {
+        auto context = fileinfo.callback_context();
+        m_owner->m_macro_resolved(start, {fileinfo.line, fileinfo.col, fileinfo.off},
+            output_start, output.tellp(), runtime, context, context, macro, parameters);
+    }
+    return true;
+}
+
 std::string sqf::parser::preprocessor::impl_default::instance::parse_file(::sqf::runtime::runtime& runtime, preprocessorfileinfo& fileinfo)
 {
     push_path(fileinfo.pathinf);
     char c;
     std::stringstream sstream;
     std::stringstream wordstream;
-    std::unordered_map<std::string, std::string> empty_parammap;
+    macro_resolved_data word_start{};
     sstream << "#line 0 \"" << fileinfo.pathinf.physical << "\"\n";
     bool was_new_line = true;
     char string_quote = '\0';
@@ -1402,12 +1439,10 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_file(::sqf:
                         if (m.has_value())
                         {
                             fileinfo.move_back();
-                            auto res = handle_macro(runtime, fileinfo, fileinfo, m.value(), empty_parammap);
-                            if (m_errflag)
+                            if (!write_macro(runtime, fileinfo, *m, word_start, sstream))
                             {
-                                return res;
+                                return {};
                             }
-                            sstream << res;
                         }
                         else
                         {
@@ -1439,7 +1474,13 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_file(::sqf:
             case '8': case '9': case '_':
             {
                 if (current_file_scope().conditions.empty() || current_file_scope().conditions.back().allow_write)
+                {
+                    if (wordstream.tellp() == 0)
+                    {
+                        word_start = {fileinfo.line, fileinfo.col - 1, fileinfo.off - 1};
+                    }
                     wordstream << c;
+                }
                 was_new_line = false;
             } break;
         }
@@ -1458,13 +1499,10 @@ std::string sqf::parser::preprocessor::impl_default::instance::parse_file(::sqf:
         auto m = try_get_macro(word);
         if (m.has_value())
         {
-            fileinfo.move_back();
-            auto res = handle_macro(runtime, fileinfo, fileinfo, m.value(), empty_parammap);
-            if (m_errflag)
+            if (!write_macro(runtime, fileinfo, *m, word_start, sstream))
             {
-                return res;
+                return {};
             }
-            sstream << res;
         }
         else
         {

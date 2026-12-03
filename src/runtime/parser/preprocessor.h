@@ -94,6 +94,14 @@ namespace sqf
                     const std::vector<std::string>& params,
                     ::sqf::runtime::runtime& runtime) const { return m_callback(*this, dinf, location, params, runtime); }
             };
+            struct preprocessor_context
+            {
+                std::string_view content;
+                size_t file_offset;
+                size_t line;
+                size_t col;
+                ::sqf::runtime::fileio::pathinfo path;
+            };
             class pragma
             {
             public:
@@ -112,30 +120,44 @@ namespace sqf
                     );
             private:
                 std::string m_name;
-                std::function<callback> m_callback;
+                using context_callback = std::optional<std::string>(
+                    const pragma&, ::sqf::runtime::runtime&, preprocessor_context&, const std::string&);
+                std::function<context_callback> m_callback;
 
             public:
                 pragma() = default;
                 pragma(std::string name, std::function<callback> cb) :
                     m_name(name),
-                    m_callback(cb)
+                    m_callback([handler = std::move(cb)](const pragma& self, ::sqf::runtime::runtime& runtime,
+                        preprocessor_context& context, const std::string& data)
+                    {
+                        return handler(self, runtime, {context.line, context.col, context.file_offset, context.path, {}},
+                            context.path, data);
+                    })
+                {
+                }
+
+                pragma(std::string name, std::function<context_callback> cb) :
+                    m_name(std::move(name)),
+                    m_callback(std::move(cb))
                 {
                 }
 
                 std::string_view name() const { return m_name; }
 
-                std::string operator()(
+                std::optional<std::string> operator()(
                     ::sqf::runtime::runtime& runtime,
-                    const ::sqf::runtime::diagnostics::diag_info dinf,
-                    const ::sqf::runtime::fileio::pathinfo location,
+                    preprocessor_context& context,
                     const std::string& data) const
                 {
-                    return m_callback(*this, runtime, dinf, location, data);
+                    return m_callback(*this, runtime, context, data);
                 }
             };
             class preprocessor
             {
             public:
+                using context = preprocessor_context;
+
                 virtual void push_back(::sqf::runtime::parser::macro m) = 0;
                 virtual void push_back(::sqf::runtime::parser::pragma p) = 0;
                 virtual ~preprocessor() {}

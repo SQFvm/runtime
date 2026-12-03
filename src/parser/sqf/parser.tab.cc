@@ -1708,7 +1708,7 @@ namespace sqf { namespace parser { namespace sqf { namespace bison  {
 
   case 128: // expu: "(" expression ")"
 #line 300 "parser.y"
-                                            { yylhs.value.as < ::sqf::parser::sqf::bison::astnode > () = yystack_[1].value.as < ::sqf::parser::sqf::bison::astnode > (); }
+                                            { yylhs.value.as < ::sqf::parser::sqf::bison::astnode > () = ::sqf::parser::sqf::bison::astnode{ astkind::EXP_GROUP, yystack_[2].value.as < tokenizer::token > () }; yylhs.value.as < ::sqf::parser::sqf::bison::astnode > ().append(yystack_[1].value.as < ::sqf::parser::sqf::bison::astnode > ());  yylhs.value.as < ::sqf::parser::sqf::bison::astnode > ().append(::sqf::parser::sqf::bison::astnode{ astkind::__TOKEN, yystack_[0].value.as < tokenizer::token > () }); }
 #line 1713 "parser.tab.cc"
     break;
 
